@@ -72,7 +72,7 @@ FEATURE_EXTRACTION = [
     "Durasi_Dari_Frekuensi", "Rasio_Fisika_vs_Frekuensi",
 ]
 
-KULKAS = [
+KULKAS = [ # LG
     "Kulkas_Jumlah", "Kulkas_Kategori", "Kulkas_Energi_kWhPerHari",
 ]
 
@@ -164,8 +164,8 @@ AC_WATT_BY_PK = {
 KULKAS_WATT_BY_SIZE = {
     "Tidak ada": 0,
     "Kecil / 1 pintu": 60,
-    "Sedang / 2 pintu": 85,
-    "Besar / side by side": 135,
+    "Sedang / 2 pintu": 90,
+    "Besar / side by side": 170,
     "Tidak tahu": 0,
 }
 
@@ -303,8 +303,8 @@ configs: dict[str, Any] = {
                     "Tidak ada": 0,
                     "Tidak tahu": 0,
                     "Kecil / 1 pintu": 60, # 60 watt
-                    "Sedang / 2 pintu": 85, # 80 watt
-                    "Besar / side by side": 135,
+                    "Sedang / 2 pintu": 90, # 80 watt
+                    "Besar / side by side": 170,
                 },
             },
             "intensity": {
