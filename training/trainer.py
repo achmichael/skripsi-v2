@@ -218,7 +218,7 @@ class Trainer:
             x_val = [x_data[i] for i in val_idx]
             y_val = [y_data[i] for i in val_idx]
 
-            # 4. Feature Scaling (fit hanya pada training fold)
+            # 4. Feature Scaling Min Max Scaling
             x_train_scaled, x_val_scaled, _, x_scaler = selective_feature_scaling(
                 x_train=x_train,
                 x_val=x_val,
