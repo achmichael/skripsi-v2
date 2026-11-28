@@ -77,12 +77,20 @@ def one_hot_encode(df, config):
 
     return df
 
-def ordinal_encode(df, config):
-    for col, mapping in config["preprocessing"]["ordinal_encoding"].items():
-        if col in df.columns:
+
+def mapping_categories(df, config):
+    mapping_categories = config["preprocessing"]["mapping_categories"]
+
+    for _, columns_mapping in mapping_categories.items():
+        for col, mapping in columns_mapping.items():
+
+            if col not in df.columns:
+                continue
+
             aligned = df[col].map(
-                lambda value: align_none_category(value, mapping)
+                lambda raw_value: align_none_category(raw_value, mapping)
             )
+
             df[col] = aligned.map(mapping)
 
     return df

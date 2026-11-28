@@ -7,7 +7,7 @@ import pandas as pd
 from core.config.config import configs
 from utils.helper import (
     mode_imputation,
-    ordinal_encode,
+    mapping_categories,
     frequency_mapping,
     frequency_encode,
     calculate_rate,
@@ -52,7 +52,7 @@ def preprocess(path: str):
 
     mapped = frequency_encode(handled, frequency_mapping(df, configs))
 
-    encoded = ordinal_encode(mapped, configs)
+    encoded = mapping_categories(mapped, configs)
 
     return encoded
 
