@@ -72,27 +72,27 @@ FEATURE_EXTRACTION = [
     "Durasi_Dari_Frekuensi", "Rasio_Fisika_vs_Frekuensi",
 ]
 
-KULKAS = [
+KULKAS = [ # LG
     "Kulkas_Jumlah", "Kulkas_Kategori", "Kulkas_Energi_kWhPerHari",
 ]
 
-TV = [
+TV = [ # Konstan 60 watt (Samsung)
     "TV_Jumlah", "TV_Kategori", "TV_Energi_kWhPerHari",
 ]
 
-AC = [
+AC = [ # Daikin Indonesia
     "AC_Jumlah", "AC_PK_Kategori", "AC_Kategori", "AC_Energi_kWhPerHari",
 ]
 
-KIPAS = [
+KIPAS = [ # Panasonic (48W)
     "Kipas_Jumlah", "Kipas_Kategori", "Kipas_Energi_kWhPerHari",
 ]
 
-RICE_COOKER = [
+RICE_COOKER = [ # Panasonic (400 W)
     "RiceCooker_Jumlah", "RiceCooker_Kategori", "RiceCooker_Energi_kWhPerHari",
 ]
 
-MESIN_CUCI = [
+MESIN_CUCI = [ # SHARP ES-M8500XT-SA (170 W)
     "MesinCuci_Jumlah", "MesinCuci_Kategori", "MesinCuci_Energi_kWhPerHari",
 ]
 
@@ -130,13 +130,12 @@ ALAT_LAIN_3 = [
 OTHER_DEVICES = ALAT_LAIN_1 + ALAT_LAIN_2 + ALAT_LAIN_3
 
 FEATURES = (
-    PROFILE + TOKEN_BEHAVIOR + KULKAS + TV + AC + KIPAS + RICE_COOKER + MESIN_CUCI + FEATURE_EXTRACTION + OTHER_DEVICES
+    KULKAS + TV + AC + KIPAS + RICE_COOKER + MESIN_CUCI + OTHER_DEVICES + ["Status_Subsidi_Listrik", "Estimasi_kWh_Didapat", "Estimasi_Fisika_Durasi_Hari"]
 )
-
 
 COMMON = {
     "layer_sizes": None,
-    "min_delta": 1e-5,
+    "min_delta": 1e-5, # 0.00001
     "lr_decay": 0.001,
     "clip_value": 5.0,
     "batch_size": 16,
@@ -154,20 +153,20 @@ DAILY_USAGE_HOURS = {
 
 AC_WATT_BY_PK = {
     "Tidak ada AC": 0,
-    "1/2 PK": 400,
-    "3/4 PK": 600,
-    "1 PK": 800,
-    "1.5 PK": 1100,
-    "2 PK atau lebih": 1500,
-    "Tidak tahu": 700,
+    "1/2 PK": 380,
+    "3/4 PK": 615,
+    "1 PK": 900,
+    "1.5 PK": 1190,
+    "2 PK atau lebih": 1520,
+    "Tidak tahu": 0,
 }
 
 KULKAS_WATT_BY_SIZE = {
     "Tidak ada": 0,
-    "Kecil / 1 pintu": 80,
-    "Sedang / 2 pintu": 120,
-    "Besar / side by side": 180,
-    "Tidak tahu": 100,
+    "Kecil / 1 pintu": 60,
+    "Sedang / 2 pintu": 90,
+    "Besar / side by side": 170,
+    "Tidak tahu": 0,
 }
 
 WEEKLY_USAGE_FREQUENCY = {
@@ -211,21 +210,21 @@ OTHER_DEVICE_WEEKLY_FREQ = {
 }
 
 OTHER_DEVICE_SESSION_HOURS = {
-    "Setrika": 0.6,
+    "Setrika": 1,
 }
 
 DAILY_DEVICE_WATT = {
-    "TV": 80,
-    "Kipas": 45,
-    "RiceCooker": 300,
+    "TV": 60,
+    "Kipas": 48,
+    "RiceCooker": 400,
 }
 
 WEEKLY_DEVICE_WATT = {
-    "MesinCuci": 350,
+    "MesinCuci": 170,
 }
 
 WEEKLY_DEVICE_DURATION_HOURS = {
-    "MesinCuci": 1.5,
+    "MesinCuci": 1, # Satu siklus mode normal
 }
 
 NONE_CATEGORY_ALIASES = frozenset({
@@ -244,13 +243,11 @@ configs: dict[str, Any] = {
             "dataset_path": "dataset/prabayar_900.csv",
             "model_path": "results/prabayar_900/models/model_prabayar_900.json",
             "metrics_dir": "results/prabayar_900/metrics",
-            "hidden_layers": [128, 48],
+            "hidden_layers": [32, 16],
             "learning_rate": 0.005,
             "patience": 50,
             "l2_lambda": 0.0005,
             "use_log_transform": False,
-            "asymmetric_alpha": 0.6,
-            "asymmetric_beta": 0.4,
             "batch_size": 8,
             "clip_value": 10.0,
             "features": list(FEATURES),
@@ -264,9 +261,7 @@ configs: dict[str, Any] = {
             "learning_rate": 0.05,
             "patience": 50,
             "l2_lambda": 0.001,
-            "use_log_transform": True,
-            "asymmetric_alpha": 0.6,
-            "asymmetric_beta": 0.4,
+            "use_log_transform": False,
             "batch_size": 32,
             "clip_value": 10.0,
             "features": list(FEATURES),
@@ -281,8 +276,6 @@ configs: dict[str, Any] = {
             "patience": 50,
             "l2_lambda": 0.05,
             "use_log_transform": False,
-            "asymmetric_alpha": 0.6,
-            "asymmetric_beta": 0.4,
             "batch_size": 16,
             "clip_value": 2.0,
             "features": list(FEATURES),
@@ -295,97 +288,89 @@ configs: dict[str, Any] = {
             "Alat_Lain_2_Kategori",
             "Alat_Lain_3_Kategori"
         ],
-        "ordinal_encoding": {
-            "Kulkas_Kategori": {
-                "Tidak ada": 0,
-                "Tidak tahu": 0,
-                "Kecil / 1 pintu": 1,
-                "Sedang / 2 pintu": 2,
-                "Besar / side by side": 3,
+        "mapping_categories": {
+            "watt": {
+                "AC_PK_Kategori": {
+                    "Tidak ada AC": 0,
+                    "Tidak tahu": 0,
+                    "1/2 PK": 380,
+                    "3/4 PK": 615,
+                    "1 PK": 900,
+                    "1.5 PK": 1190,
+                    "2 PK atau lebih": 1520,
+                },
+                "Kulkas_Kategori": {
+                    "Tidak ada": 0,
+                    "Tidak tahu": 0,
+                    "Kecil / 1 pintu": 60, # 60 watt
+                    "Sedang / 2 pintu": 90, # 80 watt
+                    "Besar / side by side": 170,
+                },
             },
-            "TV_Kategori": {
-                "Tidak ada / tidak digunakan": 0,
-                "Jarang, kurang dari 2 jam per hari": 1,
-                "Sedang, sekitar 2-5 jam per hari": 2,
-                "Sering, sekitar 6-10 jam per hari": 3,
-                "Sangat sering, lebih dari 10 jam per hari": 4,
+            "intensity": {
+                "TV_Kategori": {
+                    "Tidak ada / tidak digunakan": 0,
+                    "Jarang, kurang dari 2 jam per hari": 1,
+                    "Sedang, sekitar 2-5 jam per hari": 3.5,
+                    "Sering, sekitar 6-10 jam per hari": 8,
+                    "Sangat sering, lebih dari 10 jam per hari": 12,
+                },
+                "AC_Kategori": {
+                    "Tidak ada / tidak digunakan": 0,
+                    "Jarang, kurang dari 2 jam per hari": 1,
+                    "Sedang, sekitar 2-5 jam per hari": 3.5,
+                    "Sering, sekitar 6-10 jam per hari": 8,
+                    "Sangat sering, lebih dari 10 jam per hari": 12,
+                },
+                "Kipas_Kategori": {
+                    "Tidak ada / tidak digunakan": 0,
+                    "Jarang, kurang dari 2 jam per hari": 1,
+                    "Sedang, sekitar 2-5 jam per hari": 3.5,
+                    "Sering, sekitar 6-10 jam per hari": 8,
+                    "Sangat sering, lebih dari 10 jam per hari": 12,
+                },
+                "RiceCooker_Kategori": {
+                    "Tidak ada / tidak digunakan": 0,
+                    "Jarang, kurang dari 2 jam per hari": 1,
+                    "Sedang, sekitar 2-5 jam per hari": 3.5,
+                    "Sering, sekitar 6-10 jam per hari": 8,
+                    "Sangat sering, lebih dari 10 jam per hari": 12,
+                },
+                "MesinCuci_Kategori": {
+                    "Tidak ada / tidak digunakan": 0,
+                    "Jarang, 1-2 kali per minggu": 1,
+                    "Sedang, 3-4 kali per minggu": 2,
+                    "Sering, 5-6 kali per minggu": 3,
+                    "Sangat sering, hampir setiap hari": 4,
+                },
+                "Alat_Lain_1_Kategori": {
+                    "Tidak diisi": 0,
+                    "Jarang, 1-2 kali per minggu": 1,
+                    "Sedang, 3-4 kali per minggu": 2,
+                    "Sering, hampir setiap hari": 3,
+                    "Sangat sering, setiap hari dan cukup lama": 4,
+                },
+                "Alat_Lain_2_Kategori": {
+                    "Tidak diisi": 0,
+                    "Jarang, 1-2 kali per minggu": 1,
+                    "Sedang, 3-4 kali per minggu": 2,
+                    "Sering, hampir setiap hari": 3,
+                    "Sangat sering, setiap hari dan cukup lama": 4,
+                },
+                "Alat_Lain_3_Kategori": {
+                    "Tidak diisi": 0,
+                    "Jarang, 1-2 kali per minggu": 1,
+                    "Sedang, 3-4 kali per minggu": 2,
+                    "Sering, hampir setiap hari": 3,
+                    "Sangat sering, setiap hari dan cukup lama": 4,
+                },
             },
-            "AC_Kategori": {
-                "Tidak ada / tidak digunakan": 0,
-                "Jarang, kurang dari 2 jam per hari": 1,
-                "Sedang, sekitar 2-5 jam per hari": 2,
-                "Sering, sekitar 6-10 jam per hari": 3,
-                "Sangat sering, lebih dari 10 jam per hari": 4,
-            },
-            "Kipas_Kategori": {
-                "Tidak ada / tidak digunakan": 0,
-                "Jarang, kurang dari 2 jam per hari": 1,
-                "Sedang, sekitar 2-5 jam per hari": 2,
-                "Sering, sekitar 6-10 jam per hari": 3,
-                "Sangat sering, lebih dari 10 jam per hari": 4,
-            },
-            "RiceCooker_Kategori": {
-                "Tidak ada / tidak digunakan": 0,
-                "Jarang, kurang dari 2 jam per hari": 1,
-                "Sedang, sekitar 2-5 jam per hari": 2,
-                "Sering, sekitar 6-10 jam per hari": 3,
-                "Sangat sering, lebih dari 10 jam per hari": 4,
-            },
-            "MesinCuci_Kategori": {
-                "Tidak ada / tidak digunakan": 0,
-                "Jarang, 1-2 kali per minggu": 1,
-                "Sedang, 3-4 kali per minggu": 2,
-                "Sering, 5-6 kali per minggu": 3,
-                "Sangat sering, hampir setiap hari": 4,
-            },
-            "Alat_Lain_Ada": {
-                "Tidak": 0,
-                "Ya": 1,
-            },
-            "Alat_Lain_1_Kategori": {
-                "Tidak diisi": 0,
-                "Jarang, 1-2 kali per minggu": 1,
-                "Sedang, 3-4 kali per minggu": 2,
-                "Sering, hampir setiap hari": 3,
-                "Sangat sering, setiap hari dan cukup lama": 4,
-            },
-            "Alat_Lain_2_Kategori": {
-                "Tidak diisi": 0,
-                "Jarang, 1-2 kali per minggu": 1,
-                "Sedang, 3-4 kali per minggu": 2,
-                "Sering, hampir setiap hari": 3,
-                "Sangat sering, setiap hari dan cukup lama": 4,
-            },
-            "Alat_Lain_3_Kategori": {
-                "Tidak diisi": 0,
-                "Jarang, 1-2 kali per minggu": 1,
-                "Sedang, 3-4 kali per minggu": 2,
-                "Sering, hampir setiap hari": 3,
-                "Sangat sering, setiap hari dan cukup lama": 4,
-            },
-            "AC_PK_Kategori": {
-                "Tidak ada AC": 0,
-                "Tidak tahu": 0,
-                "1/2 PK": 1,
-                "3/4 PK": 2,
-                "1 PK": 3,
-                "1.5 PK": 4,
-                "2 PK atau lebih": 5,
-            },
+            # "Alat_Lain_Ada": {
+            #     "Tidak": 0,
+            #     "Ya": 1,
+            # },
         },
         "no_scaling_cols": [
-            "Kulkas_Kategori",
-            "TV_Kategori",
-            "AC_Kategori",
-            "Kipas_Kategori",
-            "RiceCooker_Kategori",
-            "MesinCuci_Kategori",
-            "Alat_Lain_Ada",
-            "Alat_Lain_1_Kategori",
-            "Alat_Lain_2_Kategori",
-            "Alat_Lain_3_Kategori",
-            "AC_PK_Kategori",
-            "Status_Subsidi_Listrik",
             "Alat_Lain_1_Jenis",
             "Alat_Lain_2_Jenis",
             "Alat_Lain_3_Jenis",

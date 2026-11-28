@@ -9,28 +9,26 @@ class Appliance(BaseModel):
 class PredictionInput(BaseModel):
     capacity: Literal["900", "1300", "2200"] = Field(..., description="Daya listrik rumah (VA)")
     kota: str = Field(..., description="Kota/Kabupaten")
-    jumlah_anggota: int = Field(..., ge=1, le=20, description="Jumlah anggota keluarga")
     status_subsidi: Literal["Subsidi", "Non Subsidi"] = Field(..., description="Status subsidi listrik")
     nominal_token: int = Field(..., ge=20000, le=5000000, description="Nominal token (Rp)")
-    frekuensi_isi: int = Field(..., ge=1, le=30, description="Frekuensi isi token per bulan")
-    
+
     # Appliances
     kulkas_jumlah: int = Field(0, ge=0, le=10)
     kulkas_kategori: str = "Tidak ada"
-    
+
     tv_jumlah: int = Field(0, ge=0, le=10)
     tv_kategori: str = "Tidak ada / tidak digunakan"
-    
+
     ac_jumlah: int = Field(0, ge=0, le=10)
     ac_pk: str = "Tidak ada AC"
     ac_kategori: str = "Tidak ada / tidak digunakan"
-    
+
     kipas_jumlah: int = Field(0, ge=0, le=10)
     kipas_kategori: str = "Tidak ada / tidak digunakan"
-    
+
     rice_cooker_jumlah: int = Field(0, ge=0, le=10)
     rice_cooker_kategori: str = "Tidak ada / tidak digunakan"
-    
+
     mesin_cuci_jumlah: int = Field(0, ge=0, le=10)
     mesin_cuci_kategori: str = "Tidak ada / tidak digunakan"
 

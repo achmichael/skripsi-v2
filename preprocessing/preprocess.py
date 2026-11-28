@@ -7,7 +7,7 @@ import pandas as pd
 from core.config.config import configs
 from utils.helper import (
     mode_imputation,
-    ordinal_encode,
+    mapping_categories,
     frequency_mapping,
     frequency_encode,
     calculate_rate,
@@ -46,15 +46,15 @@ def handle_missing_value(df: pd.DataFrame) -> pd.DataFrame:
 def preprocess(path: str):
     df = pd.read_csv(path, encoding="utf-8-sig")
 
-    computed = compute_derived_columns(df)
-
-    handled = handle_missing_value(computed)
+    handled = handle_missing_value(df)
 
     mapped = frequency_encode(handled, frequency_mapping(df, configs))
 
-    encoded = ordinal_encode(mapped, configs)
+    encoded = mapping_categories(mapped, configs)
 
-    return encoded
+    computed = compute_derived_columns(encoded)
+
+    return computed
 
 def train_test_split(x_data: list[list[float]], y_data: list[list[float]], test_ratio: float = 0.2, seed: int = 42):
     combined = list(zip(x_data, y_data))
