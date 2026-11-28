@@ -130,7 +130,7 @@ ALAT_LAIN_3 = [
 OTHER_DEVICES = ALAT_LAIN_1 + ALAT_LAIN_2 + ALAT_LAIN_3
 
 FEATURES = (
-    KULKAS + TV + AC + KIPAS + RICE_COOKER + MESIN_CUCI + OTHER_DEVICES
+    KULKAS + TV + AC + KIPAS + RICE_COOKER + MESIN_CUCI + OTHER_DEVICES + ["Status_Subsidi_Listrik", "Estimasi_kWh_Didapat", "Estimasi_Fisika_Durasi_Hari"]
 )
 
 COMMON = {

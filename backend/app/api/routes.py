@@ -9,9 +9,9 @@ if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
 from backend.app.schemas.prediction import (
-    PredictionInput, 
-    PredictionOutput, 
-    FormSchema, 
+    PredictionInput,
+    PredictionOutput,
+    FormSchema,
     FieldSchema
 )
 from backend.app.models.loader import get_model
@@ -20,7 +20,7 @@ from backend.app.config import settings
 from predict import predict
 from preprocessing.preprocess import handle_missing_value
 from preprocessing.compute_derived_columns import compute_derived_columns
-from utils.helper import frequency_encode, frequency_mapping, ordinal_encode
+from utils.helper import frequency_encode, frequency_mapping, mapping_categories
 from feature_extraction.feature_extraction import extractor
 from core.config.config import configs
 import pandas as pd
@@ -64,7 +64,7 @@ def get_form_schema(capacity: str):
     """Return dynamic form schema for selected capacity."""
     if capacity not in ["900", "1300", "2200"]:
         raise HTTPException(400, "Capacity harus 900, 1300, atau 2200")
-    
+
     fields = [
         FieldSchema(
             name="kota",
@@ -73,16 +73,6 @@ def get_form_schema(capacity: str):
             options=CITIES,
             required=True,
             help_text="Pilih lokasi rumah Anda"
-        ),
-        FieldSchema(
-            name="jumlah_anggota",
-            label="Jumlah Anggota Keluarga",
-            type="number",
-            unit="orang",
-            min=1,
-            max=20,
-            required=True,
-            help_text="Total anggota keluarga yang tinggal di rumah"
         ),
         FieldSchema(
             name="status_subsidi",
@@ -102,18 +92,8 @@ def get_form_schema(capacity: str):
             required=True,
             help_text="Nilai token yang akan dibeli (contoh: 50000 untuk Rp 50.000)"
         ),
-        FieldSchema(
-            name="frekuensi_isi",
-            label="Frekuensi Isi Token",
-            type="number",
-            unit="kali/bulan",
-            min=1,
-            max=30,
-            required=True,
-            help_text="Berapa kali Anda mengisi token dalam sebulan"
-        ),
     ]
-    
+
     return FormSchema(capacity=capacity, fields=fields)
 
 @router.get("/appliance-categories")
@@ -141,10 +121,8 @@ def predict_token_lifespan(input_data: PredictionInput):
         df_input = pd.DataFrame([{
             "Kota/Kabupaten": input_data.kota,
             "Daya_Listrik_Rumah_VA": int(input_data.capacity),
-            "Jumlah_Anggota_Keluarga": input_data.jumlah_anggota,
             "Status_Subsidi_Listrik": input_data.status_subsidi,
             "Nominal_Token_Terakhir_Rp": input_data.nominal_token,
-            "Frekuensi_Isi_Token_Per_Bulan": input_data.frekuensi_isi,
             "Kulkas_Jumlah": input_data.kulkas_jumlah,
             "Kulkas_Kategori": input_data.kulkas_kategori,
             "TV_Jumlah": input_data.tv_jumlah,
@@ -169,20 +147,20 @@ def predict_token_lifespan(input_data: PredictionInput):
             "Alat_Lain_3_Kategori": input_data.alat_lain_3_kategori,
             "Token_Habis_Dalam_Hari": 0
         }])
-        
-        # Feature engineering pipeline
-        computed = compute_derived_columns(df_input)
-        handled = handle_missing_value(computed)
-        mapped = frequency_encode(handled, frequency_mapping(df_input, configs))
-        encoded = ordinal_encode(mapped, configs)
-        
+
+        # Feature engineering pipeline (sama dengan train.py)
+        handled = handle_missing_value(df_input)
+        freq_mapped = frequency_encode(handled, frequency_mapping(df_input, configs))
+        encoded = mapping_categories(freq_mapped, configs)
+        computed = compute_derived_columns(encoded)
+
         # Extract features
-        x_data, _, _, _ = extractor(encoded, input_data.capacity)
-        
+        x_data, _, _, _ = extractor(computed, input_data.capacity)
+
         # Load model and predict
         model, scalers = get_model(input_data.capacity)
         cfg = configs["models_config"][input_data.capacity]
-        
+
         prediction = predict(
             model=model,
             x_data=x_data,
@@ -190,15 +168,15 @@ def predict_token_lifespan(input_data: PredictionInput):
             y_scaler=scalers['y_scaler'],
             use_log=cfg['use_log_transform']
         )
-        
+
         result = round(float(prediction[0]), 2)
-        
+
         return PredictionOutput(
             predicted_days=result,
             capacity=input_data.capacity,
             model_version=settings.model_version
         )
-    
+
     except Exception as e:
         import traceback
         traceback.print_exc()

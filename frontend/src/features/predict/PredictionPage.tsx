@@ -33,10 +33,8 @@ export function PredictionPage() {
     resolver: zodResolver(predictionSchema),
     defaultValues: {
       kota: '',
-      jumlah_anggota: 4,
       status_subsidi: '',
       nominal_token: 100000,
-      frekuensi_isi: 2,
       kulkas_jumlah: 1,
       kulkas_kategori: 'Kecil / 1 pintu',
       tv_jumlah: 1,
@@ -139,8 +137,8 @@ export function PredictionPage() {
 
   const canGoNext = async () => {
     const fieldsPerStep: (keyof PredictionFormData)[][] = [
-      ['kota', 'jumlah_anggota', 'status_subsidi'],
-      ['nominal_token', 'frekuensi_isi'],
+      ['kota', 'status_subsidi'],
+      ['nominal_token'],
       [
         'kulkas_jumlah', 'kulkas_kategori',
         'tv_jumlah', 'tv_kategori',
@@ -227,15 +225,6 @@ export function PredictionPage() {
               error={errors.kota?.message}
               {...register('kota')}
             />
-            <NumberField
-              label="Jumlah Anggota Keluarga"
-              unit="orang"
-              min={1}
-              max={20}
-              helpText="Total orang yang tinggal di rumah ini."
-              error={errors.jumlah_anggota?.message}
-              {...register('jumlah_anggota')}
-            />
             <SelectField
               label="Status Subsidi Listrik"
               options={['Subsidi', 'Non Subsidi']}
@@ -262,15 +251,6 @@ export function PredictionPage() {
               helpText="Nilai token yang akan Anda beli (contoh: 50.000, 100.000, 200.000)."
               error={errors.nominal_token?.message}
               {...register('nominal_token')}
-            />
-            <NumberField
-              label="Frekuensi Isi Token"
-              unit="kali per bulan"
-              min={1}
-              max={30}
-              helpText="Berapa kali biasanya Anda mengisi ulang token dalam sebulan."
-              error={errors.frekuensi_isi?.message}
-              {...register('frekuensi_isi')}
             />
           </div>
         </div>
@@ -463,10 +443,8 @@ export function PredictionPage() {
             <div className="rounded-lg bg-surface-muted dark:bg-surface-dark-elevated p-4 space-y-2">
               <SummaryRow label="Daya" value={`${capacity} VA`} />
               <SummaryRow label="Kota" value={watchAll.kota || '-'} />
-              <SummaryRow label="Anggota Keluarga" value={`${watchAll.jumlah_anggota} orang`} />
               <SummaryRow label="Status" value={watchAll.status_subsidi || '-'} />
               <SummaryRow label="Nominal Token" value={`Rp ${Number(watchAll.nominal_token).toLocaleString('id-ID')}`} />
-              <SummaryRow label="Frekuensi Isi" value={`${watchAll.frekuensi_isi}x per bulan`} />
               <div className="border-t border-slate-200 dark:border-slate-600 pt-2 mt-2">
                 <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mb-1">Perangkat:</p>
                 {Number(watchAll.kulkas_jumlah) > 0 && <SummaryRow label="Kulkas" value={`${watchAll.kulkas_jumlah} unit, ${watchAll.kulkas_kategori}`} />}
