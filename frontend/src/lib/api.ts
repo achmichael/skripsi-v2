@@ -65,10 +65,8 @@ export const api = {
       body: JSON.stringify({
         capacity: input.capacity,
         kota: input.kota,
-        jumlah_anggota: input.jumlah_anggota,
         status_subsidi: input.status_subsidi,
         nominal_token: input.nominal_token,
-        frekuensi_isi: input.frekuensi_isi,
         kulkas_jumlah: input.kulkas_jumlah,
         kulkas_kategori: input.kulkas_kategori,
         tv_jumlah: input.tv_jumlah,
