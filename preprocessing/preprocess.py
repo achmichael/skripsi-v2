@@ -46,15 +46,14 @@ def handle_missing_value(df: pd.DataFrame) -> pd.DataFrame:
 def preprocess(path: str):
     df = pd.read_csv(path, encoding="utf-8-sig")
 
-    handled = handle_missing_value(df)
+    computed = compute_derived_columns(df)
+    handled = handle_missing_value(computed)
 
-    mapped = frequency_encode(handled, frequency_mapping(df, configs))
+    mapped = frequency_encode(handled, frequency_mapping(handled, configs))
 
     encoded = mapping_categories(mapped, configs)
 
-    computed = compute_derived_columns(encoded)
-
-    return computed
+    return encoded
 
 def train_test_split(x_data: list[list[float]], y_data: list[list[float]], test_ratio: float = 0.2, seed: int = 42):
     combined = list(zip(x_data, y_data))

@@ -5,32 +5,9 @@ import math
 from copy import deepcopy
 from itertools import product
 from experiments.k_fold_cv import KFoldCrossValidation
+from experiments.search_space import SEARCH_SPACE
 
 import numpy as np
-
-
-# ---------------------------------------------------------------------------
-# SEARCH SPACE
-# ---------------------------------------------------------------------------
-# Setiap hyperparameter punya banyak kandidat nilai agar pencarian beragam.
-# Learning rate, L2, dan clip value memakai skala logaritmik / bertingkat
-# karena pengaruhnya biasanya terlihat pada orde besaran, bukan selisih kecil.
-SEARCH_SPACE = {
-    # Arsitektur: pencarian ikut menentukan 1 atau 2 hidden layer.
-    # Jika n_hidden_layers=1, hidden_2 diabaikan (dicatat sebagai None).
-    "n_hidden_layers": [1, 2],
-    "hidden_1": [4, 8, 12, 16, 24, 32, 48, 64, 96, 128],
-    "hidden_2": [8, 16, 24, 32, 48, 64, 96, 128, 192, 256],
-    # Optimasi
-    "learning_rate": [1e-4, 3e-4, 5e-4, 1e-3, 3e-3, 5e-3, 1e-2, 3e-2, 5e-2],
-    "batch_size": [8, 16, 32, 64, 128, 256],
-    # Regularisasi
-    "l2": [0.0, 1e-7, 1e-6, 1e-5, 1e-4, 5e-4, 1e-3, 1e-2],
-    # Early stopping: toleransi jumlah epoch tanpa perbaikan (patience)
-    "patience": [5, 10, 15, 20, 30, 50, 60],
-    # Gradient clipping
-    "clip_value": [0.1, 0.5, 1.0, 2.0, 5.0, 10.0],
-}
 
 
 class GridSearch:
@@ -62,7 +39,7 @@ class GridSearch:
         model_factory,
         trainer_factory,
         input_size,
-        max_grid_trials=999999999999,
+        max_grid_trials=5000,
         seed=42,
         enforce_funnel=True,
         trainer_param_map=None,
@@ -71,7 +48,6 @@ class GridSearch:
         k_folds=5,
         feature_columns=None,
         encoding_cols=None,
-        use_log=False,
     ):
         if scoring != "mae":
             raise ValueError("Implementasi ini hanya mendukung scoring='mae'")
@@ -93,7 +69,6 @@ class GridSearch:
         self.encoding_cols = (
             set() if encoding_cols is None else set(encoding_cols)
         )
-        self.use_log = use_log
 
         self.results = []
         self.best_params = None
@@ -200,7 +175,6 @@ class GridSearch:
             trainer_params=trainer_params,
             feature_columns=self.feature_columns,
             encoding_cols=self.encoding_cols,
-            use_log=self.use_log,
             seed=self.seed,
             verbose=False,
         )
@@ -332,6 +306,7 @@ class GridSearch:
 
 if __name__ == "__main__":
     import argparse
+    import json
     import sys
     import os
 
@@ -341,9 +316,9 @@ if __name__ == "__main__":
     from core.config.config import configs
     from preprocessing.preprocess import preprocess
     from feature_extraction.feature_extraction import extractor
-    from core.models.mlp import MLP
-    from core.losses.asymmetric_mse import AsymmetricMSE
+    from core.losses.mse import MSE
     from training.trainer import Trainer
+    from utils.helper import create_model
 
     parser = argparse.ArgumentParser(description="Grid Search Hyperparameter Tuning")
     parser.add_argument("--capacity", type=str, default="900", choices=["900", "1300", "2200"],
@@ -390,7 +365,7 @@ if __name__ == "__main__":
     # Define factories
     def model_factory(input_size, hidden_layers):
         layer_sizes = [input_size] + hidden_layers + [1]
-        return MLP(layer_sizes)
+        return create_model(args.capacity, layer_sizes)
 
     def trainer_factory(
         learning_rate,
@@ -411,13 +386,9 @@ if __name__ == "__main__":
 
         class CVTrainer:
             def fit(self, model, X_train, y_train, X_val, y_val):
-                loss_fn = AsymmetricMSE(
-                    beta=cfg["asymmetric_beta"],
-                    alpha=cfg["asymmetric_alpha"],
-                )
                 history, early_stopping = Trainer._train_fold(
                     model=model,
-                    loss=loss_fn,
+                    loss=MSE(),
                     x_train_np=X_train,
                     y_train_np=y_train,
                     x_val_np=X_val,
@@ -446,7 +417,6 @@ if __name__ == "__main__":
         k_folds=args.folds,
         feature_columns=feature_columns,
         encoding_cols=encoding_cols,
-        use_log=cfg["use_log_transform"],
     )
 
     grid_search.fit(X, y)
@@ -487,3 +457,34 @@ if __name__ == "__main__":
     print(f"\n{'='*60}")
     print(f"Results saved to: {args.output}")
     print(f"{'='*60}")
+
+    # Refit konfigurasi terbaik memakai pipeline train.py agar model dan
+    # scaler yang dihasilkan identik dengan pipeline utama.
+    if grid_search.best_params:
+        best_result = grid_search.get_results(top_k=1)[0]
+        best_params_path = os.path.splitext(args.output)[0] + "_best_params.json"
+        with open(best_params_path, "w", encoding="utf-8") as f:
+            json.dump(
+                {
+                    "params": grid_search.best_params,
+                    "hidden_layers": best_result["hidden_layers"],
+                    "cv_mae": grid_search.best_score,
+                },
+                f,
+                indent=2,
+            )
+        print(f"Best params saved to: {best_params_path}")
+
+        cfg["hidden_layers"] = best_result["hidden_layers"]
+        cfg["learning_rate"] = grid_search.best_params["learning_rate"]
+        cfg["batch_size"] = grid_search.best_params["batch_size"]
+        cfg["l2_lambda"] = grid_search.best_params["l2"]
+        cfg["patience"] = grid_search.best_params["patience"]
+        cfg["clip_value"] = grid_search.best_params["clip_value"]
+
+        from train import train_model
+
+        print("Refitting best configuration with train.py pipeline...")
+        refit_result = train_model(capacity=args.capacity, verbose=False)
+        grid_search.best_model = refit_result["model"]
+        print(f"Model and scalers saved to {cfg['model_path']}")

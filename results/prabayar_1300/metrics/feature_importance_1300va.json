@@ -1,218 +1,206 @@
 [
   {
-    "feature": "Frekuensi_Isi_Token_Per_Bulan",
-    "mean_absolute_ig": 0.07342902525087082,
-    "mean_signed_ig": -0.030859149770491617,
-    "relative_importance_pct": 14.371154086841873
+    "feature": "Estimasi_kWh_Didapat",
+    "mean_absolute_ig": 2.0267629507379823,
+    "mean_signed_ig": 0.4129206012736901,
+    "relative_importance_pct": 17.676839524600084
   },
   {
-    "feature": "Durasi_Dari_Frekuensi",
-    "mean_absolute_ig": 0.06149340829777813,
-    "mean_signed_ig": -0.02244304368765537,
-    "relative_importance_pct": 12.03517604861532
-  },
-  {
-    "feature": "Nominal_Token_Terakhir_Rp",
-    "mean_absolute_ig": 0.05230225217165453,
-    "mean_signed_ig": -0.02665096272899665,
-    "relative_importance_pct": 10.236329877452558
-  },
-  {
-    "feature": "TV_Kategori",
-    "mean_absolute_ig": 0.034173577291730386,
-    "mean_signed_ig": -0.005363331174250296,
-    "relative_importance_pct": 6.688278147233522
-  },
-  {
-    "feature": "Kipas_Energi_kWhPerHari",
-    "mean_absolute_ig": 0.023887098897744024,
-    "mean_signed_ig": 0.00011119993264348919,
-    "relative_importance_pct": 4.675061091636088
-  },
-  {
-    "feature": "Alat_Lain_1_Jumlah",
-    "mean_absolute_ig": 0.019646062871921714,
-    "mean_signed_ig": 0.015405516363226457,
-    "relative_importance_pct": 3.8450271642251144
-  },
-  {
-    "feature": "TV_Jumlah",
-    "mean_absolute_ig": 0.017854212556964424,
-    "mean_signed_ig": -0.0057112959597088436,
-    "relative_importance_pct": 3.4943353650512994
-  },
-  {
-    "feature": "RiceCooker_Kategori",
-    "mean_absolute_ig": 0.01745042182198997,
-    "mean_signed_ig": -0.005003299089456936,
-    "relative_importance_pct": 3.4153075030943794
-  },
-  {
-    "feature": "AC_Kategori",
-    "mean_absolute_ig": 0.016232172546882737,
-    "mean_signed_ig": 0.002596354072992643,
-    "relative_importance_pct": 3.1768779721434446
-  },
-  {
-    "feature": "RiceCooker_Energi_kWhPerHari",
-    "mean_absolute_ig": 0.015264244973108068,
-    "mean_signed_ig": 0.009282940128207233,
-    "relative_importance_pct": 2.987440127093829
+    "feature": "Estimasi_Fisika_Durasi_Hari",
+    "mean_absolute_ig": 1.331151239144404,
+    "mean_signed_ig": -0.14396628409954815,
+    "relative_importance_pct": 11.609915618775382
   },
   {
     "feature": "AC_Energi_kWhPerHari",
-    "mean_absolute_ig": 0.015008502953262287,
-    "mean_signed_ig": -0.0010553205020301455,
-    "relative_importance_pct": 2.9373876041149773
-  },
-  {
-    "feature": "Kulkas_Jumlah",
-    "mean_absolute_ig": 0.013765443469255123,
-    "mean_signed_ig": -0.007623143013603906,
-    "relative_importance_pct": 2.694102345693748
-  },
-  {
-    "feature": "AC_Jumlah",
-    "mean_absolute_ig": 0.012798114395068231,
-    "mean_signed_ig": 0.005449137844252548,
-    "relative_importance_pct": 2.5047816359290893
-  },
-  {
-    "feature": "Alat_Lain_2_Jumlah",
-    "mean_absolute_ig": 0.010649125567053361,
-    "mean_signed_ig": 0.009635422225650924,
-    "relative_importance_pct": 2.0841925095885188
-  },
-  {
-    "feature": "Alat_Lain_2_Jenis",
-    "mean_absolute_ig": 0.010107067865432426,
-    "mean_signed_ig": 0.003585501102207947,
-    "relative_importance_pct": 1.978103742546614
-  },
-  {
-    "feature": "Alat_Lain_1_Energi_kWhPerHari",
-    "mean_absolute_ig": 0.009482091901569976,
-    "mean_signed_ig": 0.008618506154835118,
-    "relative_importance_pct": 1.8557866363811162
-  },
-  {
-    "feature": "Alat_Lain_3_Jumlah",
-    "mean_absolute_ig": 0.00864637621674705,
-    "mean_signed_ig": 0.006053244454393142,
-    "relative_importance_pct": 1.6922246275113548
-  },
-  {
-    "feature": "Kipas_Jumlah",
-    "mean_absolute_ig": 0.008511865224755112,
-    "mean_signed_ig": 0.004411062945073954,
-    "relative_importance_pct": 1.66589882261764
-  },
-  {
-    "feature": "MesinCuci_Energi_kWhPerHari",
-    "mean_absolute_ig": 0.007568627994852141,
-    "mean_signed_ig": 0.003040697118870479,
-    "relative_importance_pct": 1.481293245666709
-  },
-  {
-    "feature": "RiceCooker_Jumlah",
-    "mean_absolute_ig": 0.0072740181060284735,
-    "mean_signed_ig": -0.0008783788573844926,
-    "relative_importance_pct": 1.4236337017285021
-  },
-  {
-    "feature": "MesinCuci_Jumlah",
-    "mean_absolute_ig": 0.007168569114306226,
-    "mean_signed_ig": 0.007168569100660442,
-    "relative_importance_pct": 1.40299576321352
-  },
-  {
-    "feature": "Kulkas_Energi_kWhPerHari",
-    "mean_absolute_ig": 0.0070695060420859724,
-    "mean_signed_ig": 0.006483162231752132,
-    "relative_importance_pct": 1.383607644273778
+    "mean_absolute_ig": 0.9025740354426212,
+    "mean_signed_ig": -0.4916802057770379,
+    "relative_importance_pct": 7.871989360068247
   },
   {
     "feature": "AC_PK_Kategori",
-    "mean_absolute_ig": 0.006536721716245744,
-    "mean_signed_ig": 0.001995379477343498,
-    "relative_importance_pct": 1.2793338150142335
+    "mean_absolute_ig": 0.8361922690564463,
+    "mean_signed_ig": 0.2709253919941837,
+    "relative_importance_pct": 7.293026817191371
   },
   {
     "feature": "Alat_Lain_3_Jenis",
-    "mean_absolute_ig": 0.006532357038003955,
-    "mean_signed_ig": 0.00293460357598706,
-    "relative_importance_pct": 1.278479582463305
+    "mean_absolute_ig": 0.6535261400687078,
+    "mean_signed_ig": 0.10733219750361638,
+    "relative_importance_pct": 5.699865738575626
   },
   {
-    "feature": "Kulkas_Kategori",
-    "mean_absolute_ig": 0.005901360793662469,
-    "mean_signed_ig": -0.0002944585416407741,
-    "relative_importance_pct": 1.1549842177261505
+    "feature": "Alat_Lain_1_Jumlah",
+    "mean_absolute_ig": 0.5939223516092177,
+    "mean_signed_ig": -0.18303267473556203,
+    "relative_importance_pct": 5.180018756335804
   },
   {
-    "feature": "Jumlah_Anggota_Keluarga",
-    "mean_absolute_ig": 0.005766231378692938,
-    "mean_signed_ig": 0.001312216282799969,
-    "relative_importance_pct": 1.1285373782433006
-  },
-  {
-    "feature": "Alat_Lain_1_Kategori",
-    "mean_absolute_ig": 0.0056688984075461855,
-    "mean_signed_ig": 0.0056688984075461855,
-    "relative_importance_pct": 1.1094878658563234
-  },
-  {
-    "feature": "TV_Energi_kWhPerHari",
-    "mean_absolute_ig": 0.0053320294124036055,
-    "mean_signed_ig": 0.0007174258422853049,
-    "relative_importance_pct": 1.0435575852931045
-  },
-  {
-    "feature": "Kipas_Kategori",
-    "mean_absolute_ig": 0.005156374503910754,
-    "mean_signed_ig": 0.0013335316569093592,
-    "relative_importance_pct": 1.0091793030343332
-  },
-  {
-    "feature": "Rasio_Fisika_vs_Frekuensi",
-    "mean_absolute_ig": 0.004330581384702501,
-    "mean_signed_ig": 0.001565714065581513,
-    "relative_importance_pct": 0.8475592880681827
-  },
-  {
-    "feature": "Alat_Lain_3_Energi_kWhPerHari",
-    "mean_absolute_ig": 0.0031568713566656366,
-    "mean_signed_ig": 0.0019250805667218418,
-    "relative_importance_pct": 0.6178467512537404
-  },
-  {
-    "feature": "Alat_Lain_2_Energi_kWhPerHari",
-    "mean_absolute_ig": 0.003143991392158467,
-    "mean_signed_ig": 0.003109616688353374,
-    "relative_importance_pct": 0.615325950331582
+    "feature": "RiceCooker_Kategori",
+    "mean_absolute_ig": 0.5447881826555138,
+    "mean_signed_ig": -0.00967265921358389,
+    "relative_importance_pct": 4.7514847635208275
   },
   {
     "feature": "Alat_Lain_1_Jenis",
-    "mean_absolute_ig": 0.0029184585890993007,
-    "mean_signed_ig": 0.0015826260260287197,
-    "relative_importance_pct": 0.5711858210934889
+    "mean_absolute_ig": 0.5244062721503836,
+    "mean_signed_ig": 0.08251077097016846,
+    "relative_importance_pct": 4.5737196425071645
   },
   {
-    "feature": "Alat_Lain_3_Kategori",
-    "mean_absolute_ig": 0.0028748610082396375,
-    "mean_signed_ig": 0.0028748610082396375,
-    "relative_importance_pct": 0.5626531250620878
+    "feature": "Alat_Lain_1_Energi_kWhPerHari",
+    "mean_absolute_ig": 0.501003506528091,
+    "mean_signed_ig": -0.13200440917325765,
+    "relative_importance_pct": 4.3696074979732105
   },
   {
-    "feature": "MesinCuci_Kategori",
-    "mean_absolute_ig": 0.0024894022288210224,
-    "mean_signed_ig": -5.776837399756214e-05,
-    "relative_importance_pct": 0.4872130998918609
+    "feature": "Alat_Lain_2_Jumlah",
+    "mean_absolute_ig": 0.4584250979507914,
+    "mean_signed_ig": -0.151101004067624,
+    "relative_importance_pct": 3.998250948673882
+  },
+  {
+    "feature": "AC_Kategori",
+    "mean_absolute_ig": 0.44926810965685104,
+    "mean_signed_ig": -0.049328790737452624,
+    "relative_importance_pct": 3.918386348552942
+  },
+  {
+    "feature": "Kulkas_Jumlah",
+    "mean_absolute_ig": 0.4373123581397813,
+    "mean_signed_ig": 0.16292001229796896,
+    "relative_importance_pct": 3.8141117460957172
+  },
+  {
+    "feature": "Alat_Lain_3_Jumlah",
+    "mean_absolute_ig": 0.39569841334140216,
+    "mean_signed_ig": 0.11272803656472448,
+    "relative_importance_pct": 3.4511669705763763
+  },
+  {
+    "feature": "RiceCooker_Energi_kWhPerHari",
+    "mean_absolute_ig": 0.3116512313672308,
+    "mean_signed_ig": 0.026755934292963877,
+    "relative_importance_pct": 2.718131788681364
+  },
+  {
+    "feature": "Kulkas_Energi_kWhPerHari",
+    "mean_absolute_ig": 0.2582517625977143,
+    "mean_signed_ig": 0.11636740153024228,
+    "relative_importance_pct": 2.2523970860641027
+  },
+  {
+    "feature": "MesinCuci_Jumlah",
+    "mean_absolute_ig": 0.24862165900759123,
+    "mean_signed_ig": -0.07738553475206374,
+    "relative_importance_pct": 2.1684061113396553
+  },
+  {
+    "feature": "Kipas_Jumlah",
+    "mean_absolute_ig": 0.16431855798705755,
+    "mean_signed_ig": -0.02474142606336187,
+    "relative_importance_pct": 1.4331388776340512
   },
   {
     "feature": "Alat_Lain_2_Kategori",
-    "mean_absolute_ig": 0.0013573854549935773,
-    "mean_signed_ig": 0.0013573854549935773,
-    "relative_importance_pct": 0.2656605540153118
+    "mean_absolute_ig": 0.1479387841528954,
+    "mean_signed_ig": -0.02408305730592435,
+    "relative_importance_pct": 1.290279233682942
+  },
+  {
+    "feature": "AC_Jumlah",
+    "mean_absolute_ig": 0.14165386640794253,
+    "mean_signed_ig": 0.04575547983958206,
+    "relative_importance_pct": 1.2354640011653006
+  },
+  {
+    "feature": "Alat_Lain_3_Energi_kWhPerHari",
+    "mean_absolute_ig": 0.10061215373533469,
+    "mean_signed_ig": -0.03069178679143203,
+    "relative_importance_pct": 0.8775100685338251
+  },
+  {
+    "feature": "TV_Jumlah",
+    "mean_absolute_ig": 0.08740350797881269,
+    "mean_signed_ig": -0.02527502125692016,
+    "relative_importance_pct": 0.7623080853466387
+  },
+  {
+    "feature": "TV_Kategori",
+    "mean_absolute_ig": 0.08696495658872946,
+    "mean_signed_ig": -0.06554297356543626,
+    "relative_importance_pct": 0.7584831671227443
+  },
+  {
+    "feature": "Alat_Lain_1_Kategori",
+    "mean_absolute_ig": 0.06523589365404411,
+    "mean_signed_ig": -0.06523589365404411,
+    "relative_importance_pct": 0.5689685727413392
+  },
+  {
+    "feature": "RiceCooker_Jumlah",
+    "mean_absolute_ig": 0.052768102674846065,
+    "mean_signed_ig": 0.009520852216687813,
+    "relative_importance_pct": 0.46022811037730593
+  },
+  {
+    "feature": "Alat_Lain_2_Jenis",
+    "mean_absolute_ig": 0.03597541225198323,
+    "mean_signed_ig": 0.009785641643751475,
+    "relative_importance_pct": 0.3137671275163604
+  },
+  {
+    "feature": "Alat_Lain_2_Energi_kWhPerHari",
+    "mean_absolute_ig": 0.02371538230748857,
+    "mean_signed_ig": -0.0020571449209365877,
+    "relative_importance_pct": 0.20683869673134306
+  },
+  {
+    "feature": "Alat_Lain_3_Kategori",
+    "mean_absolute_ig": 0.017623468111313656,
+    "mean_signed_ig": -0.017623468111313656,
+    "relative_importance_pct": 0.15370678527410694
+  },
+  {
+    "feature": "Kulkas_Kategori",
+    "mean_absolute_ig": 0.015295054465597424,
+    "mean_signed_ig": 0.001911912047753539,
+    "relative_importance_pct": 0.1333990357431477
+  },
+  {
+    "feature": "MesinCuci_Kategori",
+    "mean_absolute_ig": 0.01322772460790167,
+    "mean_signed_ig": -0.003240527591798381,
+    "relative_importance_pct": 0.11536838340386159
+  },
+  {
+    "feature": "TV_Energi_kWhPerHari",
+    "mean_absolute_ig": 0.012287083157206408,
+    "mean_signed_ig": 0.008407571653520149,
+    "relative_importance_pct": 0.10716438107192991
+  },
+  {
+    "feature": "Kipas_Kategori",
+    "mean_absolute_ig": 0.012052781484308783,
+    "mean_signed_ig": 0.0008777578850291845,
+    "relative_importance_pct": 0.10512086973250633
+  },
+  {
+    "feature": "Kipas_Energi_kWhPerHari",
+    "mean_absolute_ig": 0.008156549037213533,
+    "mean_signed_ig": -0.0018035987405713772,
+    "relative_importance_pct": 0.07113905864169048
+  },
+  {
+    "feature": "MesinCuci_Energi_kWhPerHari",
+    "mean_absolute_ig": 0.006856089338337037,
+    "mean_signed_ig": 0.0010613228417234249,
+    "relative_importance_pct": 0.05979682574914663
+  },
+  {
+    "feature": "Status_Subsidi_Listrik",
+    "mean_absolute_ig": 0.0,
+    "mean_signed_ig": 0.0,
+    "relative_importance_pct": 0.0
   }
 ]

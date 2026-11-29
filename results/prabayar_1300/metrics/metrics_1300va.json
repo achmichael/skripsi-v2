@@ -1,35 +1,32 @@
 {
     "capacity": "1300",
     "train": {
-        "rmse": 2.9383444117811015,
-        "mae": 2.2283688134390682,
-        "mape": 16.359848468022243,
-        "r2": 0.7534136419921473,
+        "rmse": 4.273624423633685,
+        "mae": 3.5906005794026377,
+        "mape": 34.85790548130129,
+        "r2": 0.5236365615130978,
         "set_name": "train",
         "n_samples": 81
     },
     "validation": {
-        "rmse": 2.5451569882800897,
-        "mae": 1.673105856153351,
-        "mape": 13.757912398661365,
-        "r2": 0.8390502831230167,
+        "rmse": 3.900841090267317,
+        "mae": 3.0700594000541996,
+        "mape": 26.018493034491524,
+        "r2": 0.4246502992147496,
         "set_name": "validation",
         "n_samples": 20
     },
     "test": {
-        "rmse": 2.5451569882800897,
-        "mae": 1.673105856153351,
-        "mape": 13.757912398661365,
-        "r2": 0.8390502831230167,
+        "rmse": 3.900841090267317,
+        "mae": 3.0700594000541996,
+        "mape": 26.018493034491524,
+        "r2": 0.4246502992147496,
         "set_name": "test",
         "n_samples": 20
     },
     "metadata": {
         "capacity": "1300",
         "feature_columns": [
-            "Jumlah_Anggota_Keluarga",
-            "Nominal_Token_Terakhir_Rp",
-            "Frekuensi_Isi_Token_Per_Bulan",
             "Kulkas_Jumlah",
             "Kulkas_Kategori",
             "Kulkas_Energi_kWhPerHari",
@@ -49,8 +46,6 @@
             "MesinCuci_Jumlah",
             "MesinCuci_Kategori",
             "MesinCuci_Energi_kWhPerHari",
-            "Durasi_Dari_Frekuensi",
-            "Rasio_Fisika_vs_Frekuensi",
             "Alat_Lain_1_Jenis",
             "Alat_Lain_1_Jumlah",
             "Alat_Lain_1_Kategori",
@@ -62,30 +57,33 @@
             "Alat_Lain_3_Jenis",
             "Alat_Lain_3_Jumlah",
             "Alat_Lain_3_Kategori",
-            "Alat_Lain_3_Energi_kWhPerHari"
+            "Alat_Lain_3_Energi_kWhPerHari",
+            "Status_Subsidi_Listrik",
+            "Estimasi_kWh_Didapat",
+            "Estimasi_Fisika_Durasi_Hari"
         ],
         "target_col": "Token_Habis_Dalam_Hari",
-        "use_log_transform": true,
-        "epochs_trained": 67,
-        "best_epoch": 17,
-        "best_val_loss": 0.012334691427929784,
+        "use_log_transform": false,
+        "epochs_trained": 63,
+        "best_epoch": 13,
+        "best_val_loss": 15.21656121151791,
         "k_folds": 5,
         "cv_summary": {
             "mae": {
-                "mean": 2.786944225293102,
-                "std": 0.6353703360265441
+                "mean": 3.843980682065567,
+                "std": 0.5327708986034979
             },
             "rmse": {
-                "mean": 3.650769778510333,
-                "std": 0.6571174857731502
+                "mean": 4.81661970732691,
+                "std": 0.8109209277665481
             },
             "mape": {
-                "mean": 19.986547873507114,
-                "std": 3.9587704568353432
+                "mean": 32.99667766192598,
+                "std": 5.095083854204898
             },
             "r2": {
-                "mean": 0.594856825375804,
-                "std": 0.17246554193484348
+                "mean": 0.34728103118210496,
+                "std": 0.10927943613003407
             }
         },
         "cv_folds": [
@@ -93,56 +91,56 @@
                 "fold": 1,
                 "train_samples": 80,
                 "validation_samples": 21,
-                "best_epoch": 24,
-                "best_val_loss": 0.018174370432564906,
-                "mae": 2.867930805027193,
-                "rmse": 3.5774011435957114,
-                "mape": 22.56995490429152,
-                "r2": 0.6914928928697293
+                "best_epoch": 8,
+                "best_val_loss": 33.52338584650062,
+                "mae": 4.530015328004463,
+                "rmse": 5.789938328384907,
+                "mape": 39.943416124877146,
+                "r2": 0.1918763989118415
             },
             {
                 "fold": 2,
                 "train_samples": 81,
                 "validation_samples": 20,
-                "best_epoch": 17,
-                "best_val_loss": 0.012334691427929784,
-                "mae": 1.673105856153351,
-                "rmse": 2.5451569882800897,
-                "mape": 13.757912398661365,
-                "r2": 0.8390502831230167
+                "best_epoch": 9,
+                "best_val_loss": 29.252354014884922,
+                "mae": 4.0778657736726664,
+                "rmse": 5.408544537570614,
+                "mape": 34.98472458545504,
+                "r2": 0.2731882970399423
             },
             {
                 "fold": 3,
                 "train_samples": 81,
                 "validation_samples": 20,
-                "best_epoch": 12,
-                "best_val_loss": 0.014224167757142308,
-                "mae": 3.1905820226942536,
-                "rmse": 3.8961184901822765,
-                "mape": 19.97739568744939,
-                "r2": 0.42604257155380953
+                "best_epoch": 13,
+                "best_val_loss": 15.21656121151791,
+                "mae": 3.0700594000541996,
+                "rmse": 3.900841090267317,
+                "mape": 26.018493034491524,
+                "r2": 0.4246502992147496
             },
             {
                 "fold": 4,
                 "train_samples": 81,
                 "validation_samples": 20,
-                "best_epoch": 21,
-                "best_val_loss": 0.018997080852470517,
-                "mae": 3.159467201762884,
-                "rmse": 4.158937977847082,
-                "mape": 24.109411259479803,
-                "r2": 0.5667957131948673
+                "best_epoch": 58,
+                "best_val_loss": 23.698540557150338,
+                "mae": 3.7855008349871766,
+                "rmse": 4.868114682004763,
+                "mape": 32.73280296888398,
+                "r2": 0.4064606960828918
             },
             {
                 "fold": 5,
                 "train_samples": 81,
                 "validation_samples": 20,
-                "best_epoch": 73,
-                "best_val_loss": 0.015643477723283106,
-                "mae": 3.043635240827827,
-                "rmse": 4.076234292646506,
-                "mape": 19.518065117653503,
-                "r2": 0.45090266613759755
+                "best_epoch": 18,
+                "best_val_loss": 16.938656399355118,
+                "mae": 3.756462073609329,
+                "rmse": 4.1156598984069515,
+                "mape": 31.303951595922193,
+                "r2": 0.4402294646610999
             }
         ]
     }

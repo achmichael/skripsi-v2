@@ -4,7 +4,6 @@ import argparse
 
 from core.config.config import configs
 from core.losses.mse import MSE
-from core.losses.asymmetric_mse import AsymmetricMSE
 from utils.helper import create_model
 
 from training.trainer import Trainer
@@ -16,7 +15,7 @@ import json
 import numpy as np
 
 
-def train_model(capacity, use_asymmetric=True, verbose=True):
+def train_model(capacity, verbose=True):
     if capacity not in configs["models_config"]:
         raise ValueError(f"Capacity {capacity} tidak tersedia")
 
@@ -210,12 +209,6 @@ def main():
         help="Train semua capacity"
     )
     parser.add_argument(
-        "--loss",
-        choices=["mse", "asymmetric"],
-        default="mse",
-        help="Jenis loss function (default: asymmetric)"
-    )
-    parser.add_argument(
         "--no-analysis",
         action="store_true",
         help="Skip feature importance analysis"
@@ -239,13 +232,11 @@ def main():
         parser.print_help()
         sys.exit(1)
 
-    use_asymmetric = (args.loss == "asymmetric")
-
     print("\n" + "="*60)
     print("TRAINING PIPELINE - PREDIKSI DURASI TOKEN LISTRIK")
     print("="*60)
     print(f"Capacities: {', '.join(capacities)} VA")
-    print(f"Loss Function: {args.loss.upper()}")
+    print("Loss Function: MSE")
     print(f"Feature Analysis: {'Enabled' if not args.no_analysis else 'Disabled'}")
     print("="*60 + "\n")
 
@@ -257,7 +248,6 @@ def main():
             # Training
             train_result = train_model(
                 capacity=capacity,
-                use_asymmetric=use_asymmetric,
                 verbose=args.verbose
             )
 

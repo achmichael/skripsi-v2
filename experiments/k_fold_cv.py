@@ -85,15 +85,6 @@ class KFoldCrossValidation:
             "r2": float(r2),
         }
 
-    @staticmethod
-    def _denormalize(y_scaled, y_scaler, inverse_fn, use_log=False):
-        if y_scaler is None or inverse_fn is None:
-            return y_scaled
-        flat = np.asarray(y_scaled).reshape(-1).tolist()
-        return np.array(
-            inverse_fn(flat, y_scaler, use_log), dtype=np.float64
-        ).reshape(np.asarray(y_scaled).shape)
-
     def evaluate(
             self,
             X,
@@ -104,19 +95,18 @@ class KFoldCrossValidation:
             trainer_params,
             feature_columns,
             encoding_cols=(),
-            inverse_fn=None,
-            use_log=False,
             seed=None,
             verbose=True,
         ):
             """
             Setiap fold membuat model dan Trainer baru.
 
-            Scaling fit hanya pada data training fold tersebut, lalu
-            diterapkan ke validation fold (tanpa fit ulang).
+            Scaling fitur (MinMax) hanya pada data training fold tersebut,
+            lalu diterapkan ke validation fold (tanpa fit ulang). Target tidak
+            di-scale dan tidak memakai log transform, sama seperti train.py.
 
             model_factory:
-                Contoh: MLP
+                Contoh: create_model(capacity, layer_sizes)
 
             trainer_factory:
                 Class Trainer yang menyediakan fit(...).
@@ -125,23 +115,14 @@ class KFoldCrossValidation:
                 Dipakai oleh selective_feature_scaling agar kolom yang
                 dikecualikan sama dengan train.py.
 
-            inverse_fn, use_log:
-                Dipakai untuk mengembalikan target & prediksi ke skala asli
-                sebelum menghitung metrik.
-
             seed:
                 Seed dasar. Seed fold = seed + fold_number, di-set sebelum
-                inisialisasi bobot model.
+                inisialisasi bobot model dan sebelum training.
 
             verbose:
                 Jika True, cetak metrik setiap fold.
             """
             from utils.helper import selective_feature_scaling
-            from transformation.target import fit_minmax_scaler, transform_minmax
-            from transformation.inverse_transform import inverse_transform_target
-
-            if inverse_fn is None:
-                inverse_fn = inverse_transform_target
 
             X = np.asarray(X)
             y = np.asarray(y)
@@ -175,24 +156,20 @@ class KFoldCrossValidation:
                         encoding_cols=encoding_cols,
                     )
                 )
-                y_scaler = fit_minmax_scaler(y_train)
-                y_train_scaled = transform_minmax(y_train, y_scaler)
-                y_val_scaled = transform_minmax(y_val, y_scaler)
-
                 X_train_np = np.asarray(X_train_scaled, dtype=np.float32)
                 X_val_np = np.asarray(X_val_scaled, dtype=np.float32)
-                y_train_np = np.asarray(
-                    y_train_scaled, dtype=np.float32
-                ).reshape(-1, 1)
-                y_val_np = np.asarray(
-                    y_val_scaled, dtype=np.float32
-                ).reshape(-1, 1)
+                y_train_np = np.asarray(y_train, dtype=np.float32).reshape(-1, 1)
+                y_val_np = np.asarray(y_val, dtype=np.float32).reshape(-1, 1)
 
                 # Seed sebelum inisialisasi bobot agar reproducible.
                 np.random.seed(int(base_seed) + fold_number)
 
                 # Buat model baru agar bobot antarfold tidak terbawa.
                 model = model_factory(**model_params)
+
+                # Seed ulang sebelum training agar shuffle mini-batch sama
+                # dengan train.py (model dibuat dengan seed 42 di create_model).
+                np.random.seed(int(base_seed) + fold_number)
                 trainer = trainer_factory(**trainer_params)
 
                 model, history, best_epoch = trainer.fit(
@@ -205,13 +182,9 @@ class KFoldCrossValidation:
 
                 y_pred = model.forward(X_val_np)
 
-                # Kembalikan ke skala asli sebelum menghitung metrik.
-                y_val_eval = self._denormalize(
-                    y_val_np, y_scaler, inverse_fn, use_log
-                )
-                y_pred_eval = self._denormalize(
-                    y_pred, y_scaler, inverse_fn, use_log
-                )
+                # Target tidak di-scale: metrik langsung pada nilai asli (hari).
+                y_val_eval = y_val_np.reshape(-1)
+                y_pred_eval = y_pred.reshape(-1)
 
                 metrics = self.calculate_metrics(y_val_eval, y_pred_eval)
 
@@ -224,7 +197,6 @@ class KFoldCrossValidation:
                     "y_val": y_val_eval,
                     "y_pred": y_pred_eval,
                     "x_scaler": x_scaler,
-                    "y_scaler": y_scaler,
                     **metrics,
                 }
 
@@ -321,13 +293,10 @@ if __name__ == "__main__":
 
     from preprocessing.preprocess import preprocess
     from feature_extraction.feature_extraction import extractor
-    from core.models.mlp import MLP
-    from core.losses.asymmetric_mse import AsymmetricMSE
-    from core.optimizers.adam import Adam
+    from core.losses.mse import MSE
     from core.config.config import configs
-    from training.early_stopping import EarlyStopping
-    from training.gradient_clipping import clip_gradients
-    from core.regularizers.l2 import L2Regularizer
+    from training.trainer import Trainer
+    from utils.helper import create_model
 
     parser = argparse.ArgumentParser(description="K-Fold Cross Validation")
     parser.add_argument("--capacity", type=str, default="900", choices=["900", "1300", "2200"],
@@ -381,7 +350,7 @@ if __name__ == "__main__":
     # Define factories
     def model_factory(input_size, hidden_layers):
         layer_sizes = [input_size] + hidden_layers + [1]
-        return MLP(layer_sizes)
+        return create_model(args.capacity, layer_sizes)
 
     def trainer_factory(
             learning_rate,
@@ -390,96 +359,31 @@ if __name__ == "__main__":
             patience,
             min_delta,
             clip_value,
-            asymmetric_alpha,
-            asymmetric_beta,
         ):
-        class SimpleTrainer:
-            def __init__(self):
-                self.lr = learning_rate
-                self.batch_size = batch_size
-                self.l2_lambda = l2_lambda
-                self.patience = patience
-                self.min_delta = min_delta
-                self.clip_value = clip_value
-                self.asymmetric_alpha = asymmetric_alpha
-                self.asymmetric_beta = asymmetric_beta
-
+        class CVTrainer:
             def fit(self, model, X_train, y_train, X_val, y_val):
-                loss_fn = AsymmetricMSE(
-                    alpha=self.asymmetric_alpha,
-                    beta=self.asymmetric_beta,
+                cfg_train = {
+                    "learning_rate": learning_rate,
+                    "batch_size": batch_size,
+                    "l2_lambda": l2_lambda,
+                    "patience": patience,
+                    "min_delta": min_delta,
+                    "clip_value": clip_value,
+                }
+                history, early_stopping = Trainer._train_fold(
+                    model=model,
+                    loss=MSE(),
+                    x_train_np=X_train,
+                    y_train_np=y_train,
+                    x_val_np=X_val,
+                    y_val_np=y_val,
+                    cfg=cfg_train,
+                    epochs=1000,
+                    verbose=False,
                 )
-                optimizer = Adam(self.lr)
-                regularizer = L2Regularizer(lambda_=self.l2_lambda)
-                early_stopping = EarlyStopping(
-                    patience=self.patience,
-                    min_delta=self.min_delta,
-                    mode="min",
-                )
-
-                history = {"train_loss": [], "val_loss": []}
-
-                for epoch in range(1, 1001):
-                    # Shuffle
-                    indices = np.random.permutation(len(X_train))
-                    X_shuffled = X_train[indices]
-                    y_shuffled = y_train[indices]
-
-                    # Mini-batch training
-                    epoch_losses = []
-                    num_batches = (len(X_train) + self.batch_size - 1) // self.batch_size
-
-                    for i in range(num_batches):
-                        start_idx = i * self.batch_size
-                        end_idx = min(start_idx + self.batch_size, len(X_train))
-                        x_batch = X_shuffled[start_idx:end_idx]
-                        y_batch = y_shuffled[start_idx:end_idx]
-
-                        # Forward
-                        y_pred = model.forward(x_batch)
-                        batch_loss = loss_fn.forward(y_pred, y_batch)
-
-                        # Backward
-                        grad_loss = loss_fn.backward(y_pred, y_batch)
-                        model.backward(grad_loss)
-
-                        # Regularization
-                        trainable_params = model.get_trainable_layers()
-                        regularizer.apply_to_gradients(trainable_params, y_batch)
-
-                        # Gradient clipping
-                        clip_gradients(model, self.clip_value)
-
-                        # Update
-                        optimizer.update(trainable_params)
-
-                        epoch_losses.append(batch_loss)
-
-                    # Training loss
-                    train_loss = np.mean(epoch_losses)
-
-                    # Add L2 penalty
-                    if self.l2_lambda > 0:
-                        weights_list = [layer.weights for layer in model.layers
-                                        if hasattr(layer, 'weights') and layer.weights is not None]
-                        l2_penalty = regularizer.compute_loss(weights_list, y_batch)
-                        train_loss += l2_penalty
-
-                    history["train_loss"].append(float(train_loss))
-
-                    # Validation loss
-                    y_pred_val = model.forward(X_val)
-                    val_loss = loss_fn.forward(y_pred_val, y_val)
-                    history["val_loss"].append(float(val_loss))
-
-                    # Early stopping
-                    should_stop = early_stopping.step(val_loss, epoch, model)
-                    if should_stop:
-                        break
-
                 return model, history, early_stopping.best_epoch
 
-        return SimpleTrainer()
+        return CVTrainer()
 
     # Model and trainer parameters
     model_params = {
@@ -494,8 +398,6 @@ if __name__ == "__main__":
         "patience": cfg["patience"],
         "min_delta": cfg["min_delta"],
         "clip_value": cfg["clip_value"],
-        "asymmetric_alpha": cfg["asymmetric_alpha"],
-        "asymmetric_beta": cfg["asymmetric_beta"],
     }
 
     print(f"\nTrainer parameters:")
@@ -520,7 +422,6 @@ if __name__ == "__main__":
         trainer_params=trainer_params,
         feature_columns=feature_columns,
         encoding_cols=encoding_cols,
-        use_log=cfg["use_log_transform"],
         seed=args.seed,
     )
 
