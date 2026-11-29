@@ -3,8 +3,8 @@ Random Search Hyperparameter Tuning
 
 Module ini melakukan hyperparameter tuning menggunakan random search.
 Setiap kombinasi dievaluasi dengan k-fold cross-validation yang sama seperti
-pipeline utama (train.py): scaling fit per fold, model baru per fold, dan
-metrik dihitung pada skala target asli.
+pipeline utama (train.py): scaling fitur (MinMax) fit per fold, model baru per
+fold, loss MSE, target tidak di-scale, dan metrik dihitung pada skala asli.
 """
 
 import csv
@@ -15,25 +15,7 @@ from typing import Dict, List, Tuple, Callable, Optional, Any
 
 import numpy as np
 
-
-# ---------------------------------------------------------------------------
-# SEARCH SPACE
-# ---------------------------------------------------------------------------
-SEARCH_SPACE = {
-    # Arsitektur
-    "n_hidden_layers": [1, 2],
-    "hidden_1": [8, 16, 24, 32, 48, 64, 96, 128, 192, 256],
-    "hidden_2": [4, 8, 12, 16, 24, 32, 48, 64, 96, 128],
-    # Optimasi
-    "learning_rate": [1e-4, 3e-4, 5e-4, 1e-3, 3e-3, 5e-3, 1e-2, 3e-2, 5e-2],
-    "batch_size": [16, 32, 64, 128, 256],
-    # Regularisasi
-    "l2": [0.0, 1e-7, 1e-6, 1e-5, 1e-4, 5e-4, 1e-3, 1e-2],
-    # Early stopping
-    "patience": [5, 10, 15, 20, 30, 50],
-    # Gradient clipping
-    "clip_value": [0.1, 0.5, 1.0, 2.0, 5.0, 10.0],
-}
+from experiments.search_space import SEARCH_SPACE
 
 
 class HyperparameterSampler:
@@ -121,7 +103,7 @@ class RandomSearch:
     Random Search untuk hyperparameter tuning neural network.
 
     Perankingan berdasarkan rata-rata MAE k-fold cross-validation pada skala
-    target asli (inverse transformed).
+    target asli (target tidak di-scale).
     """
 
     ARCH_KEYS = ("n_hidden_layers", "hidden_1", "hidden_2")
@@ -139,8 +121,7 @@ class RandomSearch:
         verbose: bool = True,
         k_folds: int = 5,
         feature_columns: Optional[List[str]] = None,
-        encoding_cols: Optional[List[str]] = None,
-        use_log: bool = False
+        encoding_cols: Optional[List[str]] = None
     ):
         """
         Args:
@@ -156,7 +137,6 @@ class RandomSearch:
             k_folds: Jumlah fold cross-validation
             feature_columns: Nama fitur (untuk selective feature scaling)
             encoding_cols: Kolom yang tidak ikut di-scale
-            use_log: Apakah target memakai log transform (sama seperti train.py)
         """
         self.search_space = search_space
         self.n_trials = n_trials
@@ -169,7 +149,6 @@ class RandomSearch:
         self.encoding_cols = (
             set() if encoding_cols is None else set(encoding_cols)
         )
-        self.use_log = use_log
 
         self.sampler = HyperparameterSampler(
             search_space=search_space,
@@ -266,7 +245,6 @@ class RandomSearch:
                 trainer_params=trainer_params,
                 feature_columns=self.feature_columns,
                 encoding_cols=self.encoding_cols,
-                use_log=self.use_log,
                 seed=self.seed,
                 verbose=False,
             )
@@ -424,6 +402,7 @@ class RandomSearch:
 def main():
     """Entry point untuk command line interface."""
     import argparse
+    import json
     import sys
     import os
 
@@ -433,9 +412,9 @@ def main():
     from core.config.config import configs
     from preprocessing.preprocess import preprocess
     from feature_extraction.feature_extraction import extractor
-    from core.models.mlp import MLP
-    from core.losses.asymmetric_mse import AsymmetricMSE
+    from core.losses.mse import MSE
     from training.trainer import Trainer
+    from utils.helper import create_model
 
     # Parse arguments
     parser = argparse.ArgumentParser(
@@ -512,9 +491,9 @@ def main():
 
     # Define model factory
     def model_factory(input_size: int, hidden_layers: List[int]):
-        """Create MLP model dengan arsitektur tertentu."""
+        """Create model sesuai kapasitas, sama seperti train.py."""
         layer_sizes = [input_size] + hidden_layers + [1]
-        return MLP(layer_sizes)
+        return create_model(args.capacity, layer_sizes)
 
     # Define trainer factory
     def trainer_factory(
@@ -539,13 +518,9 @@ def main():
             """Trainer wrapper yang memakai logika Trainer._train_fold."""
 
             def fit(self, model, X_train, y_train, X_val, y_val):
-                loss_fn = AsymmetricMSE(
-                    beta=cfg["asymmetric_beta"],
-                    alpha=cfg["asymmetric_alpha"],
-                )
                 history, early_stopping = Trainer._train_fold(
                     model=model,
-                    loss=loss_fn,
+                    loss=MSE(),
                     x_train_np=X_train,
                     y_train_np=y_train,
                     x_val_np=X_val,
@@ -575,7 +550,6 @@ def main():
         k_folds=args.folds,
         feature_columns=feature_columns,
         encoding_cols=encoding_cols,
-        use_log=cfg["use_log_transform"],
     )
 
     random_search.fit(X, y)
@@ -620,6 +594,37 @@ def main():
     print("=" * 70)
     print(f"Results saved to: {args.output}")
     print("=" * 70)
+
+    # Refit konfigurasi terbaik memakai pipeline train.py agar model dan
+    # scaler yang dihasilkan identik dengan pipeline utama.
+    if random_search.best_params:
+        best_result = random_search.get_results(top_k=1)[0]
+        best_params_path = os.path.splitext(args.output)[0] + "_best_params.json"
+        with open(best_params_path, "w", encoding="utf-8") as f:
+            json.dump(
+                {
+                    "params": random_search.best_params,
+                    "hidden_layers": best_result["hidden_layers"],
+                    "cv_mae": random_search.best_score,
+                },
+                f,
+                indent=2,
+            )
+        print(f"Best params saved to: {best_params_path}")
+
+        cfg["hidden_layers"] = best_result["hidden_layers"]
+        cfg["learning_rate"] = random_search.best_params["learning_rate"]
+        cfg["batch_size"] = random_search.best_params["batch_size"]
+        cfg["l2_lambda"] = random_search.best_params["l2"]
+        cfg["patience"] = random_search.best_params["patience"]
+        cfg["clip_value"] = random_search.best_params["clip_value"]
+
+        from train import train_model
+
+        print("Refitting best configuration with train.py pipeline...")
+        refit_result = train_model(capacity=args.capacity, verbose=False)
+        random_search.best_model = refit_result["model"]
+        print(f"Model and scalers saved to {cfg['model_path']}")
 
 
 if __name__ == "__main__":
