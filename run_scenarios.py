@@ -218,7 +218,7 @@ def _run_cv(capacity, scenario, cfg, k_folds=5, seed=42, epochs=1000,
             x_train_np = np.asarray(x_train_scaled, dtype=np.float32)
             x_val_np = np.asarray(x_val_scaled, dtype=np.float32)
 
-        model, _, early_stopping = _train_model(
+        model, history, early_stopping = _train_model(
             capacity, cfg, x_train_np, y_train_np, x_val_np, y_val_np,
             seed + fold_number, epochs,
         )
@@ -251,7 +251,19 @@ def _run_cv(capacity, scenario, cfg, k_folds=5, seed=42, epochs=1000,
             best = {
                 **fold_record,
                 "model": model,
+                "history": history,
                 "scaler": scaler,
+                "feature_columns": list(selected),
+                "target_col": target,
+                "use_log_transform": use_log,
+                "data": {
+                    "x_train": x_train_np,
+                    "y_train": y_train_np,
+                    "x_val": x_val_np,
+                    "y_val": y_val_np,
+                    "x_test": x_val_np,
+                    "y_test": y_val_np,
+                },
             }
 
     return folds, best, kept, dropped
@@ -276,7 +288,7 @@ def evaluate_hyperparams(capacity, scenario, hidden_layers, trainer_params,
 
 
 def run_experiment(capacity, scenario, k_folds=5, seed=42, epochs=1000,
-                   hyperparams=None, save=True):
+                   hyperparams=None, save=True, include_runtime=False):
     if capacity not in configs["models_config"]:
         raise ValueError(f"Golongan {capacity} tidak tersedia")
     if scenario not in SCENARIOS:
@@ -327,6 +339,45 @@ def run_experiment(capacity, scenario, k_folds=5, seed=42, epochs=1000,
         "cv_summary": summary,
     }
 
+    runtime = {
+        "model": best["model"],
+        "history": best["history"],
+        "scalers": {
+            "x_scaler": best["scaler"],
+            "use_log": cfg["use_log_transform"],
+        },
+        "data": best["data"],
+        "metadata": {
+            "capacity": capacity,
+            "scenario": scenario,
+            "feature_columns": best["feature_columns"],
+            "target_col": best["target_col"],
+            "use_log_transform": best["use_log_transform"],
+            "epochs_trained": len(best["history"]["train_loss"]),
+            "best_epoch": best["best_epoch"],
+            "best_val_loss": best["best_val_loss"],
+            "k_folds": k_folds,
+            "cv_summary": summary,
+            "cv_folds": [
+                {
+                    key: fold[key]
+                    for key in (
+                        "fold",
+                        "train_samples",
+                        "validation_samples",
+                        "best_epoch",
+                        "best_val_loss",
+                        "mae",
+                        "rmse",
+                        "mape",
+                        "r2",
+                    )
+                }
+                for fold in folds
+            ],
+        },
+    }
+
     print(f"\n  CV MAE  : {summary['mae']['mean']:.4f} ± {summary['mae']['std']:.4f}")
     print(f"  CV RMSE : {summary['rmse']['mean']:.4f} ± {summary['rmse']['std']:.4f}")
     print(f"  CV MAPE : {summary['mape']['mean']:.2f} ± {summary['mape']['std']:.2f} %")
@@ -334,6 +385,8 @@ def run_experiment(capacity, scenario, k_folds=5, seed=42, epochs=1000,
     print(f"  Fitur terpilih (fold terbaik): {best['selected_features']}")
 
     if not save:
+        if include_runtime:
+            result["runtime"] = runtime
         return result
 
     out_dir = Path(f"results/prabayar_{capacity}/{scenario}")
@@ -358,6 +411,9 @@ def run_experiment(capacity, scenario, k_folds=5, seed=42, epochs=1000,
 
     with open(metrics_dir / "summary.json", "w") as f:
         json.dump(result, f, indent=2)
+
+    if include_runtime:
+        result["runtime"] = runtime
 
     return result
 
