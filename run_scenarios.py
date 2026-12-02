@@ -10,7 +10,6 @@ Ringkasan: results/comparison_summary.csv dan results/comparison_summary.md
 
 import argparse
 import json
-import os
 from pathlib import Path
 
 import numpy as np
@@ -51,8 +50,39 @@ def _cfg_train(cfg):
     }
 
 
+def _hyperparams_to_cfg(base_cfg, hyperparams):
+    """Terjemahkan parameter search space menjadi config model."""
+    cfg = dict(base_cfg)
+    if not hyperparams:
+        return cfg
+
+    if hyperparams.get("hidden_layers") is not None:
+        cfg["hidden_layers"] = list(hyperparams["hidden_layers"])
+    elif hyperparams.get("n_hidden_layers") is not None:
+        n_layers = int(hyperparams["n_hidden_layers"])
+        layers = [int(hyperparams["hidden_1"])]
+        if n_layers == 2 and hyperparams.get("hidden_2") is not None:
+            layers.append(int(hyperparams["hidden_2"]))
+        cfg["hidden_layers"] = layers
+
+    mapping = {
+        "learning_rate": "learning_rate",
+        "batch_size": "batch_size",
+        "l2": "l2_lambda",
+        "l2_lambda": "l2_lambda",
+        "patience": "patience",
+        "clip_value": "clip_value",
+        "min_delta": "min_delta",
+    }
+    for source, dest in mapping.items():
+        value = hyperparams.get(source)
+        if value is not None:
+            cfg[dest] = value
+
+    return cfg
+
+
 def _train_model(capacity, cfg, x_train, y_train, x_val, y_val, seed, epochs):
-    print('hidden layers', cfg["hidden_layers"])
     np.random.seed(int(seed))
     layer_sizes = [x_train.shape[1]] + list(cfg["hidden_layers"]) + [1]
     model = create_model(capacity, layer_sizes)
@@ -117,37 +147,16 @@ def _model_to_dict(model, capacity, selected, scenario, feature_set):
     }
 
 
-def run_experiment(capacity, scenario, k_folds=5, seed=42, epochs=1000):
-    if capacity not in configs["models_config"]:
-        raise ValueError(f"Golongan {capacity} tidak tersedia")
-    if scenario not in SCENARIOS:
-        raise ValueError(f"Skenario {scenario} tidak dikenal")
-
-    cfg = configs["models_config"][capacity]
+def _run_cv(capacity, scenario, cfg, k_folds=5, seed=42, epochs=1000,
+            verbose=False):
+    """Jalankan k-fold CV skenario dan kembalikan (folds, best, kept, dropped)."""
     spec = SCENARIOS[scenario]
     feature_set = spec["feature_set"]
     do_fs = spec["feature_selection"]
-
-    if feature_set == "ordinal":
-        encoding = ORDINAL_ENCODING
-    else:
-        encoding = "watt"
+    encoding = ORDINAL_ENCODING if feature_set == "ordinal" else "watt"
 
     raw = pd.read_csv(cfg["dataset_path"], encoding="utf-8-sig")
     kept, dropped = candidate_features(raw, feature_set)
-
-    print(f"\n{'=' * 70}")
-    print(f"{capacity} VA | {scenario} | set={feature_set} | FS={do_fs}")
-    print(f"{'=' * 70}")
-    print(f"Desain fitur : {len(FEATURE_SETS[feature_set])}")
-    print(f"Konstan dibuang: {dropped if dropped else 'tidak ada'}")
-    print(f"Fitur kandidat : {len(kept)}")
-
-    out_dir = Path(f"results/prabayar_{capacity}/{scenario}")
-    metrics_dir = out_dir / "metrics"
-    models_dir = out_dir / "models"
-    metrics_dir.mkdir(parents=True, exist_ok=True)
-    models_dir.mkdir(parents=True, exist_ok=True)
 
     encoding_cols = set(configs["preprocessing"]["no_scaling_cols"])
     target = cfg["target"]
@@ -185,7 +194,6 @@ def run_experiment(capacity, scenario, k_folds=5, seed=42, epochs=1000):
         x_val_np = np.asarray(x_val_scaled, dtype=np.float32)
 
         selected = list(columns)
-        ig_importance = None
 
         # Feature selection: latih model awal pada train fold, ranking |IG|,
         # pilih top-k, lalu latih ulang pada fitur terpilih (semua dari train).
@@ -194,7 +202,7 @@ def run_experiment(capacity, scenario, k_folds=5, seed=42, epochs=1000):
                 capacity, cfg, x_train_np, y_train_np, x_val_np, y_val_np,
                 seed + fold_number, epochs,
             )
-            selected, ig_importance = _ig_topk(selector, x_train_np, columns)
+            selected, _ = _ig_topk(selector, x_train_np, columns)
 
             indices = [columns.index(name) for name in selected]
             x_train = [[row[i] for i in indices] for row in x_train]
@@ -210,7 +218,7 @@ def run_experiment(capacity, scenario, k_folds=5, seed=42, epochs=1000):
             x_train_np = np.asarray(x_train_scaled, dtype=np.float32)
             x_val_np = np.asarray(x_val_scaled, dtype=np.float32)
 
-        model, history, early_stopping = _train_model(
+        model, _, early_stopping = _train_model(
             capacity, cfg, x_train_np, y_train_np, x_val_np, y_val_np,
             seed + fold_number, epochs,
         )
@@ -232,11 +240,12 @@ def run_experiment(capacity, scenario, k_folds=5, seed=42, epochs=1000):
         }
         folds.append(fold_record)
 
-        print(
-            f"  Fold {fold_number}: fitur={len(selected)} "
-            f"MAE={metrics['mae']:.4f} RMSE={metrics['rmse']:.4f} "
-            f"MAPE={metrics['mape']:.2f}% R2={metrics['r2']:.4f}"
-        )
+        if verbose:
+            print(
+                f"  Fold {fold_number}: fitur={len(selected)} "
+                f"MAE={metrics['mae']:.4f} RMSE={metrics['rmse']:.4f} "
+                f"MAPE={metrics['mape']:.2f}% R2={metrics['r2']:.4f}"
+            )
 
         if best is None or early_stopping.best_value < best["best_val_loss"]:
             best = {
@@ -245,21 +254,57 @@ def run_experiment(capacity, scenario, k_folds=5, seed=42, epochs=1000):
                 "scaler": scaler,
             }
 
-    summary = _summarize(folds)
+    return folds, best, kept, dropped
 
-    best_model_data = _model_to_dict(
-        best["model"], capacity, best["selected_features"], scenario, feature_set
+
+def evaluate_hyperparams(capacity, scenario, hidden_layers, trainer_params,
+                         k_folds=5, seed=42, epochs=1000):
+    """Evaluator untuk grid/random search: kembalikan fold MAE & best epoch."""
+    base_cfg = configs["models_config"][capacity]
+    hyperparams = {"hidden_layers": list(hidden_layers)}
+    hyperparams.update(trainer_params or {})
+    cfg = _hyperparams_to_cfg(base_cfg, hyperparams)
+
+    folds, _, _, _ = _run_cv(
+        capacity, scenario, cfg,
+        k_folds=k_folds, seed=seed, epochs=epochs, verbose=False,
     )
-    with open(models_dir / f"model_{capacity}_{scenario}.json", "w") as f:
-        json.dump(best_model_data, f, indent=2)
+    return (
+        [float(fold["mae"]) for fold in folds],
+        [int(fold["best_epoch"]) for fold in folds],
+    )
 
-    scaler_data = {
-        "x_scaler": best["scaler"],
-        "use_log_transform": use_log,
-        "selected_features": best["selected_features"],
-    }
-    with open(metrics_dir / "scalers.json", "w") as f:
-        json.dump(scaler_data, f, indent=2)
+
+def run_experiment(capacity, scenario, k_folds=5, seed=42, epochs=1000,
+                   hyperparams=None, save=True):
+    if capacity not in configs["models_config"]:
+        raise ValueError(f"Golongan {capacity} tidak tersedia")
+    if scenario not in SCENARIOS:
+        raise ValueError(f"Skenario {scenario} tidak dikenal")
+
+    base_cfg = configs["models_config"][capacity]
+    cfg = _hyperparams_to_cfg(base_cfg, hyperparams)
+    spec = SCENARIOS[scenario]
+    feature_set = spec["feature_set"]
+    do_fs = spec["feature_selection"]
+    encoding = ORDINAL_ENCODING if feature_set == "ordinal" else "watt"
+
+    raw = pd.read_csv(cfg["dataset_path"], encoding="utf-8-sig")
+    kept, dropped = candidate_features(raw, feature_set)
+
+    print(f"\n{'=' * 70}")
+    print(f"{capacity} VA | {scenario} | set={feature_set} | FS={do_fs}")
+    print(f"{'=' * 70}")
+    print(f"Desain fitur : {len(FEATURE_SETS[feature_set])}")
+    print(f"Konstan dibuang: {dropped if dropped else 'tidak ada'}")
+    print(f"Fitur kandidat : {len(kept)}")
+    print(f"Hidden layers  : {cfg['hidden_layers']}")
+
+    folds, best, kept, dropped = _run_cv(
+        capacity, scenario, cfg,
+        k_folds=k_folds, seed=seed, epochs=epochs, verbose=True,
+    )
+    summary = _summarize(folds)
 
     result = {
         "golongan": capacity,
@@ -281,14 +326,38 @@ def run_experiment(capacity, scenario, k_folds=5, seed=42, epochs=1000):
         "folds": folds,
         "cv_summary": summary,
     }
-    with open(metrics_dir / "summary.json", "w") as f:
-        json.dump(result, f, indent=2)
 
     print(f"\n  CV MAE  : {summary['mae']['mean']:.4f} ± {summary['mae']['std']:.4f}")
     print(f"  CV RMSE : {summary['rmse']['mean']:.4f} ± {summary['rmse']['std']:.4f}")
     print(f"  CV MAPE : {summary['mape']['mean']:.2f} ± {summary['mape']['std']:.2f} %")
     print(f"  CV R2   : {summary['r2']['mean']:.4f} ± {summary['r2']['std']:.4f}")
     print(f"  Fitur terpilih (fold terbaik): {best['selected_features']}")
+
+    if not save:
+        return result
+
+    out_dir = Path(f"results/prabayar_{capacity}/{scenario}")
+    metrics_dir = out_dir / "metrics"
+    models_dir = out_dir / "models"
+    metrics_dir.mkdir(parents=True, exist_ok=True)
+    models_dir.mkdir(parents=True, exist_ok=True)
+
+    best_model_data = _model_to_dict(
+        best["model"], capacity, best["selected_features"], scenario, feature_set
+    )
+    with open(models_dir / f"model_{capacity}_{scenario}.json", "w") as f:
+        json.dump(best_model_data, f, indent=2)
+
+    scaler_data = {
+        "x_scaler": best["scaler"],
+        "use_log_transform": cfg["use_log_transform"],
+        "selected_features": best["selected_features"],
+    }
+    with open(metrics_dir / "scalers.json", "w") as f:
+        json.dump(scaler_data, f, indent=2)
+
+    with open(metrics_dir / "summary.json", "w") as f:
+        json.dump(result, f, indent=2)
 
     return result
 

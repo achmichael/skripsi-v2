@@ -42,11 +42,11 @@ class TestFeatureSets(unittest.TestCase):
             raw = pd.read_csv(
                 f"dataset/prabayar_{capacity}.csv", encoding="utf-8-sig"
             )
-            _, dropped = candidate_features(raw, "watt")
+            _, dropped = candidate_features(raw, "ordinal")
             self.assertIn("Status_Subsidi_Listrik", dropped, capacity)
 
         raw = pd.read_csv("dataset/prabayar_900.csv", encoding="utf-8-sig")
-        _, dropped = candidate_features(raw, "watt")
+        _, dropped = candidate_features(raw, "ordinal")
         self.assertNotIn("Status_Subsidi_Listrik", dropped)
 
 
