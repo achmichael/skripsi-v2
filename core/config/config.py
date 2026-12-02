@@ -50,7 +50,7 @@ PBJT_CITY = {
 }
 
 PROFILE = [
-    "Jumlah_Anggota_Keluarga",
+    "Jumlah_Anggota_Keluarga", "Nominal_Token_Terakhir_Rp", "Frekuensi_Isi_Token_Per_Bulan"
 ]
 
 DEVICES = [
@@ -140,7 +140,7 @@ OTHER_DEVICES = ALAT_LAIN_1 + ALAT_LAIN_2 + ALAT_LAIN_3
 
 PROFILE_FEATURES = list(PROFILE) + ["Status_Subsidi_Listrik"]
 
-WATT_FEATURES = PROFILE_FEATURES + list(ENERGY_COLS)
+WATT_FEATURES = list(ENERGY_COLS)
 
 ORDINAL_FEATURES = PROFILE_FEATURES + [
     "Kulkas_Jumlah", "Kulkas_Kategori",
