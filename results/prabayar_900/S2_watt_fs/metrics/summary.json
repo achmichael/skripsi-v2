@@ -4,13 +4,11 @@
   "feature_set": "watt",
   "feature_selection": true,
   "ordinal_encoding": "watt",
-  "n_features_design": 11,
-  "n_features_after_constant": 11,
-  "n_features_selected": 10,
+  "n_features_design": 9,
+  "n_features_after_constant": 9,
+  "n_features_selected": 5,
   "dropped_constant": [],
   "candidate_features": [
-    "Jumlah_Anggota_Keluarga",
-    "Status_Subsidi_Listrik",
     "Kulkas_Energi_kWhPerHari",
     "TV_Energi_kWhPerHari",
     "AC_Energi_kWhPerHari",
@@ -22,31 +20,27 @@
     "Alat_Lain_3_Energi_kWhPerHari"
   ],
   "selected_features": [
-    "Status_Subsidi_Listrik",
-    "Kipas_Energi_kWhPerHari",
     "MesinCuci_Energi_kWhPerHari",
     "TV_Energi_kWhPerHari",
+    "Kipas_Energi_kWhPerHari",
     "Alat_Lain_3_Energi_kWhPerHari",
-    "AC_Energi_kWhPerHari",
-    "Kulkas_Energi_kWhPerHari",
-    "Jumlah_Anggota_Keluarga",
-    "Alat_Lain_2_Energi_kWhPerHari",
-    "Alat_Lain_1_Energi_kWhPerHari"
+    "AC_Energi_kWhPerHari"
   ],
   "best_fold": 1,
   "ig": {
-    "top_k": 10,
+    "top_k": 5,
     "steps": 50
   },
   "config": {
-    "learning_rate": 0.01,
+    "learning_rate": 0.05,
     "batch_size": 16,
-    "l2_lambda": 0.005,
+    "l2_lambda": 0.0001,
     "patience": 50,
     "min_delta": 1e-05,
-    "clip_value": 0.5,
+    "clip_value": 5.0,
     "hidden_layers": [
-      8
+      64,
+      4
     ]
   },
   "k_folds": 5,
@@ -56,139 +50,114 @@
       "fold": 1,
       "train_samples": 112,
       "validation_samples": 29,
-      "best_epoch": 254,
-      "best_val_loss": 31.263898962892387,
-      "n_features": 10,
+      "best_epoch": 8,
+      "best_val_loss": 36.58888648105529,
+      "n_features": 5,
       "selected_features": [
-        "Status_Subsidi_Listrik",
-        "Kipas_Energi_kWhPerHari",
         "MesinCuci_Energi_kWhPerHari",
         "TV_Energi_kWhPerHari",
+        "Kipas_Energi_kWhPerHari",
         "Alat_Lain_3_Energi_kWhPerHari",
-        "AC_Energi_kWhPerHari",
-        "Kulkas_Energi_kWhPerHari",
-        "Jumlah_Anggota_Keluarga",
-        "Alat_Lain_2_Energi_kWhPerHari",
-        "Alat_Lain_1_Energi_kWhPerHari"
+        "AC_Energi_kWhPerHari"
       ],
-      "mae": 4.074423289402949,
-      "rmse": 5.591412966584778,
-      "mape": 29.67026567419383,
-      "r2": 0.20096818571033548
+      "mae": 4.224024476814723,
+      "rmse": 6.048874811157468,
+      "mape": 31.864462084337504,
+      "r2": 0.0648740138747097
     },
     {
       "fold": 2,
       "train_samples": 113,
       "validation_samples": 28,
-      "best_epoch": 162,
-      "best_val_loss": 55.57334984884284,
-      "n_features": 10,
+      "best_epoch": 4,
+      "best_val_loss": 55.95091446903581,
+      "n_features": 5,
       "selected_features": [
         "MesinCuci_Energi_kWhPerHari",
-        "Jumlah_Anggota_Keluarga",
         "Alat_Lain_3_Energi_kWhPerHari",
-        "Alat_Lain_2_Energi_kWhPerHari",
-        "Alat_Lain_1_Energi_kWhPerHari",
-        "Kulkas_Energi_kWhPerHari",
-        "Status_Subsidi_Listrik",
         "TV_Energi_kWhPerHari",
-        "Kipas_Energi_kWhPerHari",
-        "AC_Energi_kWhPerHari"
+        "Alat_Lain_2_Energi_kWhPerHari",
+        "Alat_Lain_1_Energi_kWhPerHari"
       ],
-      "mae": 5.803440477754465,
-      "rmse": 7.4547535069137485,
-      "mape": 54.821636836075236,
-      "r2": -0.009043950646818955
+      "mae": 5.912404594328281,
+      "rmse": 7.480034389562378,
+      "mape": 54.03727092640865,
+      "r2": -0.01589938219845699
     },
     {
       "fold": 3,
       "train_samples": 113,
       "validation_samples": 28,
-      "best_epoch": 188,
-      "best_val_loss": 34.98538706795504,
-      "n_features": 10,
+      "best_epoch": 11,
+      "best_val_loss": 41.39229144649823,
+      "n_features": 5,
       "selected_features": [
-        "Status_Subsidi_Listrik",
         "TV_Energi_kWhPerHari",
-        "Kipas_Energi_kWhPerHari",
         "Alat_Lain_3_Energi_kWhPerHari",
+        "Alat_Lain_2_Energi_kWhPerHari",
         "MesinCuci_Energi_kWhPerHari",
-        "Kulkas_Energi_kWhPerHari",
-        "Alat_Lain_1_Energi_kWhPerHari",
-        "AC_Energi_kWhPerHari",
-        "Jumlah_Anggota_Keluarga",
-        "Alat_Lain_2_Energi_kWhPerHari"
+        "Alat_Lain_1_Energi_kWhPerHari"
       ],
-      "mae": 4.722362158741775,
-      "rmse": 5.91484463599468,
-      "mape": 44.48170517255911,
-      "r2": 0.05454680852150495
+      "mae": 5.2358249837044495,
+      "rmse": 6.4336841270378065,
+      "mape": 47.439523071485766,
+      "r2": -0.11859485718095963
     },
     {
       "fold": 4,
       "train_samples": 113,
       "validation_samples": 28,
-      "best_epoch": 213,
-      "best_val_loss": 72.31612269817428,
-      "n_features": 10,
+      "best_epoch": 14,
+      "best_val_loss": 69.17901353673003,
+      "n_features": 5,
       "selected_features": [
-        "Kipas_Energi_kWhPerHari",
-        "Status_Subsidi_Listrik",
         "TV_Energi_kWhPerHari",
-        "Jumlah_Anggota_Keluarga",
-        "MesinCuci_Energi_kWhPerHari",
-        "Alat_Lain_2_Energi_kWhPerHari",
         "RiceCooker_Energi_kWhPerHari",
         "Kulkas_Energi_kWhPerHari",
-        "AC_Energi_kWhPerHari",
-        "Alat_Lain_3_Energi_kWhPerHari"
+        "Kipas_Energi_kWhPerHari",
+        "Alat_Lain_2_Energi_kWhPerHari"
       ],
-      "mae": 7.286904629676724,
-      "rmse": 8.503888680960863,
-      "mape": 57.92031352197979,
-      "r2": 0.05410762664479385
+      "mae": 7.318361511349633,
+      "rmse": 8.31739223174728,
+      "mape": 65.69916399930763,
+      "r2": 0.09514090552477161
     },
     {
       "fold": 5,
       "train_samples": 113,
       "validation_samples": 28,
       "best_epoch": 10,
-      "best_val_loss": 47.809081691908965,
-      "n_features": 10,
+      "best_val_loss": 44.92549880372002,
+      "n_features": 5,
       "selected_features": [
-        "Jumlah_Anggota_Keluarga",
-        "Status_Subsidi_Listrik",
-        "Kipas_Energi_kWhPerHari",
-        "MesinCuci_Energi_kWhPerHari",
         "TV_Energi_kWhPerHari",
+        "MesinCuci_Energi_kWhPerHari",
+        "Kipas_Energi_kWhPerHari",
         "RiceCooker_Energi_kWhPerHari",
-        "Alat_Lain_2_Energi_kWhPerHari",
-        "Alat_Lain_3_Energi_kWhPerHari",
-        "Kulkas_Energi_kWhPerHari",
-        "Alat_Lain_1_Energi_kWhPerHari"
+        "Kulkas_Energi_kWhPerHari"
       ],
-      "mae": 5.344452384828479,
-      "rmse": 6.914411160171845,
-      "mape": 54.61765546276164,
-      "r2": -0.1138214358356231
+      "mae": 5.442263075695245,
+      "rmse": 6.7026486409269594,
+      "mape": 55.69557299487572,
+      "r2": -0.04664180553920594
     }
   ],
   "cv_summary": {
     "mae": {
-      "mean": 5.446316588080878,
-      "std": 1.2177724916894972
+      "mean": 5.626575728378466,
+      "std": 1.1288982004302879
     },
     "rmse": {
-      "mean": 6.875862190125183,
-      "std": 1.1790288357169345
+      "mean": 6.996526840086378,
+      "std": 0.9054923545775988
     },
     "mape": {
-      "mean": 48.30231533351392,
-      "std": 11.582759812157667
+      "mean": 50.94719861528305,
+      "std": 12.511701623462873
     },
     "r2": {
-      "mean": 0.03735144687883844,
-      "std": 0.114403518988698
+      "mean": -0.00422422510382825,
+      "std": 0.086116487561431
     }
   }
 }

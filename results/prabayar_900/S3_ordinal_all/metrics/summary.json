@@ -4,12 +4,14 @@
   "feature_set": "ordinal",
   "feature_selection": false,
   "ordinal_encoding": "rank",
-  "n_features_design": 24,
-  "n_features_after_constant": 24,
-  "n_features_selected": 24,
+  "n_features_design": 26,
+  "n_features_after_constant": 26,
+  "n_features_selected": 26,
   "dropped_constant": [],
   "candidate_features": [
     "Jumlah_Anggota_Keluarga",
+    "Nominal_Token_Terakhir_Rp",
+    "Frekuensi_Isi_Token_Per_Bulan",
     "Status_Subsidi_Listrik",
     "Kulkas_Jumlah",
     "Kulkas_Kategori",
@@ -36,6 +38,8 @@
   ],
   "selected_features": [
     "Jumlah_Anggota_Keluarga",
+    "Nominal_Token_Terakhir_Rp",
+    "Frekuensi_Isi_Token_Per_Bulan",
     "Status_Subsidi_Listrik",
     "Kulkas_Jumlah",
     "Kulkas_Kategori",
@@ -60,20 +64,21 @@
     "Alat_Lain_3_Jumlah",
     "Alat_Lain_3_Kategori"
   ],
-  "best_fold": 1,
+  "best_fold": 2,
   "ig": {
     "top_k": 10,
     "steps": 50
   },
   "config": {
-    "learning_rate": 0.01,
+    "learning_rate": 0.05,
     "batch_size": 16,
-    "l2_lambda": 0.005,
+    "l2_lambda": 0.0001,
     "patience": 50,
     "min_delta": 1e-05,
-    "clip_value": 0.5,
+    "clip_value": 5.0,
     "hidden_layers": [
-      8
+      64,
+      4
     ]
   },
   "k_folds": 5,
@@ -83,11 +88,13 @@
       "fold": 1,
       "train_samples": 112,
       "validation_samples": 29,
-      "best_epoch": 245,
-      "best_val_loss": 34.99221714440337,
-      "n_features": 24,
+      "best_epoch": 27,
+      "best_val_loss": 17.28836510800432,
+      "n_features": 26,
       "selected_features": [
         "Jumlah_Anggota_Keluarga",
+        "Nominal_Token_Terakhir_Rp",
+        "Frekuensi_Isi_Token_Per_Bulan",
         "Status_Subsidi_Listrik",
         "Kulkas_Jumlah",
         "Kulkas_Kategori",
@@ -112,20 +119,22 @@
         "Alat_Lain_3_Jumlah",
         "Alat_Lain_3_Kategori"
       ],
-      "mae": 4.6823719548007166,
-      "rmse": 5.915421975176696,
-      "mape": 35.08233789234421,
-      "r2": 0.10568113132349344
+      "mae": 3.022130177646683,
+      "rmse": 4.157927982541824,
+      "mape": 21.78894931193194,
+      "r2": 0.55815000058864
     },
     {
       "fold": 2,
       "train_samples": 113,
       "validation_samples": 28,
-      "best_epoch": 68,
-      "best_val_loss": 56.9413968528985,
-      "n_features": 24,
+      "best_epoch": 38,
+      "best_val_loss": 9.241542659599386,
+      "n_features": 26,
       "selected_features": [
         "Jumlah_Anggota_Keluarga",
+        "Nominal_Token_Terakhir_Rp",
+        "Frekuensi_Isi_Token_Per_Bulan",
         "Status_Subsidi_Listrik",
         "Kulkas_Jumlah",
         "Kulkas_Kategori",
@@ -150,20 +159,22 @@
         "Alat_Lain_3_Jumlah",
         "Alat_Lain_3_Kategori"
       ],
-      "mae": 6.025875593484085,
-      "rmse": 7.5459523489681875,
-      "mape": 58.339200712563446,
-      "r2": -0.033883546557404776
+      "mae": 2.1938466880270697,
+      "rmse": 3.039990568998428,
+      "mape": 20.741220830421277,
+      "r2": 0.8322015365156642
     },
     {
       "fold": 3,
       "train_samples": 113,
       "validation_samples": 28,
-      "best_epoch": 14,
-      "best_val_loss": 40.62419859807163,
-      "n_features": 24,
+      "best_epoch": 75,
+      "best_val_loss": 14.717536827959563,
+      "n_features": 26,
       "selected_features": [
         "Jumlah_Anggota_Keluarga",
+        "Nominal_Token_Terakhir_Rp",
+        "Frekuensi_Isi_Token_Per_Bulan",
         "Status_Subsidi_Listrik",
         "Kulkas_Jumlah",
         "Kulkas_Kategori",
@@ -188,20 +199,22 @@
         "Alat_Lain_3_Jumlah",
         "Alat_Lain_3_Kategori"
       ],
-      "mae": 5.114180477743935,
-      "rmse": 6.373711524541382,
-      "mape": 49.86622389716231,
-      "r2": -0.09783773840201948
+      "mae": 2.7964468162840754,
+      "rmse": 3.8363442009235253,
+      "mape": 20.579177553366947,
+      "r2": 0.60226988091717
     },
     {
       "fold": 4,
       "train_samples": 113,
       "validation_samples": 28,
-      "best_epoch": 60,
-      "best_val_loss": 90.27751311986482,
-      "n_features": 24,
+      "best_epoch": 81,
+      "best_val_loss": 17.327442304831354,
+      "n_features": 26,
       "selected_features": [
         "Jumlah_Anggota_Keluarga",
+        "Nominal_Token_Terakhir_Rp",
+        "Frekuensi_Isi_Token_Per_Bulan",
         "Status_Subsidi_Listrik",
         "Kulkas_Jumlah",
         "Kulkas_Kategori",
@@ -226,20 +239,22 @@
         "Alat_Lain_3_Jumlah",
         "Alat_Lain_3_Kategori"
       ],
-      "mae": 7.990808460490691,
-      "rmse": 9.501447948595247,
-      "mape": 61.66791681633737,
-      "r2": -0.1808267362723328
+      "mae": 3.095096272696206,
+      "rmse": 4.162624449170422,
+      "mape": 19.129381057429164,
+      "r2": 0.7733576564343912
     },
     {
       "fold": 5,
       "train_samples": 113,
       "validation_samples": 28,
-      "best_epoch": 6,
-      "best_val_loss": 48.69050120691387,
-      "n_features": 24,
+      "best_epoch": 30,
+      "best_val_loss": 14.312088885890573,
+      "n_features": 26,
       "selected_features": [
         "Jumlah_Anggota_Keluarga",
+        "Nominal_Token_Terakhir_Rp",
+        "Frekuensi_Isi_Token_Per_Bulan",
         "Status_Subsidi_Listrik",
         "Kulkas_Jumlah",
         "Kulkas_Kategori",
@@ -264,28 +279,28 @@
         "Alat_Lain_3_Jumlah",
         "Alat_Lain_3_Kategori"
       ],
-      "mae": 5.446427754808961,
-      "rmse": 6.977857923955881,
-      "mape": 55.74585128497035,
-      "r2": -0.1343561107348994
+      "mae": 2.7277152669574645,
+      "rmse": 3.7831321528451225,
+      "mape": 20.684687233652973,
+      "r2": 0.6665672958243096
     }
   ],
   "cv_summary": {
     "mae": {
-      "mean": 5.851932848265678,
-      "std": 1.292442512042353
+      "mean": 2.7670470443222994,
+      "std": 0.35484281199650936
     },
     "rmse": {
-      "mean": 7.262878344247478,
-      "std": 1.3945265957895188
+      "mean": 3.796003870895864,
+      "std": 0.4579161623603361
     },
     "mape": {
-      "mean": 52.14030612067554,
-      "std": 10.468373150820241
+      "mean": 20.58468319736046,
+      "std": 0.9490385059559701
     },
     "r2": {
-      "mean": -0.06824460012863261,
-      "std": 0.11107662345186635
+      "mean": 0.686509274056035,
+      "std": 0.11482479893256838
     }
   }
 }

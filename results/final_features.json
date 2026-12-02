@@ -2,11 +2,9 @@
   {
     "golongan": "900",
     "skenario": "S1_watt_all",
-    "n_features_selected": 11,
+    "n_features_selected": 9,
     "dropped_constant": [],
     "selected_features": [
-      "Jumlah_Anggota_Keluarga",
-      "Status_Subsidi_Listrik",
       "Kulkas_Energi_kWhPerHari",
       "TV_Energi_kWhPerHari",
       "AC_Energi_kWhPerHari",
@@ -21,19 +19,18 @@
   {
     "golongan": "900",
     "skenario": "S2_watt_fs",
-    "n_features_selected": 10,
+    "n_features_selected": 9,
     "dropped_constant": [],
     "selected_features": [
-      "Status_Subsidi_Listrik",
-      "Kipas_Energi_kWhPerHari",
-      "MesinCuci_Energi_kWhPerHari",
-      "TV_Energi_kWhPerHari",
-      "Alat_Lain_3_Energi_kWhPerHari",
-      "AC_Energi_kWhPerHari",
       "Kulkas_Energi_kWhPerHari",
-      "Jumlah_Anggota_Keluarga",
+      "TV_Energi_kWhPerHari",
+      "AC_Energi_kWhPerHari",
+      "Kipas_Energi_kWhPerHari",
+      "RiceCooker_Energi_kWhPerHari",
+      "MesinCuci_Energi_kWhPerHari",
+      "Alat_Lain_1_Energi_kWhPerHari",
       "Alat_Lain_2_Energi_kWhPerHari",
-      "Alat_Lain_1_Energi_kWhPerHari"
+      "Alat_Lain_3_Energi_kWhPerHari"
     ]
   },
   {
@@ -74,27 +71,24 @@
     "n_features_selected": 10,
     "dropped_constant": [],
     "selected_features": [
-      "AC_PK_Kategori",
-      "Alat_Lain_1_Jenis",
-      "Alat_Lain_3_Jumlah",
-      "Alat_Lain_2_Jumlah",
       "Status_Subsidi_Listrik",
-      "Kipas_Kategori",
-      "Alat_Lain_3_Jenis",
+      "AC_PK_Kategori",
+      "Alat_Lain_3_Jumlah",
       "Alat_Lain_2_Jenis",
+      "Alat_Lain_2_Jumlah",
+      "Alat_Lain_3_Jenis",
+      "Alat_Lain_1_Jenis",
       "Alat_Lain_1_Jumlah",
-      "TV_Kategori"
+      "AC_Kategori",
+      "Kipas_Kategori"
     ]
   },
   {
     "golongan": "1300",
     "skenario": "S1_watt_all",
-    "n_features_selected": 10,
-    "dropped_constant": [
-      "Status_Subsidi_Listrik"
-    ],
+    "n_features_selected": 9,
+    "dropped_constant": [],
     "selected_features": [
-      "Jumlah_Anggota_Keluarga",
       "Kulkas_Energi_kWhPerHari",
       "TV_Energi_kWhPerHari",
       "AC_Energi_kWhPerHari",
@@ -109,12 +103,9 @@
   {
     "golongan": "1300",
     "skenario": "S2_watt_fs",
-    "n_features_selected": 10,
-    "dropped_constant": [
-      "Status_Subsidi_Listrik"
-    ],
+    "n_features_selected": 9,
+    "dropped_constant": [],
     "selected_features": [
-      "Jumlah_Anggota_Keluarga",
       "Kulkas_Energi_kWhPerHari",
       "TV_Energi_kWhPerHari",
       "AC_Energi_kWhPerHari",
@@ -182,12 +173,9 @@
   {
     "golongan": "2200",
     "skenario": "S1_watt_all",
-    "n_features_selected": 10,
-    "dropped_constant": [
-      "Status_Subsidi_Listrik"
-    ],
+    "n_features_selected": 9,
+    "dropped_constant": [],
     "selected_features": [
-      "Jumlah_Anggota_Keluarga",
       "Kulkas_Energi_kWhPerHari",
       "TV_Energi_kWhPerHari",
       "AC_Energi_kWhPerHari",
@@ -202,12 +190,9 @@
   {
     "golongan": "2200",
     "skenario": "S2_watt_fs",
-    "n_features_selected": 10,
-    "dropped_constant": [
-      "Status_Subsidi_Listrik"
-    ],
+    "n_features_selected": 9,
+    "dropped_constant": [],
     "selected_features": [
-      "Jumlah_Anggota_Keluarga",
       "Kulkas_Energi_kWhPerHari",
       "TV_Energi_kWhPerHari",
       "AC_Energi_kWhPerHari",

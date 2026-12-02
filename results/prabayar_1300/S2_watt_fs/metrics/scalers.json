@@ -2,7 +2,6 @@
   "x_scaler": {
     "scaler": {
       "min": [
-        1.0,
         0.0,
         0.06,
         0.0,
@@ -14,7 +13,6 @@
         0.0
       ],
       "max": [
-        8.0,
         8.16,
         2.16,
         19.04,
@@ -35,13 +33,11 @@
       5,
       6,
       7,
-      8,
-      9
+      8
     ]
   },
   "use_log_transform": false,
   "selected_features": [
-    "Jumlah_Anggota_Keluarga",
     "Kulkas_Energi_kWhPerHari",
     "TV_Energi_kWhPerHari",
     "AC_Energi_kWhPerHari",

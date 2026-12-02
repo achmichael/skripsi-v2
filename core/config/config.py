@@ -174,7 +174,7 @@ ADD_TOTAL_KWH = False
 ORDINAL_ENCODING = "rank"
 
 # Integrated Gradients top-k feature selection (S2/S4).
-IG_TOP_K = 10
+IG_TOP_K = 5
 IG_STEPS = 50
 
 # ---------------------------------------------------------------------------
@@ -356,7 +356,7 @@ configs: dict[str, Any] = {
             "l2_lambda": 0.0001,
             "use_log_transform": False,
             "batch_size": 16,
-            "clip_value": 0.5,
+            "clip_value": 5.0,
             "features": list(FEATURES),
         },
         "1300": {

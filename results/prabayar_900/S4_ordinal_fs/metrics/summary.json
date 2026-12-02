@@ -35,16 +35,16 @@
     "Alat_Lain_3_Kategori"
   ],
   "selected_features": [
-    "AC_PK_Kategori",
-    "Alat_Lain_1_Jenis",
-    "Alat_Lain_3_Jumlah",
-    "Alat_Lain_2_Jumlah",
     "Status_Subsidi_Listrik",
-    "Kipas_Kategori",
-    "Alat_Lain_3_Jenis",
+    "AC_PK_Kategori",
+    "Alat_Lain_3_Jumlah",
     "Alat_Lain_2_Jenis",
+    "Alat_Lain_2_Jumlah",
+    "Alat_Lain_3_Jenis",
+    "Alat_Lain_1_Jenis",
     "Alat_Lain_1_Jumlah",
-    "TV_Kategori"
+    "AC_Kategori",
+    "Kipas_Kategori"
   ],
   "best_fold": 1,
   "ig": {
@@ -59,7 +59,8 @@
     "min_delta": 1e-05,
     "clip_value": 0.5,
     "hidden_layers": [
-      8
+      32,
+      16
     ]
   },
   "k_folds": 5,
@@ -69,139 +70,139 @@
       "fold": 1,
       "train_samples": 112,
       "validation_samples": 29,
-      "best_epoch": 242,
-      "best_val_loss": 27.522039297640625,
+      "best_epoch": 103,
+      "best_val_loss": 31.493935598243382,
       "n_features": 10,
       "selected_features": [
-        "AC_PK_Kategori",
-        "Alat_Lain_1_Jenis",
-        "Alat_Lain_3_Jumlah",
-        "Alat_Lain_2_Jumlah",
         "Status_Subsidi_Listrik",
-        "Kipas_Kategori",
-        "Alat_Lain_3_Jenis",
+        "AC_PK_Kategori",
+        "Alat_Lain_3_Jumlah",
         "Alat_Lain_2_Jenis",
+        "Alat_Lain_2_Jumlah",
+        "Alat_Lain_3_Jenis",
+        "Alat_Lain_1_Jenis",
         "Alat_Lain_1_Jumlah",
-        "TV_Kategori"
+        "AC_Kategori",
+        "Kipas_Kategori"
       ],
-      "mae": 4.1738737147673,
-      "rmse": 5.246145184575111,
-      "mape": 32.46731134408355,
-      "r2": 0.2966013286107827
+      "mae": 4.416423175963628,
+      "rmse": 5.6119457943072995,
+      "mape": 33.0203234718844,
+      "r2": 0.19508898969848298
     },
     {
       "fold": 2,
       "train_samples": 113,
       "validation_samples": 28,
-      "best_epoch": 9,
-      "best_val_loss": 57.46104115716151,
+      "best_epoch": 56,
+      "best_val_loss": 56.1223356781263,
       "n_features": 10,
       "selected_features": [
-        "Alat_Lain_2_Jumlah",
-        "Alat_Lain_1_Jumlah",
-        "Alat_Lain_3_Jumlah",
-        "Alat_Lain_2_Jenis",
-        "Alat_Lain_3_Jenis",
-        "TV_Jumlah",
-        "Alat_Lain_1_Jenis",
         "AC_PK_Kategori",
+        "Alat_Lain_2_Jumlah",
+        "Alat_Lain_2_Jenis",
         "TV_Kategori",
-        "Alat_Lain_1_Kategori"
+        "Kipas_Jumlah",
+        "Alat_Lain_3_Jenis",
+        "Status_Subsidi_Listrik",
+        "Kulkas_Kategori",
+        "Alat_Lain_3_Jumlah",
+        "Alat_Lain_1_Jumlah"
       ],
-      "mae": 6.199089314998572,
-      "rmse": 7.580306138749378,
-      "mape": 57.986436938575366,
-      "r2": -0.0433187154491641
+      "mae": 6.107902108477843,
+      "rmse": 7.491484210630514,
+      "mape": 57.85429394785374,
+      "r2": -0.019011872888973214
     },
     {
       "fold": 3,
       "train_samples": 113,
       "validation_samples": 28,
-      "best_epoch": 276,
-      "best_val_loss": 34.8953531381082,
+      "best_epoch": 15,
+      "best_val_loss": 38.73589698814208,
       "n_features": 10,
       "selected_features": [
-        "Alat_Lain_1_Jenis",
-        "Jumlah_Anggota_Keluarga",
-        "AC_Kategori",
+        "Alat_Lain_2_Jumlah",
+        "Alat_Lain_2_Jenis",
+        "AC_Jumlah",
         "AC_PK_Kategori",
-        "Kipas_Kategori",
+        "Alat_Lain_1_Jenis",
+        "AC_Kategori",
         "MesinCuci_Kategori",
-        "Alat_Lain_1_Jumlah",
-        "RiceCooker_Kategori",
-        "Kulkas_Kategori",
-        "Status_Subsidi_Listrik"
+        "TV_Kategori",
+        "Kipas_Kategori",
+        "RiceCooker_Kategori"
       ],
-      "mae": 4.709206188554709,
-      "rmse": 5.907228888244318,
-      "mape": 46.35729806576651,
-      "r2": 0.05697990626456284
+      "mae": 4.907761335466794,
+      "rmse": 6.223816914735047,
+      "mape": 46.97990337814985,
+      "r2": -0.046807838972462434
     },
     {
       "fold": 4,
       "train_samples": 113,
       "validation_samples": 28,
-      "best_epoch": 60,
-      "best_val_loss": 87.5945389099807,
+      "best_epoch": 99,
+      "best_val_loss": 79.26975955790496,
       "n_features": 10,
       "selected_features": [
-        "Alat_Lain_1_Jenis",
         "AC_PK_Kategori",
-        "Alat_Lain_2_Jenis",
-        "Alat_Lain_3_Jumlah",
-        "Alat_Lain_2_Jumlah",
-        "Alat_Lain_2_Kategori",
-        "Status_Subsidi_Listrik",
-        "Alat_Lain_3_Jenis",
+        "Alat_Lain_1_Jumlah",
         "AC_Kategori",
-        "TV_Jumlah"
+        "Jumlah_Anggota_Keluarga",
+        "Alat_Lain_2_Kategori",
+        "Alat_Lain_2_Jumlah",
+        "Alat_Lain_1_Jenis",
+        "MesinCuci_Jumlah",
+        "Kipas_Kategori",
+        "Alat_Lain_2_Jenis"
       ],
-      "mae": 7.850599325595959,
-      "rmse": 9.35919542001238,
-      "mape": 59.50798522070768,
-      "r2": -0.1457335267866675
+      "mae": 7.778606754468841,
+      "rmse": 8.903356645552561,
+      "mape": 63.39498138931435,
+      "r2": -0.036845701980870116
     },
     {
       "fold": 5,
       "train_samples": 113,
       "validation_samples": 28,
-      "best_epoch": 41,
-      "best_val_loss": 50.56736866496767,
+      "best_epoch": 20,
+      "best_val_loss": 45.20927108825272,
       "n_features": 10,
       "selected_features": [
+        "Alat_Lain_2_Jumlah",
         "AC_PK_Kategori",
-        "Alat_Lain_1_Jenis",
-        "Jumlah_Anggota_Keluarga",
-        "AC_Kategori",
-        "Kipas_Kategori",
-        "Status_Subsidi_Listrik",
-        "RiceCooker_Kategori",
-        "AC_Jumlah",
+        "Alat_Lain_2_Jenis",
         "TV_Kategori",
-        "MesinCuci_Kategori"
+        "Alat_Lain_3_Jumlah",
+        "Kulkas_Kategori",
+        "Alat_Lain_3_Jenis",
+        "Alat_Lain_2_Kategori",
+        "Kipas_Jumlah",
+        "Alat_Lain_1_Jumlah"
       ],
-      "mae": 5.197967500330017,
-      "rmse": 7.1110736647125,
-      "mape": 61.49156291395459,
-      "r2": -0.17808201244692556
+      "mae": 5.190358254279198,
+      "rmse": 6.723783985841062,
+      "mape": 60.430774923727625,
+      "r2": -0.05325292715508212
     }
   ],
   "cv_summary": {
     "mae": {
-      "mean": 5.626147208849311,
-      "std": 1.44997128211192
+      "mean": 5.680210325731261,
+      "std": 1.3247620812387266
     },
     "rmse": {
-      "mean": 7.040789859258737,
-      "std": 1.5950495256147497
+      "mean": 6.990877510213297,
+      "std": 1.2717465447799652
     },
     "mape": {
-      "mean": 51.56211889661754,
-      "std": 12.193280401388455
+      "mean": 52.33605542218599,
+      "std": 12.450513536356265
     },
     "r2": {
-      "mean": -0.0027106039614823276,
-      "std": 0.19105646814319896
+      "mean": 0.00783412974021902,
+      "std": 0.10547363540561679
     }
   }
 }

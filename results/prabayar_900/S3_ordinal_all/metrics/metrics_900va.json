@@ -1,0 +1,140 @@
+{
+    "capacity": "900",
+    "train": {
+        "rmse": 2.4161227762419832,
+        "mae": 1.7698080954376987,
+        "mape": 13.70784989037369,
+        "r2": 0.8841304867467764,
+        "set_name": "train",
+        "n_samples": 113
+    },
+    "validation": {
+        "rmse": 3.039990568998428,
+        "mae": 2.1938466880270697,
+        "mape": 20.741220830421277,
+        "r2": 0.8322015460032443,
+        "set_name": "validation",
+        "n_samples": 28
+    },
+    "test": {
+        "rmse": 3.039990568998428,
+        "mae": 2.1938466880270697,
+        "mape": 20.741220830421277,
+        "r2": 0.8322015460032443,
+        "set_name": "test",
+        "n_samples": 28
+    },
+    "metadata": {
+        "capacity": "900",
+        "scenario": "S3_ordinal_all",
+        "feature_columns": [
+            "Jumlah_Anggota_Keluarga",
+            "Nominal_Token_Terakhir_Rp",
+            "Frekuensi_Isi_Token_Per_Bulan",
+            "Status_Subsidi_Listrik",
+            "Kulkas_Jumlah",
+            "Kulkas_Kategori",
+            "TV_Jumlah",
+            "TV_Kategori",
+            "AC_Jumlah",
+            "AC_PK_Kategori",
+            "AC_Kategori",
+            "Kipas_Jumlah",
+            "Kipas_Kategori",
+            "RiceCooker_Jumlah",
+            "RiceCooker_Kategori",
+            "MesinCuci_Jumlah",
+            "MesinCuci_Kategori",
+            "Alat_Lain_1_Jenis",
+            "Alat_Lain_1_Jumlah",
+            "Alat_Lain_1_Kategori",
+            "Alat_Lain_2_Jenis",
+            "Alat_Lain_2_Jumlah",
+            "Alat_Lain_2_Kategori",
+            "Alat_Lain_3_Jenis",
+            "Alat_Lain_3_Jumlah",
+            "Alat_Lain_3_Kategori"
+        ],
+        "target_col": "Token_Habis_Dalam_Hari",
+        "use_log_transform": false,
+        "epochs_trained": 88,
+        "best_epoch": 38,
+        "best_val_loss": 9.241542659599386,
+        "k_folds": 5,
+        "cv_summary": {
+            "mae": {
+                "mean": 2.7670470443222994,
+                "std": 0.35484281199650936
+            },
+            "rmse": {
+                "mean": 3.796003870895864,
+                "std": 0.4579161623603361
+            },
+            "mape": {
+                "mean": 20.58468319736046,
+                "std": 0.9490385059559701
+            },
+            "r2": {
+                "mean": 0.686509274056035,
+                "std": 0.11482479893256838
+            }
+        },
+        "cv_folds": [
+            {
+                "fold": 1,
+                "train_samples": 112,
+                "validation_samples": 29,
+                "best_epoch": 27,
+                "best_val_loss": 17.28836510800432,
+                "mae": 3.022130177646683,
+                "rmse": 4.157927982541824,
+                "mape": 21.78894931193194,
+                "r2": 0.55815000058864
+            },
+            {
+                "fold": 2,
+                "train_samples": 113,
+                "validation_samples": 28,
+                "best_epoch": 38,
+                "best_val_loss": 9.241542659599386,
+                "mae": 2.1938466880270697,
+                "rmse": 3.039990568998428,
+                "mape": 20.741220830421277,
+                "r2": 0.8322015365156642
+            },
+            {
+                "fold": 3,
+                "train_samples": 113,
+                "validation_samples": 28,
+                "best_epoch": 75,
+                "best_val_loss": 14.717536827959563,
+                "mae": 2.7964468162840754,
+                "rmse": 3.8363442009235253,
+                "mape": 20.579177553366947,
+                "r2": 0.60226988091717
+            },
+            {
+                "fold": 4,
+                "train_samples": 113,
+                "validation_samples": 28,
+                "best_epoch": 81,
+                "best_val_loss": 17.327442304831354,
+                "mae": 3.095096272696206,
+                "rmse": 4.162624449170422,
+                "mape": 19.129381057429164,
+                "r2": 0.7733576564343912
+            },
+            {
+                "fold": 5,
+                "train_samples": 113,
+                "validation_samples": 28,
+                "best_epoch": 30,
+                "best_val_loss": 14.312088885890573,
+                "mae": 2.7277152669574645,
+                "rmse": 3.7831321528451225,
+                "mape": 20.684687233652973,
+                "r2": 0.6665672958243096
+            }
+        ]
+    }
+}

@@ -4,13 +4,11 @@
   "feature_set": "watt",
   "feature_selection": false,
   "ordinal_encoding": "watt",
-  "n_features_design": 11,
-  "n_features_after_constant": 11,
-  "n_features_selected": 11,
+  "n_features_design": 9,
+  "n_features_after_constant": 9,
+  "n_features_selected": 9,
   "dropped_constant": [],
   "candidate_features": [
-    "Jumlah_Anggota_Keluarga",
-    "Status_Subsidi_Listrik",
     "Kulkas_Energi_kWhPerHari",
     "TV_Energi_kWhPerHari",
     "AC_Energi_kWhPerHari",
@@ -22,8 +20,6 @@
     "Alat_Lain_3_Energi_kWhPerHari"
   ],
   "selected_features": [
-    "Jumlah_Anggota_Keluarga",
-    "Status_Subsidi_Listrik",
     "Kulkas_Energi_kWhPerHari",
     "TV_Energi_kWhPerHari",
     "AC_Energi_kWhPerHari",
@@ -36,19 +32,19 @@
   ],
   "best_fold": 3,
   "ig": {
-    "top_k": 10,
+    "top_k": 5,
     "steps": 50
   },
   "config": {
-    "learning_rate": 0.01,
+    "learning_rate": 0.05,
     "batch_size": 16,
-    "l2_lambda": 0.005,
+    "l2_lambda": 0.0001,
     "patience": 50,
     "min_delta": 1e-05,
-    "clip_value": 0.5,
+    "clip_value": 5.0,
     "hidden_layers": [
-      32,
-      16
+      64,
+      4
     ]
   },
   "k_folds": 5,
@@ -58,12 +54,10 @@
       "fold": 1,
       "train_samples": 112,
       "validation_samples": 29,
-      "best_epoch": 24,
-      "best_val_loss": 41.564492616331414,
-      "n_features": 11,
+      "best_epoch": 12,
+      "best_val_loss": 37.71671623261772,
+      "n_features": 9,
       "selected_features": [
-        "Jumlah_Anggota_Keluarga",
-        "Status_Subsidi_Listrik",
         "Kulkas_Energi_kWhPerHari",
         "TV_Energi_kWhPerHari",
         "AC_Energi_kWhPerHari",
@@ -74,21 +68,19 @@
         "Alat_Lain_2_Energi_kWhPerHari",
         "Alat_Lain_3_Energi_kWhPerHari"
       ],
-      "mae": 4.812468140755644,
-      "rmse": 6.447053017955678,
-      "mape": 38.47575155607598,
-      "r2": -0.06229079055928777
+      "mae": 4.588398613915469,
+      "rmse": 6.141393671848249,
+      "mape": 36.28899757496381,
+      "r2": 0.03604933485209616
     },
     {
       "fold": 2,
       "train_samples": 113,
       "validation_samples": 28,
-      "best_epoch": 18,
-      "best_val_loss": 59.18824850788658,
-      "n_features": 11,
+      "best_epoch": 9,
+      "best_val_loss": 52.77941701807312,
+      "n_features": 9,
       "selected_features": [
-        "Jumlah_Anggota_Keluarga",
-        "Status_Subsidi_Listrik",
         "Kulkas_Energi_kWhPerHari",
         "TV_Energi_kWhPerHari",
         "AC_Energi_kWhPerHari",
@@ -99,21 +91,19 @@
         "Alat_Lain_2_Energi_kWhPerHari",
         "Alat_Lain_3_Energi_kWhPerHari"
       ],
-      "mae": 6.3668427101926355,
-      "rmse": 7.693389923036956,
-      "mape": 59.07085996014748,
-      "r2": -0.07467957696826044
+      "mae": 5.776179198712294,
+      "rmse": 7.264944391946377,
+      "mape": 55.324487500417796,
+      "r2": 0.04168541925925717
     },
     {
       "fold": 3,
       "train_samples": 113,
       "validation_samples": 28,
-      "best_epoch": 49,
-      "best_val_loss": 40.817694029021176,
-      "n_features": 11,
+      "best_epoch": 58,
+      "best_val_loss": 34.58200728500572,
+      "n_features": 9,
       "selected_features": [
-        "Jumlah_Anggota_Keluarga",
-        "Status_Subsidi_Listrik",
         "Kulkas_Energi_kWhPerHari",
         "TV_Energi_kWhPerHari",
         "AC_Energi_kWhPerHari",
@@ -124,21 +114,19 @@
         "Alat_Lain_2_Energi_kWhPerHari",
         "Alat_Lain_3_Energi_kWhPerHari"
       ],
-      "mae": 5.3618827999795196,
-      "rmse": 6.3888726727820435,
-      "mape": 51.59243481031853,
-      "r2": -0.10306680367925702
+      "mae": 4.575080734570831,
+      "rmse": 5.880646842398013,
+      "mape": 41.04989751252185,
+      "r2": 0.06544783706883972
     },
     {
       "fold": 4,
       "train_samples": 113,
       "validation_samples": 28,
-      "best_epoch": 36,
-      "best_val_loss": 69.69371045928939,
-      "n_features": 11,
+      "best_epoch": 31,
+      "best_val_loss": 60.930380602816975,
+      "n_features": 9,
       "selected_features": [
-        "Jumlah_Anggota_Keluarga",
-        "Status_Subsidi_Listrik",
         "Kulkas_Energi_kWhPerHari",
         "TV_Energi_kWhPerHari",
         "AC_Energi_kWhPerHari",
@@ -149,21 +137,19 @@
         "Alat_Lain_2_Energi_kWhPerHari",
         "Alat_Lain_3_Energi_kWhPerHari"
       ],
-      "mae": 7.154202877915219,
-      "rmse": 8.348275897410758,
-      "mape": 53.42464079689272,
-      "r2": 0.08840868765310472
+      "mae": 6.723287673187855,
+      "rmse": 7.805791478307436,
+      "mape": 59.59110838430386,
+      "r2": 0.20303273782556375
     },
     {
       "fold": 5,
       "train_samples": 113,
       "validation_samples": 28,
-      "best_epoch": 5,
-      "best_val_loss": 49.51010368218378,
-      "n_features": 11,
+      "best_epoch": 29,
+      "best_val_loss": 48.321479476796625,
+      "n_features": 9,
       "selected_features": [
-        "Jumlah_Anggota_Keluarga",
-        "Status_Subsidi_Listrik",
         "Kulkas_Energi_kWhPerHari",
         "TV_Energi_kWhPerHari",
         "AC_Energi_kWhPerHari",
@@ -174,28 +160,28 @@
         "Alat_Lain_2_Energi_kWhPerHari",
         "Alat_Lain_3_Energi_kWhPerHari"
       ],
-      "mae": 5.447003266596736,
-      "rmse": 7.036341640524839,
-      "mape": 58.6485320031118,
-      "r2": -0.15345061691475892
+      "mae": 5.426961878690127,
+      "rmse": 6.951365295882287,
+      "mape": 61.215939599698885,
+      "r2": -0.12575890914164445
     }
   ],
   "cv_summary": {
     "mae": {
-      "mean": 5.828479959087952,
-      "std": 0.9277517313476047
+      "mean": 5.417981619815315,
+      "std": 0.8987352098326667
     },
     "rmse": {
-      "mean": 7.182786630342055,
-      "std": 0.8384703944698181
+      "mean": 6.808828336076473,
+      "std": 0.7951861518727322
     },
     "mape": {
-      "mean": 52.24244382530931,
-      "std": 8.351753559691195
+      "mean": 50.69408611438124,
+      "std": 11.311763485974339
     },
     "r2": {
-      "mean": -0.061015820093691886,
-      "std": 0.09059316227074392
+      "mean": 0.04409128397282247,
+      "std": 0.11687390357204226
     }
   }
 }
