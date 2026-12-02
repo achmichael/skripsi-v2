@@ -1,0 +1,207 @@
+{
+  "golongan": "900",
+  "skenario": "S4_ordinal_fs",
+  "feature_set": "ordinal",
+  "feature_selection": true,
+  "ordinal_encoding": "rank",
+  "n_features_design": 24,
+  "n_features_after_constant": 24,
+  "n_features_selected": 10,
+  "dropped_constant": [],
+  "candidate_features": [
+    "Jumlah_Anggota_Keluarga",
+    "Status_Subsidi_Listrik",
+    "Kulkas_Jumlah",
+    "Kulkas_Kategori",
+    "TV_Jumlah",
+    "TV_Kategori",
+    "AC_Jumlah",
+    "AC_PK_Kategori",
+    "AC_Kategori",
+    "Kipas_Jumlah",
+    "Kipas_Kategori",
+    "RiceCooker_Jumlah",
+    "RiceCooker_Kategori",
+    "MesinCuci_Jumlah",
+    "MesinCuci_Kategori",
+    "Alat_Lain_1_Jenis",
+    "Alat_Lain_1_Jumlah",
+    "Alat_Lain_1_Kategori",
+    "Alat_Lain_2_Jenis",
+    "Alat_Lain_2_Jumlah",
+    "Alat_Lain_2_Kategori",
+    "Alat_Lain_3_Jenis",
+    "Alat_Lain_3_Jumlah",
+    "Alat_Lain_3_Kategori"
+  ],
+  "selected_features": [
+    "AC_PK_Kategori",
+    "Alat_Lain_1_Jenis",
+    "Alat_Lain_3_Jumlah",
+    "Alat_Lain_2_Jumlah",
+    "Status_Subsidi_Listrik",
+    "Kipas_Kategori",
+    "Alat_Lain_3_Jenis",
+    "Alat_Lain_2_Jenis",
+    "Alat_Lain_1_Jumlah",
+    "TV_Kategori"
+  ],
+  "best_fold": 1,
+  "ig": {
+    "top_k": 10,
+    "steps": 50
+  },
+  "config": {
+    "learning_rate": 0.01,
+    "batch_size": 16,
+    "l2_lambda": 0.005,
+    "patience": 50,
+    "min_delta": 1e-05,
+    "clip_value": 0.5,
+    "hidden_layers": [
+      8
+    ]
+  },
+  "k_folds": 5,
+  "seed": 42,
+  "folds": [
+    {
+      "fold": 1,
+      "train_samples": 112,
+      "validation_samples": 29,
+      "best_epoch": 242,
+      "best_val_loss": 27.522039297640625,
+      "n_features": 10,
+      "selected_features": [
+        "AC_PK_Kategori",
+        "Alat_Lain_1_Jenis",
+        "Alat_Lain_3_Jumlah",
+        "Alat_Lain_2_Jumlah",
+        "Status_Subsidi_Listrik",
+        "Kipas_Kategori",
+        "Alat_Lain_3_Jenis",
+        "Alat_Lain_2_Jenis",
+        "Alat_Lain_1_Jumlah",
+        "TV_Kategori"
+      ],
+      "mae": 4.1738737147673,
+      "rmse": 5.246145184575111,
+      "mape": 32.46731134408355,
+      "r2": 0.2966013286107827
+    },
+    {
+      "fold": 2,
+      "train_samples": 113,
+      "validation_samples": 28,
+      "best_epoch": 9,
+      "best_val_loss": 57.46104115716151,
+      "n_features": 10,
+      "selected_features": [
+        "Alat_Lain_2_Jumlah",
+        "Alat_Lain_1_Jumlah",
+        "Alat_Lain_3_Jumlah",
+        "Alat_Lain_2_Jenis",
+        "Alat_Lain_3_Jenis",
+        "TV_Jumlah",
+        "Alat_Lain_1_Jenis",
+        "AC_PK_Kategori",
+        "TV_Kategori",
+        "Alat_Lain_1_Kategori"
+      ],
+      "mae": 6.199089314998572,
+      "rmse": 7.580306138749378,
+      "mape": 57.986436938575366,
+      "r2": -0.0433187154491641
+    },
+    {
+      "fold": 3,
+      "train_samples": 113,
+      "validation_samples": 28,
+      "best_epoch": 276,
+      "best_val_loss": 34.8953531381082,
+      "n_features": 10,
+      "selected_features": [
+        "Alat_Lain_1_Jenis",
+        "Jumlah_Anggota_Keluarga",
+        "AC_Kategori",
+        "AC_PK_Kategori",
+        "Kipas_Kategori",
+        "MesinCuci_Kategori",
+        "Alat_Lain_1_Jumlah",
+        "RiceCooker_Kategori",
+        "Kulkas_Kategori",
+        "Status_Subsidi_Listrik"
+      ],
+      "mae": 4.709206188554709,
+      "rmse": 5.907228888244318,
+      "mape": 46.35729806576651,
+      "r2": 0.05697990626456284
+    },
+    {
+      "fold": 4,
+      "train_samples": 113,
+      "validation_samples": 28,
+      "best_epoch": 60,
+      "best_val_loss": 87.5945389099807,
+      "n_features": 10,
+      "selected_features": [
+        "Alat_Lain_1_Jenis",
+        "AC_PK_Kategori",
+        "Alat_Lain_2_Jenis",
+        "Alat_Lain_3_Jumlah",
+        "Alat_Lain_2_Jumlah",
+        "Alat_Lain_2_Kategori",
+        "Status_Subsidi_Listrik",
+        "Alat_Lain_3_Jenis",
+        "AC_Kategori",
+        "TV_Jumlah"
+      ],
+      "mae": 7.850599325595959,
+      "rmse": 9.35919542001238,
+      "mape": 59.50798522070768,
+      "r2": -0.1457335267866675
+    },
+    {
+      "fold": 5,
+      "train_samples": 113,
+      "validation_samples": 28,
+      "best_epoch": 41,
+      "best_val_loss": 50.56736866496767,
+      "n_features": 10,
+      "selected_features": [
+        "AC_PK_Kategori",
+        "Alat_Lain_1_Jenis",
+        "Jumlah_Anggota_Keluarga",
+        "AC_Kategori",
+        "Kipas_Kategori",
+        "Status_Subsidi_Listrik",
+        "RiceCooker_Kategori",
+        "AC_Jumlah",
+        "TV_Kategori",
+        "MesinCuci_Kategori"
+      ],
+      "mae": 5.197967500330017,
+      "rmse": 7.1110736647125,
+      "mape": 61.49156291395459,
+      "r2": -0.17808201244692556
+    }
+  ],
+  "cv_summary": {
+    "mae": {
+      "mean": 5.626147208849311,
+      "std": 1.44997128211192
+    },
+    "rmse": {
+      "mean": 7.040789859258737,
+      "std": 1.5950495256147497
+    },
+    "mape": {
+      "mean": 51.56211889661754,
+      "std": 12.193280401388455
+    },
+    "r2": {
+      "mean": -0.0027106039614823276,
+      "std": 0.19105646814319896
+    }
+  }
+}

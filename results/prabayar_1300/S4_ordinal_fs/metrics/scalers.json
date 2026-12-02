@@ -1,0 +1,49 @@
+{
+  "x_scaler": {
+    "scaler": {
+      "min": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "max": [
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        4.0,
+        4.0,
+        5.0,
+        3.0
+      ]
+    },
+    "scaling_indices": [
+      0,
+      1,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "use_log_transform": false,
+  "selected_features": [
+    "Alat_Lain_2_Jumlah",
+    "Alat_Lain_1_Jumlah",
+    "Alat_Lain_3_Jenis",
+    "Alat_Lain_1_Jenis",
+    "AC_PK_Kategori",
+    "Kulkas_Jumlah",
+    "AC_Kategori",
+    "MesinCuci_Kategori",
+    "Kipas_Jumlah",
+    "Alat_Lain_2_Kategori"
+  ]
+}

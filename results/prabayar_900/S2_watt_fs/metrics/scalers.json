@@ -1,0 +1,55 @@
+{
+  "x_scaler": {
+    "scaler": {
+      "min": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "max": [
+        1.0,
+        2.304,
+        0.34,
+        1.44,
+        0.21,
+        14.76,
+        8.16,
+        8.0,
+        1.05,
+        2.25
+      ]
+    },
+    "scaling_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "use_log_transform": false,
+  "selected_features": [
+    "Status_Subsidi_Listrik",
+    "Kipas_Energi_kWhPerHari",
+    "MesinCuci_Energi_kWhPerHari",
+    "TV_Energi_kWhPerHari",
+    "Alat_Lain_3_Energi_kWhPerHari",
+    "AC_Energi_kWhPerHari",
+    "Kulkas_Energi_kWhPerHari",
+    "Jumlah_Anggota_Keluarga",
+    "Alat_Lain_2_Energi_kWhPerHari",
+    "Alat_Lain_1_Energi_kWhPerHari"
+  ]
+}

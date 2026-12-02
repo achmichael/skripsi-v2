@@ -1,0 +1,52 @@
+{
+  "x_scaler": {
+    "scaler": {
+      "min": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "max": [
+        6.0,
+        3.0,
+        3.0,
+        4.0,
+        2.0,
+        4.0,
+        2.0,
+        4.0,
+        8.0
+      ]
+    },
+    "scaling_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "use_log_transform": false,
+  "selected_features": [
+    "Alat_Lain_1_Jenis",
+    "Kipas_Jumlah",
+    "AC_PK_Kategori",
+    "AC_Jumlah",
+    "Kipas_Kategori",
+    "Alat_Lain_1_Jumlah",
+    "MesinCuci_Kategori",
+    "MesinCuci_Jumlah",
+    "RiceCooker_Kategori",
+    "Jumlah_Anggota_Keluarga"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "x_scaler": {
+    "scaler": {
+      "min": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max": [
+        2.0,
+        2.0,
+        2.0,
+        1.0,
+        4.0,
+        3.0,
+        4.0
+      ]
+    },
+    "scaling_indices": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      8,
+      9
+    ]
+  },
+  "use_log_transform": false,
+  "selected_features": [
+    "AC_PK_Kategori",
+    "Alat_Lain_1_Jenis",
+    "Alat_Lain_3_Jumlah",
+    "Alat_Lain_2_Jumlah",
+    "Status_Subsidi_Listrik",
+    "Kipas_Kategori",
+    "Alat_Lain_3_Jenis",
+    "Alat_Lain_2_Jenis",
+    "Alat_Lain_1_Jumlah",
+    "TV_Kategori"
+  ]
+}

@@ -39,7 +39,7 @@ class GridSearch:
         model_factory,
         trainer_factory,
         input_size,
-        max_grid_trials=5000,
+        max_grid_trials=50000,
         seed=42,
         enforce_funnel=True,
         trainer_param_map=None,

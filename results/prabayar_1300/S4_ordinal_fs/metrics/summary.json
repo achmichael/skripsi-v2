@@ -1,0 +1,208 @@
+{
+  "golongan": "1300",
+  "skenario": "S4_ordinal_fs",
+  "feature_set": "ordinal",
+  "feature_selection": true,
+  "ordinal_encoding": "rank",
+  "n_features_design": 24,
+  "n_features_after_constant": 23,
+  "n_features_selected": 10,
+  "dropped_constant": [
+    "Status_Subsidi_Listrik"
+  ],
+  "candidate_features": [
+    "Jumlah_Anggota_Keluarga",
+    "Kulkas_Jumlah",
+    "Kulkas_Kategori",
+    "TV_Jumlah",
+    "TV_Kategori",
+    "AC_Jumlah",
+    "AC_PK_Kategori",
+    "AC_Kategori",
+    "Kipas_Jumlah",
+    "Kipas_Kategori",
+    "RiceCooker_Jumlah",
+    "RiceCooker_Kategori",
+    "MesinCuci_Jumlah",
+    "MesinCuci_Kategori",
+    "Alat_Lain_1_Jenis",
+    "Alat_Lain_1_Jumlah",
+    "Alat_Lain_1_Kategori",
+    "Alat_Lain_2_Jenis",
+    "Alat_Lain_2_Jumlah",
+    "Alat_Lain_2_Kategori",
+    "Alat_Lain_3_Jenis",
+    "Alat_Lain_3_Jumlah",
+    "Alat_Lain_3_Kategori"
+  ],
+  "selected_features": [
+    "Alat_Lain_2_Jumlah",
+    "Alat_Lain_1_Jumlah",
+    "Alat_Lain_3_Jenis",
+    "Alat_Lain_1_Jenis",
+    "AC_PK_Kategori",
+    "Kulkas_Jumlah",
+    "AC_Kategori",
+    "MesinCuci_Kategori",
+    "Kipas_Jumlah",
+    "Alat_Lain_2_Kategori"
+  ],
+  "best_fold": 3,
+  "ig": {
+    "top_k": 10,
+    "steps": 50
+  },
+  "config": {
+    "learning_rate": 0.05,
+    "batch_size": 8,
+    "l2_lambda": 0.0,
+    "patience": 50,
+    "min_delta": 1e-05,
+    "clip_value": 1.0,
+    "hidden_layers": [
+      8
+    ]
+  },
+  "k_folds": 5,
+  "seed": 42,
+  "folds": [
+    {
+      "fold": 1,
+      "train_samples": 80,
+      "validation_samples": 21,
+      "best_epoch": 109,
+      "best_val_loss": 44.48513988049645,
+      "n_features": 10,
+      "selected_features": [
+        "Alat_Lain_1_Jenis",
+        "Alat_Lain_3_Jenis",
+        "Kipas_Jumlah",
+        "Alat_Lain_2_Jenis",
+        "MesinCuci_Kategori",
+        "AC_Jumlah",
+        "TV_Jumlah",
+        "Jumlah_Anggota_Keluarga",
+        "TV_Kategori",
+        "RiceCooker_Jumlah"
+      ],
+      "mae": 5.785254265112945,
+      "rmse": 6.669718126015256,
+      "mape": 52.58977722756225,
+      "r2": -0.07237050935980216
+    },
+    {
+      "fold": 2,
+      "train_samples": 81,
+      "validation_samples": 20,
+      "best_epoch": 62,
+      "best_val_loss": 34.239275613364256,
+      "n_features": 10,
+      "selected_features": [
+        "Alat_Lain_1_Jumlah",
+        "Alat_Lain_2_Jumlah",
+        "Alat_Lain_3_Jenis",
+        "Alat_Lain_1_Jenis",
+        "Alat_Lain_3_Jumlah",
+        "Kipas_Jumlah",
+        "AC_Jumlah",
+        "TV_Jumlah",
+        "Jumlah_Anggota_Keluarga",
+        "MesinCuci_Kategori"
+      ],
+      "mae": 4.6142937975053275,
+      "rmse": 5.851433637439995,
+      "mape": 40.94570757035139,
+      "r2": 0.1492819406391166
+    },
+    {
+      "fold": 3,
+      "train_samples": 81,
+      "validation_samples": 20,
+      "best_epoch": 64,
+      "best_val_loss": 26.20251558063027,
+      "n_features": 10,
+      "selected_features": [
+        "Alat_Lain_2_Jumlah",
+        "Alat_Lain_1_Jumlah",
+        "Alat_Lain_3_Jenis",
+        "Alat_Lain_1_Jenis",
+        "AC_PK_Kategori",
+        "Kulkas_Jumlah",
+        "AC_Kategori",
+        "MesinCuci_Kategori",
+        "Kipas_Jumlah",
+        "Alat_Lain_2_Kategori"
+      ],
+      "mae": 3.7243554271169708,
+      "rmse": 5.118839280601636,
+      "mape": 28.98496177230478,
+      "r2": 0.009262954932531153
+    },
+    {
+      "fold": 4,
+      "train_samples": 81,
+      "validation_samples": 20,
+      "best_epoch": 8,
+      "best_val_loss": 45.09826172666176,
+      "n_features": 10,
+      "selected_features": [
+        "Alat_Lain_1_Jumlah",
+        "Alat_Lain_2_Jumlah",
+        "Alat_Lain_3_Jenis",
+        "Alat_Lain_3_Jumlah",
+        "AC_Jumlah",
+        "MesinCuci_Kategori",
+        "AC_PK_Kategori",
+        "Kulkas_Kategori",
+        "Alat_Lain_1_Jenis",
+        "Kipas_Jumlah"
+      ],
+      "mae": 5.333021481789431,
+      "rmse": 6.715523935380006,
+      "mape": 44.79159187827516,
+      "r2": -0.12950387234433625
+    },
+    {
+      "fold": 5,
+      "train_samples": 81,
+      "validation_samples": 20,
+      "best_epoch": 24,
+      "best_val_loss": 26.22099391815139,
+      "n_features": 10,
+      "selected_features": [
+        "Alat_Lain_2_Jumlah",
+        "Alat_Lain_1_Jumlah",
+        "Alat_Lain_3_Jenis",
+        "AC_Jumlah",
+        "Jumlah_Anggota_Keluarga",
+        "Alat_Lain_1_Jenis",
+        "Alat_Lain_3_Jumlah",
+        "Kulkas_Jumlah",
+        "AC_PK_Kategori",
+        "MesinCuci_Jumlah"
+      ],
+      "mae": 4.381901295775796,
+      "rmse": 5.1206438968308845,
+      "mape": 40.71715145235261,
+      "r2": 0.13347675514647805
+    }
+  ],
+  "cv_summary": {
+    "mae": {
+      "mean": 4.767765253460094,
+      "std": 0.808694478749771
+    },
+    "rmse": {
+      "mean": 5.895231775253555,
+      "std": 0.7869876586561244
+    },
+    "mape": {
+      "mean": 41.605837980169234,
+      "std": 8.533873701998495
+    },
+    "r2": {
+      "mean": 0.01802945380279748,
+      "std": 0.12305525370187878
+    }
+  }
+}
