@@ -23,7 +23,7 @@ def generate_boxplot(
     sns.set_style("white")
     df = df.copy()
     df["capacity"] = df["capacity"].astype(str)
-    df["x_label"] = df["capacity"] + " VA - K" + df["combination"].astype(str)
+    df["x_label"] = df["capacity"] + " VA - S" + df["combination"].astype(str)
 
     # Peringatan jika setiap kombinasi hanya punya 1 data (kotak akan gepeng)
     counts = df.groupby("x_label")["value"].count()
@@ -87,7 +87,7 @@ def generate_boxplot(
 
     plt.setp(ax.get_xticklabels(), rotation=45, ha="right", fontsize=10)
     ax.tick_params(axis="y", labelsize=10)
-    ax.set_xlabel("Kombinasi", fontsize=11, labelpad=8)
+    ax.set_xlabel("Skenario", fontsize=11, labelpad=8)
     ax.set_ylabel(metric.upper(), fontsize=11, labelpad=8)
 
     # Legend rapi tanpa duplikat

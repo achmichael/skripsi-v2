@@ -2,45 +2,28 @@
   "x_scaler": {
     "scaler": {
       "min": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
+        1.0,
         0.0,
         0.0
       ],
       "max": [
-        1.0,
-        2.0,
-        2.0,
-        2.0,
-        3.0,
-        4.0,
-        4.0
+        8.0,
+        5.0,
+        2.0
       ]
     },
     "scaling_indices": [
       0,
       1,
-      2,
-      4,
-      7,
-      8,
-      9
+      2
     ]
   },
   "use_log_transform": false,
   "selected_features": [
-    "Status_Subsidi_Listrik",
+    "Frekuensi_Isi_Token_Per_Bulan",
+    "AC_Jumlah",
     "AC_PK_Kategori",
-    "Alat_Lain_3_Jumlah",
-    "Alat_Lain_2_Jenis",
-    "Alat_Lain_2_Jumlah",
     "Alat_Lain_3_Jenis",
-    "Alat_Lain_1_Jenis",
-    "Alat_Lain_1_Jumlah",
-    "AC_Kategori",
-    "Kipas_Kategori"
+    "Alat_Lain_1_Jenis"
   ]
 }

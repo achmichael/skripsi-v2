@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type {
 	Capacity,
+	Scenario,
 	PredictionInput,
 	PredictionOutput,
 	HistoryEntry,
@@ -19,6 +20,7 @@ import {
 } from "@/lib/schema";
 import { api } from "@/lib/api";
 import { CapacitySelector } from "@/components/ui/CapacitySelector";
+import { ScenarioSelector } from "@/components/ui/ScenarioSelector";
 import { StepIndicator } from "@/components/ui/StepIndicator";
 import { NumberField, SelectField } from "@/components/ui/FormFields";
 import { ResultPanel } from "./ResultPanel";
@@ -33,6 +35,7 @@ const STEP_LABELS = ["Profil Rumah", "Info Token", "Perangkat", "Konfirmasi"];
 
 export function PredictionPage() {
 	const [capacity, setCapacity] = useState<Capacity>("900");
+	const [scenario, setScenario] = useState<Scenario>("default");
 	const [step, setStep] = useState(0);
 	const [status, setStatus] = useState<Status>("idle");
 	const [result, setResult] = useState<PredictionOutput | null>(null);
@@ -102,6 +105,15 @@ export function PredictionPage() {
 		[setValue],
 	);
 
+	const handleScenarioChange = useCallback(
+		(s: Scenario) => {
+			setScenario(s);
+			setResult(null);
+			setStatus("idle");
+		},
+		[],
+	);
+
 	const fillExample = useCallback(() => {
 		const example = getExampleData(capacity);
 		Object.entries(example).forEach(([key, val]) => {
@@ -120,8 +132,9 @@ export function PredictionPage() {
 		(entry: HistoryEntry) => {
 			const inp = entry.input;
 			setCapacity(inp.capacity);
+			setScenario(inp.scenario || "default");
 			Object.entries(inp).forEach(([key, val]) => {
-				if (key !== "capacity") {
+				if (key !== "capacity" && key !== "scenario") {
 					setValue(key as keyof PredictionFormData, val as string | number);
 				}
 			});
@@ -136,7 +149,7 @@ export function PredictionPage() {
 		setStatus("loading");
 		setErrorMsg("");
 		try {
-			const input: PredictionInput = { capacity, ...data };
+			const input: PredictionInput = { capacity, scenario, ...data };
 			const res = await api.predict(input);
 			setResult(res);
 			setStatus("success");
@@ -153,7 +166,7 @@ export function PredictionPage() {
 
 	const handleCopy = useCallback(() => {
 		if (!result) return;
-		const text = `Prediksi Token Listrik\nDaya: ${result.capacity} VA\nDurasi: ${result.predicted_days.toFixed(1)} hari\nModel: ${result.model_version}`;
+		const text = `Prediksi Token Listrik\nDaya: ${result.capacity} VA\nSkenario: ${result.scenario}\nDurasi: ${result.predicted_days.toFixed(1)} hari\nModel: ${result.model_version}`;
 		navigator.clipboard.writeText(text).then(() => {
 			setCopyFeedback(true);
 			setTimeout(() => setCopyFeedback(false), 2000);
@@ -231,9 +244,10 @@ export function PredictionPage() {
 
 	return (
 		<main className="mx-auto max-w-3xl px-4 py-6 pb-16">
-			{/* Capacity selection sits above the form steps */}
-			<div className="mb-6">
+			{/* Capacity and Scenario selection */}
+			<div className="mb-6 space-y-4">
 				<CapacitySelector value={capacity} onChange={handleCapacityChange} />
+				<ScenarioSelector value={scenario} onChange={handleScenarioChange} />
 			</div>
 
 			<StepIndicator steps={STEP_LABELS} current={step} />

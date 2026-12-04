@@ -363,6 +363,75 @@ def save_fold_metrics_boxplot(
     print(f"Boxplot metrik per fold disimpan ke: {save_path}")
 
 
+def save_fold_metrics_barchart(
+    cv_folds: list,
+    save_path: str,
+    model_type: str = "",
+    metric: str = "mae",
+    metric_label: str = "MAE (hari)",
+    title: str | None = None,
+    figsize: tuple = (10, 6),
+    dpi: int = 150,
+):
+    """
+    Bar chart nilai metrik per fold dengan garis rata-rata.
+    
+    Args:
+        cv_folds: List of fold dicts dengan field metric
+        save_path: Path output PNG
+        model_type: Label model (mis. "900 VA - S1")
+        metric: Key metrik di fold dict
+        metric_label: Label sumbu Y
+        title: Judul grafik
+    """
+    fold_numbers = [f["fold"] for f in cv_folds]
+    values = [f[metric] for f in cv_folds]
+    
+    mean_val = np.mean(values)
+    std_val = np.std(values, ddof=1) if len(values) > 1 else 0
+    
+    colors = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd']
+    
+    fig, ax = plt.subplots(figsize=figsize)
+    
+    bars = ax.bar(
+        fold_numbers, 
+        values, 
+        color=[colors[i % len(colors)] for i in range(len(values))],
+        alpha=0.8,
+        edgecolor='black',
+        linewidth=1.2,
+    )
+    
+    # Annotate nilai di atas bar
+    for bar, val in zip(bars, values):
+        height = bar.get_height()
+        ax.text(
+            bar.get_x() + bar.get_width() / 2., 
+            height,
+            f'{val:.4f}',
+            ha='center', 
+            va='bottom',
+            fontsize=9,
+            fontweight='bold',
+        )
+    
+    ax.set_xlabel('Fold', fontsize=12, fontweight='bold')
+    ax.set_ylabel(metric_label, fontsize=12, fontweight='bold')
+    ax.set_title(
+        title or f"{metric_label} per Fold — {model_type}",
+        fontsize=14,
+        fontweight='bold',
+    )
+    ax.set_xticks(fold_numbers)
+    ax.grid(axis='y', alpha=0.3, linestyle='--')
+    
+    plt.tight_layout()
+    plt.savefig(save_path, dpi=dpi)
+    plt.close()
+    print(f"Bar chart metrik per fold disimpan ke: {save_path}")
+
+
 def save_metrics_json(metrics: dict, save_path: str):
     """Simpan metrik evaluasi ke JSON."""
     with open(save_path, "w", encoding="utf-8") as f:

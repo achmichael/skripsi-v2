@@ -1,4 +1,5 @@
 export type Capacity = "900" | "1300" | "2200";
+export type Scenario = "default" | "S1_watt_all" | "S2_watt_fs" | "S3_ordinal_all" | "S4_ordinal_fs";
 
 export interface FieldSchema {
 	name: string;
@@ -29,6 +30,7 @@ export interface SectionSchema {
 
 export interface PredictionInput {
 	capacity: Capacity;
+	scenario: Scenario;
 	kota: string;
 	status_subsidi: string;
 	nominal_token: number;
@@ -59,6 +61,7 @@ export interface PredictionInput {
 export interface PredictionOutput {
 	predicted_days: number;
 	capacity: string;
+	scenario: string;
 	model_version: string;
 }
 

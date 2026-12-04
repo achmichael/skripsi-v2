@@ -158,7 +158,8 @@ def predict_token_lifespan(input_data: PredictionInput):
         x_data, _, _, _ = extractor(computed, input_data.capacity)
 
         # Load model and predict
-        model, scalers = get_model(input_data.capacity)
+        scenario = input_data.scenario if hasattr(input_data, 'scenario') else "default"
+        model, scalers = get_model(input_data.capacity, scenario)
         cfg = configs["models_config"][input_data.capacity]
 
         prediction = predict(
@@ -174,6 +175,7 @@ def predict_token_lifespan(input_data: PredictionInput):
         return PredictionOutput(
             predicted_days=result,
             capacity=input_data.capacity,
+            scenario=scenario,
             model_version=settings.model_version
         )
 

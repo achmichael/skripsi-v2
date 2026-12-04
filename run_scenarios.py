@@ -33,6 +33,7 @@ from preprocessing.scenario_pipeline import (
 )
 from training.trainer import Trainer
 from utils.helper import create_model, selective_feature_scaling
+from visualization.plots import save_loss_curve, save_fold_metrics_boxplot, save_fold_metrics_barchart
 
 GOLONGAN_ORDER = ["900", "1300", "2200"]
 SCENARIO_ORDER = list(SCENARIOS.keys())
@@ -236,6 +237,7 @@ def _run_cv(capacity, scenario, cfg, k_folds=5, seed=42, epochs=1000,
             "best_val_loss": float(early_stopping.best_value),
             "n_features": len(selected),
             "selected_features": selected,
+            "history": history,
             **metrics,
         }
         folds.append(fold_record)
@@ -411,6 +413,60 @@ def run_experiment(capacity, scenario, k_folds=5, seed=42, epochs=1000,
 
     with open(metrics_dir / "summary.json", "w") as f:
         json.dump(result, f, indent=2)
+
+    # Save visualizations
+    # 1. Loss curves per fold (semua fold, bukan hanya best)
+    for fold in folds:
+        fold_num = fold["fold"]
+        if "history" in fold:
+            save_loss_curve(
+                history=fold["history"],
+                save_path=str(metrics_dir / f"loss_curve_fold{fold_num}_{capacity}_{scenario}.png"),
+                model_type=f"{capacity}VA {scenario} fold {fold_num}",
+            )
+    
+    # 2. Boxplot MAE per fold
+    fold_metrics = [
+        {
+            "fold": f["fold"],
+            "train_samples": f["train_samples"],
+            "validation_samples": f["validation_samples"],
+            "best_epoch": f["best_epoch"],
+            "best_val_loss": f["best_val_loss"],
+            "mae": f["mae"],
+            "rmse": f["rmse"],
+            "mape": f["mape"],
+            "r2": f["r2"],
+        }
+        for f in folds
+    ]
+    
+    for metric_name, metric_label in [
+        ("mae", "MAE (hari)"),
+        ("rmse", "RMSE (hari)"),
+        ("mape", "MAPE (%)"),
+        ("r2", "R²"),
+    ]:
+        # Boxplot
+        save_fold_metrics_boxplot(
+            cv_folds=fold_metrics,
+            save_path=str(metrics_dir / f"fold_{metric_name}_boxplot_{capacity}_{scenario}.png"),
+            model_type=f"{capacity} VA — {scenario}",
+            metric=metric_name,
+            metric_label=metric_label,
+            title=f"Distribusi {metric_label} per Fold — {capacity} VA {scenario}",
+            xlabel=f"{capacity} VA",
+        )
+        
+        # Bar chart
+        save_fold_metrics_barchart(
+            cv_folds=fold_metrics,
+            save_path=str(metrics_dir / f"fold_{metric_name}_barchart_{capacity}_{scenario}.png"),
+            model_type=f"{capacity} VA — {scenario}",
+            metric=metric_name,
+            metric_label=metric_label,
+            title=f"Perbandingan {metric_label} per Fold — {capacity} VA {scenario}",
+        )
 
     if include_runtime:
         result["runtime"] = runtime

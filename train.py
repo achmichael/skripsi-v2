@@ -3,6 +3,7 @@ import sys
 import argparse
 
 from core.config.config import configs, SCENARIOS
+from core.config.hyperparameters import get_hyperparameters
 from core.losses.mse import MSE
 from utils.helper import create_model
 
@@ -53,12 +54,15 @@ def train_model_scenario(capacity, scenario):
 
     from run_scenarios import run_experiment
 
+    hyperparams = get_hyperparameters(capacity, scenario)
+
     result = run_experiment(
         capacity=capacity,
         scenario=scenario,
         k_folds=5,
         seed=42,
         epochs=1000,
+        hyperparams=hyperparams,
         save=True,
         include_runtime=True,
     )

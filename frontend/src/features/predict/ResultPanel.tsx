@@ -79,6 +79,10 @@ export function ResultPanel({ result, onCopy, copyFeedback }: ResultPanelProps) 
           <span className="text-slate-800 dark:text-slate-200 font-medium">{result.capacity} VA</span>
         </div>
         <div className="flex justify-between">
+          <span className="text-slate-500 dark:text-slate-400">Skenario</span>
+          <span className="text-slate-800 dark:text-slate-200 font-medium">{result.scenario}</span>
+        </div>
+        <div className="flex justify-between">
           <span className="text-slate-500 dark:text-slate-400">Model</span>
           <span className="text-slate-800 dark:text-slate-200 font-medium text-xs font-mono">
             {result.model_version}
