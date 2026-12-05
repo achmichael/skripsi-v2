@@ -11,6 +11,7 @@ from core.config.config import (
     WEEKLY_DEVICE_DURATION_HOURS,
     OTHER_DEFAULT_WATT,
     OTHER_DEVICE_USAGE_DAILY_HOURS,
+    ENERGY_COLS,
 )
 
 def compute_derived_columns(df: pd.DataFrame) -> pd.DataFrame:
@@ -123,5 +124,8 @@ def compute_derived_columns(df: pd.DataFrame) -> pd.DataFrame:
         wh_per_hari = jumlah * watt * jam
 
         df[f"{prefix}_Energi_kWhPerHari"] = (wh_per_hari / 1000.0).round(6)
+
+    total_energi = sum(df[col] for col in ENERGY_COLS if col in df.columns)
+    df["Total_Energi_Semua_kWhPerHari"] = total_energi
 
     return df

@@ -112,6 +112,9 @@ ENERGY_COLS = [
     "Alat_Lain_1_Energi_kWhPerHari", "Alat_Lain_2_Energi_kWhPerHari", "Alat_Lain_3_Energi_kWhPerHari"
 ]
 
+ACCUMULATE_ENERGY = ["Total_Energi_Semua_kWhPerHari"]
+
+
 ALAT_LAIN_1 = [
     "Alat_Lain_1_Jenis", "Alat_Lain_1_Jumlah", "Alat_Lain_1_Kategori",
     "Alat_Lain_1_Energi_kWhPerHari",
@@ -140,7 +143,7 @@ OTHER_DEVICES = ALAT_LAIN_1 + ALAT_LAIN_2 + ALAT_LAIN_3
 
 PROFILE_FEATURES = list(PROFILE) + ["Status_Subsidi_Listrik"]
 
-WATT_FEATURES = list(ENERGY_COLS)
+WATT_FEATURES = list(ACCUMULATE_ENERGY)
 
 ORDINAL_FEATURES = PROFILE_FEATURES + [
     "Kulkas_Jumlah", "Kulkas_Kategori",
