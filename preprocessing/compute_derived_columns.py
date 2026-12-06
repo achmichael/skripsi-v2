@@ -12,7 +12,9 @@ from core.config.config import (
     OTHER_DEFAULT_WATT,
     OTHER_DEVICE_USAGE_DAILY_HOURS,
     ENERGY_COLS,
+    PBJT_DEFAULT,
 )
+from utils.helper import calculate_rate, pbjt_rate
 
 def compute_derived_columns(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
@@ -127,5 +129,46 @@ def compute_derived_columns(df: pd.DataFrame) -> pd.DataFrame:
 
     total_energi = sum(df[col] for col in ENERGY_COLS if col in df.columns)
     df["Total_Energi_Semua_kWhPerHari"] = total_energi
+
+    if "Daya_Listrik_Rumah_VA" in df.columns:
+        df["Tarif_PLN_Eksak_Rp"] = df.apply(calculate_rate, 1)
+    else:
+        df["Tarif_PLN_Eksak_Rp"] = 1444.70
+
+    if "Kota/Kabupaten" in df.columns:
+        pbjt = df.apply(
+            lambda row: pbjt_rate(
+                row["Kota/Kabupaten"], row.get("Daya_Listrik_Rumah_VA")
+            ),
+            axis=1,
+        )
+    else:
+        pbjt = PBJT_DEFAULT
+
+    if (
+        "Nominal_Token_Terakhir_Rp" in df.columns
+        and "Total_Energi_Semua_kWhPerHari" in df.columns
+    ):
+        # kWh yang dibeli dihitung deterministik dari nominal token.
+        df["Estimasi_kWh_Didapat"] = (
+            df["Nominal_Token_Terakhir_Rp"] - pbjt
+        ) / df["Tarif_PLN_Eksak_Rp"]
+        df["Estimasi_Fisika_Durasi_Hari"] = (
+            df["Estimasi_kWh_Didapat"] / df["Total_Energi_Semua_kWhPerHari"]
+        )
+    else:
+        df["Estimasi_kWh_Didapat"] = 0.0
+        df["Estimasi_Fisika_Durasi_Hari"] = 0.0
+
+    if (
+        "Estimasi_kWh_Didapat" in df.columns
+        and "Token_Habis_Dalam_Hari" in df.columns
+    ):
+        days = df["Token_Habis_Dalam_Hari"].astype(float)
+        df["Konsumsi_Implisit_kWhPerHari"] = (
+            df["Estimasi_kWh_Didapat"] / days.clip(lower=1.0)
+        )
+    else:
+        df["Konsumsi_Implisit_kWhPerHari"] = 0.0
 
     return df
