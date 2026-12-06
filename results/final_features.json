@@ -2,18 +2,12 @@
   {
     "golongan": "900",
     "skenario": "S1_watt_all",
-    "n_features_selected": 9,
+    "n_features_selected": 3,
     "dropped_constant": [],
     "selected_features": [
-      "Kulkas_Energi_kWhPerHari",
-      "TV_Energi_kWhPerHari",
-      "AC_Energi_kWhPerHari",
-      "Kipas_Energi_kWhPerHari",
-      "RiceCooker_Energi_kWhPerHari",
-      "MesinCuci_Energi_kWhPerHari",
-      "Alat_Lain_1_Energi_kWhPerHari",
-      "Alat_Lain_2_Energi_kWhPerHari",
-      "Alat_Lain_3_Energi_kWhPerHari"
+      "Estimasi_kWh_Didapat",
+      "Status_Subsidi_Listrik",
+      "Total_Energi_Semua_kWhPerHari"
     ]
   },
   {

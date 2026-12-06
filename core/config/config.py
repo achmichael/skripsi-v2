@@ -143,9 +143,11 @@ OTHER_DEVICES = ALAT_LAIN_1 + ALAT_LAIN_2 + ALAT_LAIN_3
 
 PROFILE_FEATURES = list(PROFILE) + ["Status_Subsidi_Listrik"]
 
-WATT_FEATURES = list(ACCUMULATE_ENERGY)
+CONTEXT_TOKEN = ["Estimasi_kWh_Didapat", "Status_Subsidi_Listrik"]
 
-ORDINAL_FEATURES = PROFILE_FEATURES + [
+WATT_FEATURES = CONTEXT_TOKEN + list(ACCUMULATE_ENERGY)
+
+ORDINAL_FEATURES = CONTEXT_TOKEN + [
     "Kulkas_Jumlah", "Kulkas_Kategori",
     "TV_Jumlah", "TV_Kategori",
     "AC_Jumlah", "AC_PK_Kategori", "AC_Kategori",
@@ -224,6 +226,7 @@ _AC_PK_RANK = {
     "1 PK": 3,
     "1.5 PK": 4,
     "2 PK atau lebih": 5,
+    "2 PK": 5,
 }
 
 ORDINAL_RANK_MAPS = {
@@ -481,9 +484,20 @@ configs: dict[str, Any] = {
             # },
         },
         "no_scaling_cols": [
+            "Kulkas_Kategori",
+            "TV_Kategori",
+            "AC_PK_Kategori",
+            "AC_Kategori",
+            "Kipas_Kategori",
+            "RiceCooker_Kategori",
+            "MesinCuci_Kategori",
             "Alat_Lain_1_Jenis",
+            "Alat_Lain_1_Kategori",
             "Alat_Lain_2_Jenis",
+            "Alat_Lain_2_Kategori",
             "Alat_Lain_3_Jenis",
+            "Alat_Lain_3_Kategori",
+            "Status_Subsidi_Listrik",
         ],
         "missing_value_strategy": ["mode", "IQR", "clear"],
         "frequency_cols": [

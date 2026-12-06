@@ -15,6 +15,7 @@ from core.config.config import (
     ADD_TOTAL_KWH,
 )
 from preprocessing.compute_derived_columns import compute_derived_columns
+from preprocessing.validation import validate_features
 from utils.helper import mapping_categories, frequency_mapping, frequency_encode
 
 
@@ -29,13 +30,15 @@ class ScenarioPreprocessor:
         self.freq_map = {}
 
     def _prepare(self, df):
-        out = compute_derived_columns(df.copy())
+        out = df.copy()
 
         for col in self.nullable_cols:
             if col in out.columns:
                 out[col] = out[col].mask(
                     out[col].isin(["Tidak tahu", "Tidak diisi"])
                 )
+
+        out = compute_derived_columns(out)
 
         if "Status_Subsidi_Listrik" in out.columns:
             out["Status_Subsidi_Listrik"] = out["Status_Subsidi_Listrik"].map({
@@ -79,12 +82,15 @@ class ScenarioPreprocessor:
 
 def candidate_features(full_df, feature_set):
     """Fitur desain dikurangi fitur konstan (mis. Status_Subsidi di 1300/2200)."""
+    design = FEATURE_SETS[feature_set]
+    validate_features(design, f"{feature_set}_design")
+    
     encoding = "rank" if feature_set == "ordinal" else "watt"
     pre = ScenarioPreprocessor(feature_set, encoding).fit(full_df)
     transformed = pre.transform(full_df)
 
     kept, dropped = [], []
-    for col in FEATURE_SETS[feature_set]:
+    for col in design:
         if col not in transformed.columns:
             raise ValueError(f"Kolom fitur tidak ditemukan: {col}")
         if transformed[col].nunique(dropna=False) <= 1:
@@ -92,6 +98,7 @@ def candidate_features(full_df, feature_set):
         else:
             kept.append(col)
 
+    validate_features(kept, f"{feature_set}_after_constant_filter")
     return kept, dropped
 
 

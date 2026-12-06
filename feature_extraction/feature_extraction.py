@@ -46,8 +46,9 @@ def extractor(df: pd.DataFrame, capacity: str):
         pbjt = PBJT_DEFAULT
 
     if "Nominal_Token_Terakhir_Rp" in df.columns and "Total_Energi_Semua_kWhPerHari" in df.columns:
-        # Sumber rumus: https://www.fastpay.co.id/blog/harga-token-listrik-terbaru.html
-        df["Estimasi_kWh_Didapat"] = ((df["Nominal_Token_Terakhir_Rp"] - pbjt) / df["Tarif_PLN_Eksak_Rp"])
+        df["Estimasi_kWh_Didapat"] = (
+            (df["Nominal_Token_Terakhir_Rp"] * (1 - pbjt)) / df["Tarif_PLN_Eksak_Rp"]
+        )
         df["Estimasi_Fisika_Durasi_Hari"] = df["Estimasi_kWh_Didapat"] / df["Total_Energi_Semua_kWhPerHari"]
     else:
         df["Estimasi_Fisika_Durasi_Hari"] = 0.0
