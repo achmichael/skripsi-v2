@@ -143,7 +143,7 @@ OTHER_DEVICES = ALAT_LAIN_1 + ALAT_LAIN_2 + ALAT_LAIN_3
 
 PROFILE_FEATURES = list(PROFILE) + ["Status_Subsidi_Listrik"]
 
-CONTEXT_TOKEN = ["Estimasi_kWh_Didapat", "Status_Subsidi_Listrik"]
+CONTEXT_TOKEN = ["Estimasi_kWh_Didapat"]
 
 WATT_FEATURES = CONTEXT_TOKEN + list(ACCUMULATE_ENERGY)
 
