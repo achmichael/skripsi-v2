@@ -50,7 +50,7 @@ PBJT_CITY = {
 }
 
 PROFILE = [
-    "Jumlah_Anggota_Keluarga",
+    "Jumlah_Anggota_Keluarga", "Nominal_Token_Terakhir_Rp", "Frekuensi_Isi_Token_Per_Bulan"
 ]
 
 DEVICES = [
@@ -112,6 +112,9 @@ ENERGY_COLS = [
     "Alat_Lain_1_Energi_kWhPerHari", "Alat_Lain_2_Energi_kWhPerHari", "Alat_Lain_3_Energi_kWhPerHari"
 ]
 
+ACCUMULATE_ENERGY = ["Total_Energi_Semua_kWhPerHari"]
+
+
 ALAT_LAIN_1 = [
     "Alat_Lain_1_Jenis", "Alat_Lain_1_Jumlah", "Alat_Lain_1_Kategori",
     "Alat_Lain_1_Energi_kWhPerHari",
@@ -129,9 +132,119 @@ ALAT_LAIN_3 = [
 
 OTHER_DEVICES = ALAT_LAIN_1 + ALAT_LAIN_2 + ALAT_LAIN_3
 
-FEATURES = (
-    KULKAS + TV + AC + KIPAS + RICE_COOKER + MESIN_CUCI + OTHER_DEVICES + ["Status_Subsidi_Listrik", "Estimasi_kWh_Didapat", "Estimasi_Fisika_Durasi_Hari"]
-)
+# ---------------------------------------------------------------------------
+# Feature sets untuk 4 skenario uji (S1..S4).
+# Leakage TIDAK dimasukkan: Nominal_Token_Terakhir_Rp,
+# Frekuensi_Isi_Token_Per_Bulan, Durasi_Dari_Frekuensi,
+# Rasio_Fisika_vs_Frekuensi, Estimasi_kWh_Didapat,
+# Estimasi_Fisika_Durasi_Hari, Kota/Kabupaten, Daya_Listrik_Rumah_VA.
+# Alat_Lain_Ada juga tidak dipakai.
+# ---------------------------------------------------------------------------
+
+PROFILE_FEATURES = list(PROFILE) + ["Status_Subsidi_Listrik"]
+
+CONTEXT_TOKEN = ["Estimasi_kWh_Didapat"]
+
+WATT_FEATURES = CONTEXT_TOKEN + list(ACCUMULATE_ENERGY)
+
+ORDINAL_FEATURES = CONTEXT_TOKEN + [
+    "Kulkas_Jumlah", "Kulkas_Kategori",
+    "TV_Jumlah", "TV_Kategori",
+    "AC_Jumlah", "AC_PK_Kategori", "AC_Kategori",
+    "Kipas_Jumlah", "Kipas_Kategori",
+    "RiceCooker_Jumlah", "RiceCooker_Kategori",
+    "MesinCuci_Jumlah", "MesinCuci_Kategori",
+    "Alat_Lain_1_Jenis", "Alat_Lain_1_Jumlah", "Alat_Lain_1_Kategori",
+    "Alat_Lain_2_Jenis", "Alat_Lain_2_Jumlah", "Alat_Lain_2_Kategori",
+    "Alat_Lain_3_Jenis", "Alat_Lain_3_Jumlah", "Alat_Lain_3_Kategori",
+]
+
+FEATURE_SETS = {
+    "watt": WATT_FEATURES,
+    "ordinal": ORDINAL_FEATURES,
+}
+
+SCENARIOS = {
+    "S1_watt_all":    {"feature_set": "watt",    "feature_selection": False},
+    "S2_watt_fs":     {"feature_set": "watt",    "feature_selection": True},
+    "S3_ordinal_all": {"feature_set": "ordinal", "feature_selection": False},
+    "S4_ordinal_fs":  {"feature_set": "ordinal", "feature_selection": True},
+}
+
+# Total_kWh_per_hari tidak ditambahkan secara default.
+ADD_TOTAL_KWH = False
+
+# "rank" -> ordinal murni 0..n-1 menurut intensitas/ukuran/PK.
+# "midpoint" -> perilaku lama (watt untuk AC/Kulkas, titik tengah jam untuk intensitas).
+ORDINAL_ENCODING = "rank"
+
+# Integrated Gradients top-k feature selection (S2/S4).
+IG_TOP_K = 5
+IG_STEPS = 50
+
+# ---------------------------------------------------------------------------
+# Encoding rank murni (bukan watt / bukan jam). Urutan = intensitas/ukuran/PK.
+# ---------------------------------------------------------------------------
+
+_INTENSITY_RANK = {
+    "Tidak ada / tidak digunakan": 0,
+    "Jarang, kurang dari 2 jam per hari": 1,
+    "Sedang, sekitar 2-5 jam per hari": 2,
+    "Sering, sekitar 6-10 jam per hari": 3,
+    "Sangat sering, lebih dari 10 jam per hari": 4,
+}
+
+_WEEKLY_RANK = {
+    "Tidak ada / tidak digunakan": 0,
+    "Jarang, 1-2 kali per minggu": 1,
+    "Sedang, 3-4 kali per minggu": 2,
+    "Sering, 5-6 kali per minggu": 3,
+    "Sangat sering, hampir setiap hari": 4,
+}
+
+_OTHER_RANK = {
+    "Tidak diisi": 0,
+    "Jarang, 1-2 kali per minggu": 1,
+    "Sedang, 3-4 kali per minggu": 2,
+    "Sering, hampir setiap hari": 3,
+    "Sangat sering, setiap hari dan cukup lama": 4,
+}
+
+_KULKAS_RANK = {
+    "Tidak ada": 0,
+    "Tidak tahu": 0,
+    "Kecil / 1 pintu": 1,
+    "Sedang / 2 pintu": 2,
+    "Besar / side by side": 3,
+}
+
+_AC_PK_RANK = {
+    "Tidak ada AC": 0,
+    "Tidak tahu": 0,
+    "1/2 PK": 1,
+    "3/4 PK": 2,
+    "1 PK": 3,
+    "1.5 PK": 4,
+    "2 PK atau lebih": 5,
+    "2 PK": 5,
+}
+
+ORDINAL_RANK_MAPS = {
+    "Kulkas_Kategori": _KULKAS_RANK,
+    "TV_Kategori": _INTENSITY_RANK,
+    "AC_PK_Kategori": _AC_PK_RANK,
+    "AC_Kategori": _INTENSITY_RANK,
+    "Kipas_Kategori": _INTENSITY_RANK,
+    "RiceCooker_Kategori": _INTENSITY_RANK,
+    "MesinCuci_Kategori": _WEEKLY_RANK,
+    "Alat_Lain_1_Kategori": _OTHER_RANK,
+    "Alat_Lain_2_Kategori": _OTHER_RANK,
+    "Alat_Lain_3_Kategori": _OTHER_RANK,
+}
+
+# Backward-compat: daftar fitur tunggal lama tidak lagi dipakai pipeline baru.
+# Nilai ini bebas leakage dan hanya untuk pemanggil lama (train.py/predict.py).
+FEATURES = list(WATT_FEATURES)
 
 COMMON = {
     "layer_sizes": None,
@@ -243,13 +356,13 @@ configs: dict[str, Any] = {
             "dataset_path": "dataset/prabayar_900.csv",
             "model_path": "results/prabayar_900/models/model_prabayar_900.json",
             "metrics_dir": "results/prabayar_900/metrics",
-            "hidden_layers": [8],
-            "learning_rate": 0.01,
+            "hidden_layers": [64, 4],
+            "learning_rate": 0.05,
             "patience": 50,
-            "l2_lambda": 0.005,
+            "l2_lambda": 0.0001,
             "use_log_transform": False,
             "batch_size": 16,
-            "clip_value": 0.5,
+            "clip_value": 5.0,
             "features": list(FEATURES),
         },
         "1300": {
@@ -371,9 +484,20 @@ configs: dict[str, Any] = {
             # },
         },
         "no_scaling_cols": [
+            "Kulkas_Kategori",
+            "TV_Kategori",
+            "AC_PK_Kategori",
+            "AC_Kategori",
+            "Kipas_Kategori",
+            "RiceCooker_Kategori",
+            "MesinCuci_Kategori",
             "Alat_Lain_1_Jenis",
+            "Alat_Lain_1_Kategori",
             "Alat_Lain_2_Jenis",
+            "Alat_Lain_2_Kategori",
             "Alat_Lain_3_Jenis",
+            "Alat_Lain_3_Kategori",
+            "Status_Subsidi_Listrik",
         ],
         "missing_value_strategy": ["mode", "IQR", "clear"],
         "frequency_cols": [

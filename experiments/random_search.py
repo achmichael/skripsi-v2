@@ -121,7 +121,8 @@ class RandomSearch:
         verbose: bool = True,
         k_folds: int = 5,
         feature_columns: Optional[List[str]] = None,
-        encoding_cols: Optional[List[str]] = None
+        encoding_cols: Optional[List[str]] = None,
+        cv_evaluator: Optional[Callable] = None
     ):
         """
         Args:
@@ -160,6 +161,7 @@ class RandomSearch:
         self.model_factory = model_factory
         self.trainer_factory = trainer_factory
         self.input_size = input_size
+        self.cv_evaluator = cv_evaluator
 
         # Results
         self.results: List[Dict[str, Any]] = []
@@ -167,7 +169,8 @@ class RandomSearch:
         self.best_score: float = float("inf")
         self.best_model: Any = None
 
-    def fit(self, X: np.ndarray, y: np.ndarray) -> "RandomSearch":
+    def fit(self, X: Optional[np.ndarray] = None,
+            y: Optional[np.ndarray] = None) -> "RandomSearch":
         """
         Jalankan random search dengan k-fold cross-validation.
 
@@ -228,29 +231,36 @@ class RandomSearch:
         trainer_params = self._extract_trainer_params(params)
 
         try:
-            kfold = KFoldCrossValidation(
-                k=self.k_folds,
-                shuffle=True,
-                random_state=self.seed,
-            )
-            fold_results = kfold.evaluate(
-                X=X,
-                y=y,
-                model_factory=self.model_factory,
-                trainer_factory=self.trainer_factory,
-                model_params={
-                    "input_size": self.input_size,
-                    "hidden_layers": hidden_layers,
-                },
-                trainer_params=trainer_params,
-                feature_columns=self.feature_columns,
-                encoding_cols=self.encoding_cols,
-                seed=self.seed,
-                verbose=False,
-            )
+            if self.cv_evaluator is not None:
+                fold_scores, fold_best_epochs = self.cv_evaluator(
+                    hidden_layers, trainer_params
+                )
+            else:
+                kfold = KFoldCrossValidation(
+                    k=self.k_folds,
+                    shuffle=True,
+                    random_state=self.seed,
+                )
+                fold_results = kfold.evaluate(
+                    X=X,
+                    y=y,
+                    model_factory=self.model_factory,
+                    trainer_factory=self.trainer_factory,
+                    model_params={
+                        "input_size": self.input_size,
+                        "hidden_layers": hidden_layers,
+                    },
+                    trainer_params=trainer_params,
+                    feature_columns=self.feature_columns,
+                    encoding_cols=self.encoding_cols,
+                    seed=self.seed,
+                    verbose=False,
+                )
 
-            fold_scores = [float(row["mae"]) for row in fold_results]
-            fold_best_epochs = [int(row["best_epoch"]) for row in fold_results]
+                fold_scores = [float(row["mae"]) for row in fold_results]
+                fold_best_epochs = [
+                    int(row["best_epoch"]) for row in fold_results
+                ]
 
             mae = float(np.mean(fold_scores))
             mae_std = (
@@ -428,6 +438,23 @@ def main():
         help="Capacity VA (default: 900)"
     )
     parser.add_argument(
+        "--scenario",
+        type=str,
+        default=None,
+        choices=["S1_watt_all", "S2_watt_fs", "S3_ordinal_all", "S4_ordinal_fs"],
+        help="Skenario uji (S1..S4); bila diisi, memakai pipeline skenario"
+    )
+    parser.add_argument(
+        "--all-scenarios",
+        action="store_true",
+        help="Jalankan random search untuk keempat skenario"
+    )
+    parser.add_argument(
+        "--refit",
+        action="store_true",
+        help="Refit model skenario dengan hyperparameter terbaik"
+    )
+    parser.add_argument(
         "--trials",
         type=int,
         default=150,
@@ -442,8 +469,8 @@ def main():
     parser.add_argument(
         "--output",
         type=str,
-        default="random_search_results.csv",
-        help="Output CSV file (default: random_search_results.csv)"
+        default=None,
+        help="Output CSV file (default: random_search_results.csv atau folder skenario)"
     )
     parser.add_argument(
         "--seed",
@@ -451,8 +478,92 @@ def main():
         default=42,
         help="Random seed (default: 42)"
     )
+    parser.add_argument(
+        "--epochs",
+        type=int,
+        default=1000,
+        help="Maksimum epoch per training (default: 1000)"
+    )
 
     args = parser.parse_args()
+
+    if args.scenario or args.all_scenarios:
+        from run_scenarios import (
+            SCENARIO_ORDER, evaluate_hyperparams, run_experiment,
+        )
+        from core.config.config import FEATURE_SETS, SCENARIOS
+
+        scenarios = SCENARIO_ORDER if args.all_scenarios else [args.scenario]
+
+        for scenario in scenarios:
+            feature_set = SCENARIOS[scenario]["feature_set"]
+            input_size = len(FEATURE_SETS[feature_set])
+            out_dir = os.path.join("results", f"prabayar_{args.capacity}", scenario)
+            os.makedirs(out_dir, exist_ok=True)
+            output = args.output or os.path.join(
+                out_dir, "hyperparam_random_search.csv"
+            )
+
+            def evaluator(hidden_layers, trainer_params,
+                          _capacity=args.capacity, _scenario=scenario):
+                return evaluate_hyperparams(
+                    _capacity, _scenario, hidden_layers, trainer_params,
+                    k_folds=args.folds, seed=args.seed, epochs=args.epochs,
+                )
+
+            print("=" * 70)
+            print(f"RANDOM SEARCH | {args.capacity} VA | {scenario}")
+            print("=" * 70)
+
+            random_search = RandomSearch(
+                search_space=SEARCH_SPACE,
+                model_factory=None,
+                trainer_factory=None,
+                input_size=input_size,
+                n_trials=args.trials,
+                seed=args.seed,
+                enforce_funnel=True,
+                trainer_param_map={"l2": "l2_lambda"},
+                verbose=True,
+                k_folds=args.folds,
+                cv_evaluator=evaluator,
+            )
+            random_search.fit()
+
+            print(f"Best CV MAE: {random_search.best_score:.4f}")
+            print(f"Best params: {random_search.best_params}")
+
+            random_search.save_results(output)
+            best_result = random_search.get_results(top_k=1)[0]
+            best_path = os.path.splitext(output)[0] + "_best_params.json"
+            with open(best_path, "w", encoding="utf-8") as f:
+                json.dump(
+                    {
+                        "golongan": args.capacity,
+                        "scenario": scenario,
+                        "params": random_search.best_params,
+                        "hidden_layers": best_result["hidden_layers"],
+                        "cv_mae": random_search.best_score,
+                    },
+                    f,
+                    indent=2,
+                )
+            print(f"Results saved to: {output}")
+            print(f"Best params saved to: {best_path}")
+
+            if args.refit:
+                print("Refit skenario dengan hyperparameter terbaik...")
+                run_experiment(
+                    args.capacity, scenario,
+                    k_folds=args.folds, seed=args.seed,
+                    epochs=args.epochs,
+                    hyperparams=random_search.best_params,
+                )
+
+        sys.exit(0)
+
+    if args.output is None:
+        args.output = "random_search_results.csv"
 
     # Print header
     print("=" * 70)

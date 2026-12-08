@@ -1,0 +1,194 @@
+[
+  {
+    "golongan": "900",
+    "skenario": "S1_watt_all",
+    "n_features_selected": 2,
+    "dropped_constant": [],
+    "selected_features": [
+      "Estimasi_kWh_Didapat",
+      "Total_Energi_Semua_kWhPerHari"
+    ]
+  },
+  {
+    "golongan": "900",
+    "skenario": "S2_watt_fs",
+    "n_features_selected": 2,
+    "dropped_constant": [],
+    "selected_features": [
+      "Estimasi_kWh_Didapat",
+      "Total_Energi_Semua_kWhPerHari"
+    ]
+  },
+  {
+    "golongan": "900",
+    "skenario": "S3_ordinal_all",
+    "n_features_selected": 23,
+    "dropped_constant": [],
+    "selected_features": [
+      "Estimasi_kWh_Didapat",
+      "Kulkas_Jumlah",
+      "Kulkas_Kategori",
+      "TV_Jumlah",
+      "TV_Kategori",
+      "AC_Jumlah",
+      "AC_PK_Kategori",
+      "AC_Kategori",
+      "Kipas_Jumlah",
+      "Kipas_Kategori",
+      "RiceCooker_Jumlah",
+      "RiceCooker_Kategori",
+      "MesinCuci_Jumlah",
+      "MesinCuci_Kategori",
+      "Alat_Lain_1_Jenis",
+      "Alat_Lain_1_Jumlah",
+      "Alat_Lain_1_Kategori",
+      "Alat_Lain_2_Jenis",
+      "Alat_Lain_2_Jumlah",
+      "Alat_Lain_2_Kategori",
+      "Alat_Lain_3_Jenis",
+      "Alat_Lain_3_Jumlah",
+      "Alat_Lain_3_Kategori"
+    ]
+  },
+  {
+    "golongan": "900",
+    "skenario": "S4_ordinal_fs",
+    "n_features_selected": 5,
+    "dropped_constant": [],
+    "selected_features": [
+      "Estimasi_kWh_Didapat",
+      "AC_Kategori",
+      "AC_PK_Kategori",
+      "Kipas_Kategori",
+      "Alat_Lain_2_Kategori"
+    ]
+  },
+  {
+    "golongan": "1300",
+    "skenario": "S1_watt_all",
+    "n_features_selected": 2,
+    "dropped_constant": [],
+    "selected_features": [
+      "Estimasi_kWh_Didapat",
+      "Total_Energi_Semua_kWhPerHari"
+    ]
+  },
+  {
+    "golongan": "1300",
+    "skenario": "S2_watt_fs",
+    "n_features_selected": 2,
+    "dropped_constant": [],
+    "selected_features": [
+      "Estimasi_kWh_Didapat",
+      "Total_Energi_Semua_kWhPerHari"
+    ]
+  },
+  {
+    "golongan": "1300",
+    "skenario": "S3_ordinal_all",
+    "n_features_selected": 23,
+    "dropped_constant": [],
+    "selected_features": [
+      "Estimasi_kWh_Didapat",
+      "Kulkas_Jumlah",
+      "Kulkas_Kategori",
+      "TV_Jumlah",
+      "TV_Kategori",
+      "AC_Jumlah",
+      "AC_PK_Kategori",
+      "AC_Kategori",
+      "Kipas_Jumlah",
+      "Kipas_Kategori",
+      "RiceCooker_Jumlah",
+      "RiceCooker_Kategori",
+      "MesinCuci_Jumlah",
+      "MesinCuci_Kategori",
+      "Alat_Lain_1_Jenis",
+      "Alat_Lain_1_Jumlah",
+      "Alat_Lain_1_Kategori",
+      "Alat_Lain_2_Jenis",
+      "Alat_Lain_2_Jumlah",
+      "Alat_Lain_2_Kategori",
+      "Alat_Lain_3_Jenis",
+      "Alat_Lain_3_Jumlah",
+      "Alat_Lain_3_Kategori"
+    ]
+  },
+  {
+    "golongan": "1300",
+    "skenario": "S4_ordinal_fs",
+    "n_features_selected": 5,
+    "dropped_constant": [],
+    "selected_features": [
+      "Estimasi_kWh_Didapat",
+      "Alat_Lain_2_Jumlah",
+      "Alat_Lain_1_Jumlah",
+      "AC_Kategori",
+      "Kulkas_Kategori"
+    ]
+  },
+  {
+    "golongan": "2200",
+    "skenario": "S1_watt_all",
+    "n_features_selected": 2,
+    "dropped_constant": [],
+    "selected_features": [
+      "Estimasi_kWh_Didapat",
+      "Total_Energi_Semua_kWhPerHari"
+    ]
+  },
+  {
+    "golongan": "2200",
+    "skenario": "S2_watt_fs",
+    "n_features_selected": 2,
+    "dropped_constant": [],
+    "selected_features": [
+      "Estimasi_kWh_Didapat",
+      "Total_Energi_Semua_kWhPerHari"
+    ]
+  },
+  {
+    "golongan": "2200",
+    "skenario": "S3_ordinal_all",
+    "n_features_selected": 23,
+    "dropped_constant": [],
+    "selected_features": [
+      "Estimasi_kWh_Didapat",
+      "Kulkas_Jumlah",
+      "Kulkas_Kategori",
+      "TV_Jumlah",
+      "TV_Kategori",
+      "AC_Jumlah",
+      "AC_PK_Kategori",
+      "AC_Kategori",
+      "Kipas_Jumlah",
+      "Kipas_Kategori",
+      "RiceCooker_Jumlah",
+      "RiceCooker_Kategori",
+      "MesinCuci_Jumlah",
+      "MesinCuci_Kategori",
+      "Alat_Lain_1_Jenis",
+      "Alat_Lain_1_Jumlah",
+      "Alat_Lain_1_Kategori",
+      "Alat_Lain_2_Jenis",
+      "Alat_Lain_2_Jumlah",
+      "Alat_Lain_2_Kategori",
+      "Alat_Lain_3_Jenis",
+      "Alat_Lain_3_Jumlah",
+      "Alat_Lain_3_Kategori"
+    ]
+  },
+  {
+    "golongan": "2200",
+    "skenario": "S4_ordinal_fs",
+    "n_features_selected": 5,
+    "dropped_constant": [],
+    "selected_features": [
+      "Estimasi_kWh_Didapat",
+      "AC_PK_Kategori",
+      "AC_Kategori",
+      "Kulkas_Kategori",
+      "Alat_Lain_1_Jumlah"
+    ]
+  }
+]

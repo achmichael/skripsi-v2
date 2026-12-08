@@ -1,6 +1,8 @@
 from pydantic import BaseModel, Field, field_validator
 from typing import List, Literal, Optional
 
+Scenario = Literal["default", "S1_watt_all", "S2_watt_fs", "S3_ordinal_all", "S4_ordinal_fs"]
+
 class Appliance(BaseModel):
     name: str = Field(..., description="Nama perangkat")
     jumlah: int = Field(..., ge=0, le=10, description="Jumlah unit")
@@ -8,6 +10,7 @@ class Appliance(BaseModel):
 
 class PredictionInput(BaseModel):
     capacity: Literal["900", "1300", "2200"] = Field(..., description="Daya listrik rumah (VA)")
+    scenario: Scenario = Field(default="S1_watt_all", description="Skenario model (S1_watt_all=best)")
     kota: str = Field(..., description="Kota/Kabupaten")
     status_subsidi: Literal["Subsidi", "Non Subsidi"] = Field(..., description="Status subsidi listrik")
     nominal_token: int = Field(..., ge=20000, le=5000000, description="Nominal token (Rp)")
@@ -48,6 +51,7 @@ class PredictionInput(BaseModel):
 class PredictionOutput(BaseModel):
     predicted_days: float = Field(..., description="Prediksi durasi token (hari)")
     capacity: str = Field(..., description="Daya yang dipilih")
+    scenario: str = Field(..., description="Skenario yang digunakan")
     model_version: str = Field(..., description="Versi model")
 
 class FieldSchema(BaseModel):

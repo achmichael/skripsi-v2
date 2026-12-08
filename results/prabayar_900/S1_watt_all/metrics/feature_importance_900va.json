@@ -1,0 +1,20 @@
+[
+  {
+    "feature": "Estimasi_kWh_Didapat",
+    "mean_absolute_ig": 4.242393031413259,
+    "mean_signed_ig": -0.2228230730327932,
+    "relative_importance_pct": 48.0955182435192
+  },
+  {
+    "feature": "Status_Subsidi_Listrik",
+    "mean_absolute_ig": 3.196334175829114,
+    "mean_signed_ig": -0.4805630372989108,
+    "relative_importance_pct": 36.23647020152717
+  },
+  {
+    "feature": "Total_Energi_Semua_kWhPerHari",
+    "mean_absolute_ig": 1.3820386070129191,
+    "mean_signed_ig": 0.5295013857913448,
+    "relative_importance_pct": 15.668011554953635
+  }
+]

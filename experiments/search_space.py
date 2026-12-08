@@ -5,15 +5,15 @@
 SEARCH_SPACE = {
     # Arsitektur
     "n_hidden_layers": [1, 2],
-    "hidden_1": [16, 32, 64],
-    "hidden_2": [8, 16, 32],
+    "hidden_1": [8, 16, 32, 64, 128],
+    "hidden_2": [4, 8, 16, 32, 64],      # hanya dipakai jika n_hidden_layers == 2
     # Optimasi
-    "learning_rate": [1e-3, 5e-3, 5e-2],
-    "batch_size": [8, 32],
+    "learning_rate": [5e-4, 1e-3, 5e-3, 1e-2, 2e-2, 5e-2],
+    "batch_size": [4, 8, 16, 32],
     # Regularisasi
-    "l2": [0.0, 1e-3],
+    "l2": [0.0, 1e-4, 1e-3, 5e-3, 1e-2],
     # Early stopping
-    "patience": [20, 50],
+    "patience": [20, 50, 100],
     # Gradient clipping
-    "clip_value": [1.0, 10.0],
+    "clip_value": [0.5, 1.0, 5.0, 10.0],
 }

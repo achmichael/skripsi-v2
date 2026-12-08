@@ -37,6 +37,7 @@ function mockPredict(input: PredictionInput): PredictionOutput {
   return {
     predicted_days: Math.max(1, predicted),
     capacity: input.capacity,
+    scenario: input.scenario || "S1_watt_all",
     model_version: "mock-v1.0",
   };
 }
@@ -64,6 +65,7 @@ export const api = {
       method: "POST",
       body: JSON.stringify({
         capacity: input.capacity,
+        scenario: input.scenario || "S1_watt_all",
         kota: input.kota,
         status_subsidi: input.status_subsidi,
         nominal_token: input.nominal_token,

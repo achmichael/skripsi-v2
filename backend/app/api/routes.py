@@ -61,10 +61,11 @@ def health_check():
 
 @router.get("/schema", response_model=FormSchema)
 def get_form_schema(capacity: str):
-    """Return dynamic form schema for selected capacity."""
+    """Return dynamic form schema for S1_watt_all (simplified)."""
     if capacity not in ["900", "1300", "2200"]:
         raise HTTPException(400, "Capacity harus 900, 1300, atau 2200")
 
+    # S1_watt_all hanya butuh: kota, status_subsidi, nominal_token + device info (untuk hitung energi)
     fields = [
         FieldSchema(
             name="kota",
@@ -72,7 +73,7 @@ def get_form_schema(capacity: str):
             type="select",
             options=CITIES,
             required=True,
-            help_text="Pilih lokasi rumah Anda"
+            help_text="Pilih lokasi rumah Anda (mempengaruhi pajak PBJT)"
         ),
         FieldSchema(
             name="status_subsidi",
@@ -80,17 +81,17 @@ def get_form_schema(capacity: str):
             type="select",
             options=["Subsidi", "Non Subsidi"],
             required=True,
-            help_text="Status subsidi listrik PLN Anda"
+            help_text="Status subsidi listrik PLN Anda (mempengaruhi tarif per kWh)"
         ),
         FieldSchema(
             name="nominal_token",
-            label="Nominal Token",
+            label="Nominal Token Yang Akan Dibeli",
             type="number",
             unit="Rp",
             min=20000,
             max=5000000,
             required=True,
-            help_text="Nilai token yang akan dibeli (contoh: 50000 untuk Rp 50.000)"
+            help_text="Nilai token yang akan dibeli (contoh: 100000 untuk Rp 100.000)"
         ),
     ]
 
@@ -115,14 +116,17 @@ def predict_options():
 
 @router.post("/predict", response_model=PredictionOutput)
 def predict_token_lifespan(input_data: PredictionInput):
-    """Run prediction using selected capacity model."""
+    """Run prediction using S1_watt_all model (best scenario)."""
     try:
-        # Build DataFrame from input
+        from preprocessing.scenario_pipeline import ScenarioPreprocessor, build_xy
+
+        # Build DataFrame from input (minimal columns for S1)
         df_input = pd.DataFrame([{
             "Kota/Kabupaten": input_data.kota,
             "Daya_Listrik_Rumah_VA": int(input_data.capacity),
             "Status_Subsidi_Listrik": input_data.status_subsidi,
             "Nominal_Token_Terakhir_Rp": input_data.nominal_token,
+            # Minimal device info for energy calculation
             "Kulkas_Jumlah": input_data.kulkas_jumlah,
             "Kulkas_Kategori": input_data.kulkas_kategori,
             "TV_Jumlah": input_data.tv_jumlah,
@@ -145,28 +149,35 @@ def predict_token_lifespan(input_data: PredictionInput):
             "Alat_Lain_3_Jenis": input_data.alat_lain_3_jenis,
             "Alat_Lain_3_Jumlah": input_data.alat_lain_3_jumlah,
             "Alat_Lain_3_Kategori": input_data.alat_lain_3_kategori,
-            "Token_Habis_Dalam_Hari": 0
         }])
 
-        # Feature engineering pipeline (sama dengan train.py)
-        handled = handle_missing_value(df_input)
-        freq_mapped = frequency_encode(handled, frequency_mapping(df_input, configs))
-        encoded = mapping_categories(freq_mapped, configs)
-        computed = compute_derived_columns(encoded)
+        # Use S1 preprocessing pipeline
+        prep = ScenarioPreprocessor("watt", "watt")
+        prep.fit(df_input)
+        processed = prep.transform(df_input)
 
-        # Extract features
-        x_data, _, _, _ = extractor(computed, input_data.capacity)
+        # Load S1 model
+        scenario = input_data.scenario
+        model, scalers = get_model(input_data.capacity, scenario)
 
-        # Load model and predict
-        model, scalers = get_model(input_data.capacity)
-        cfg = configs["models_config"][input_data.capacity]
+        # Get S1 features (from scenario results)
+        import json
+        from pathlib import Path
+        summary_path = Path(f"results/prabayar_{input_data.capacity}/{scenario}/metrics/summary.json")
+        with open(summary_path) as f:
+            summary = json.load(f)
+        s1_features = summary['selected_features']
 
+        # Extract S1 features
+        x_data = processed[s1_features].values.tolist()
+
+        # Predict
         prediction = predict(
             model=model,
             x_data=x_data,
             x_scaler=scalers['x_scaler'],
-            y_scaler=scalers['y_scaler'],
-            use_log=cfg['use_log_transform']
+            y_scaler=None,  # S1 tidak pakai y_scaler
+            use_log=False
         )
 
         result = round(float(prediction[0]), 2)
@@ -174,6 +185,7 @@ def predict_token_lifespan(input_data: PredictionInput):
         return PredictionOutput(
             predicted_days=result,
             capacity=input_data.capacity,
+            scenario=scenario,
             model_version=settings.model_version
         )
 

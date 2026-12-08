@@ -1,0 +1,29 @@
+{
+  "x_scaler": {
+    "scaler": {
+      "min": [
+        31.462964943964455,
+        0.0,
+        0.0
+      ],
+      "max": [
+        332.78135998423943,
+        2.0,
+        3.0
+      ]
+    },
+    "scaling_indices": [
+      0,
+      1,
+      2
+    ]
+  },
+  "use_log_transform": false,
+  "selected_features": [
+    "Estimasi_kWh_Didapat",
+    "Alat_Lain_2_Jumlah",
+    "Alat_Lain_1_Jumlah",
+    "AC_Kategori",
+    "Kulkas_Kategori"
+  ]
+}

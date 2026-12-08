@@ -11,7 +11,10 @@ from core.config.config import (
     WEEKLY_DEVICE_DURATION_HOURS,
     OTHER_DEFAULT_WATT,
     OTHER_DEVICE_USAGE_DAILY_HOURS,
+    ENERGY_COLS,
+    PBJT_DEFAULT,
 )
+from utils.helper import calculate_rate, pbjt_rate
 
 def compute_derived_columns(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
@@ -123,5 +126,59 @@ def compute_derived_columns(df: pd.DataFrame) -> pd.DataFrame:
         wh_per_hari = jumlah * watt * jam
 
         df[f"{prefix}_Energi_kWhPerHari"] = (wh_per_hari / 1000.0).round(6)
+
+    total_energi = sum(df[col] for col in ENERGY_COLS if col in df.columns)
+    df["Total_Energi_Semua_kWhPerHari"] = total_energi
+
+    if "Daya_Listrik_Rumah_VA" in df.columns:
+        df["Tarif_PLN_Eksak_Rp"] = df.apply(calculate_rate, 1)
+    else:
+        df["Tarif_PLN_Eksak_Rp"] = 1444.70
+
+    if "Kota/Kabupaten" in df.columns:
+        pbjt = df.apply(
+            lambda row: pbjt_rate(
+                row["Kota/Kabupaten"], row.get("Daya_Listrik_Rumah_VA")
+            ),
+            axis=1,
+        )
+    else:
+        pbjt = PBJT_DEFAULT
+
+    if (
+        "Nominal_Token_Terakhir_Rp" in df.columns
+        and "Total_Energi_Semua_kWhPerHari" in df.columns
+    ):
+        df["PBJT_Rate"] = pbjt
+
+        df["Nilai_Jual_Tenaga_Listrik"]=df["Nominal_Token_Terakhir_Rp"] / (1 + pbjt)
+        # Perhitungan PBJT dihitung berdasarkan nilai jual tenaga listrik, bukan berdasarkan nominal token yang dibayarkan
+        df["Estimasi_kWh_Didapat"] = (
+            df["Nilai_Jual_Tenaga_Listrik"]
+        ) / df["Tarif_PLN_Eksak_Rp"]
+
+        # print('\n=== Estimasi kWh dari Nominal Token ===')
+        # log_cols = ['Daya_Listrik_Rumah_VA', 'Status_Subsidi_Listrik', 'PBJT_Rate',
+        #             'Nominal_Token_Terakhir_Rp', 'Tarif_PLN_Eksak_Rp', 'Estimasi_kWh_Didapat', 'Total_Energi_Semua_kWhPerHari', 'Nilai_Jual_Tenaga_Listrik']
+        # available_cols = [c for c in log_cols if c in df.columns]
+        # print(df[available_cols].head(10).to_string(index=False))
+
+        df["Estimasi_Fisika_Durasi_Hari"] = (
+            df["Estimasi_kWh_Didapat"] / df["Total_Energi_Semua_kWhPerHari"]
+        )
+    else:
+        df["Estimasi_kWh_Didapat"] = 0.0
+        df["Estimasi_Fisika_Durasi_Hari"] = 0.0
+
+    if (
+        "Estimasi_kWh_Didapat" in df.columns
+        and "Token_Habis_Dalam_Hari" in df.columns
+    ):
+        days = df["Token_Habis_Dalam_Hari"].astype(float)
+        df["Konsumsi_Implisit_kWhPerHari"] = (
+            df["Estimasi_kWh_Didapat"] / days.clip(lower=1.0)
+        )
+    else:
+        df["Konsumsi_Implisit_kWhPerHari"] = 0.0
 
     return df

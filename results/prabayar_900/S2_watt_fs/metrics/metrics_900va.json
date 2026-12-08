@@ -1,0 +1,119 @@
+{
+    "capacity": "900",
+    "train": {
+        "rmse": 6.88708620266059,
+        "mae": 5.515089970868243,
+        "mape": 53.08848673551917,
+        "r2": 0.1278198656138605,
+        "set_name": "train",
+        "n_samples": 112
+    },
+    "validation": {
+        "rmse": 6.048874811157468,
+        "mae": 4.224024476814723,
+        "mape": 31.864462084337504,
+        "r2": 0.06487407978582937,
+        "set_name": "validation",
+        "n_samples": 29
+    },
+    "test": {
+        "rmse": 6.048874811157468,
+        "mae": 4.224024476814723,
+        "mape": 31.864462084337504,
+        "r2": 0.06487407978582937,
+        "set_name": "test",
+        "n_samples": 29
+    },
+    "metadata": {
+        "capacity": "900",
+        "scenario": "S2_watt_fs",
+        "feature_columns": [
+            "MesinCuci_Energi_kWhPerHari",
+            "TV_Energi_kWhPerHari",
+            "Kipas_Energi_kWhPerHari",
+            "Alat_Lain_3_Energi_kWhPerHari",
+            "AC_Energi_kWhPerHari"
+        ],
+        "target_col": "Token_Habis_Dalam_Hari",
+        "use_log_transform": false,
+        "epochs_trained": 58,
+        "best_epoch": 8,
+        "best_val_loss": 36.58888648105529,
+        "k_folds": 5,
+        "cv_summary": {
+            "mae": {
+                "mean": 5.626575728378466,
+                "std": 1.1288982004302879
+            },
+            "rmse": {
+                "mean": 6.996526840086378,
+                "std": 0.9054923545775988
+            },
+            "mape": {
+                "mean": 50.94719861528305,
+                "std": 12.511701623462873
+            },
+            "r2": {
+                "mean": -0.00422422510382825,
+                "std": 0.086116487561431
+            }
+        },
+        "cv_folds": [
+            {
+                "fold": 1,
+                "train_samples": 112,
+                "validation_samples": 29,
+                "best_epoch": 8,
+                "best_val_loss": 36.58888648105529,
+                "mae": 4.224024476814723,
+                "rmse": 6.048874811157468,
+                "mape": 31.864462084337504,
+                "r2": 0.0648740138747097
+            },
+            {
+                "fold": 2,
+                "train_samples": 113,
+                "validation_samples": 28,
+                "best_epoch": 4,
+                "best_val_loss": 55.95091446903581,
+                "mae": 5.912404594328281,
+                "rmse": 7.480034389562378,
+                "mape": 54.03727092640865,
+                "r2": -0.01589938219845699
+            },
+            {
+                "fold": 3,
+                "train_samples": 113,
+                "validation_samples": 28,
+                "best_epoch": 11,
+                "best_val_loss": 41.39229144649823,
+                "mae": 5.2358249837044495,
+                "rmse": 6.4336841270378065,
+                "mape": 47.439523071485766,
+                "r2": -0.11859485718095963
+            },
+            {
+                "fold": 4,
+                "train_samples": 113,
+                "validation_samples": 28,
+                "best_epoch": 14,
+                "best_val_loss": 69.17901353673003,
+                "mae": 7.318361511349633,
+                "rmse": 8.31739223174728,
+                "mape": 65.69916399930763,
+                "r2": 0.09514090552477161
+            },
+            {
+                "fold": 5,
+                "train_samples": 113,
+                "validation_samples": 28,
+                "best_epoch": 10,
+                "best_val_loss": 44.92549880372002,
+                "mae": 5.442263075695245,
+                "rmse": 6.7026486409269594,
+                "mape": 55.69557299487572,
+                "r2": -0.04664180553920594
+            }
+        ]
+    }
+}

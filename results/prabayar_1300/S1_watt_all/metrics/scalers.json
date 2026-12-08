@@ -1,0 +1,23 @@
+{
+  "x_scaler": {
+    "scaler": {
+      "min": [
+        31.462964943964455,
+        2.5839999999999996
+      ],
+      "max": [
+        332.78135998423943,
+        24.359570999999995
+      ]
+    },
+    "scaling_indices": [
+      0,
+      1
+    ]
+  },
+  "use_log_transform": false,
+  "selected_features": [
+    "Estimasi_kWh_Didapat",
+    "Total_Energi_Semua_kWhPerHari"
+  ]
+}

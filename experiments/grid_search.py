@@ -39,7 +39,7 @@ class GridSearch:
         model_factory,
         trainer_factory,
         input_size,
-        max_grid_trials=5000,
+        max_grid_trials=50000,
         seed=42,
         enforce_funnel=True,
         trainer_param_map=None,
@@ -48,6 +48,7 @@ class GridSearch:
         k_folds=5,
         feature_columns=None,
         encoding_cols=None,
+        cv_evaluator=None,
     ):
         if scoring != "mae":
             raise ValueError("Implementasi ini hanya mendukung scoring='mae'")
@@ -55,6 +56,7 @@ class GridSearch:
         self.search_space = search_space
         self.model_factory = model_factory
         self.trainer_factory = trainer_factory
+        self.cv_evaluator = cv_evaluator
         self.input_size = input_size
         self.max_grid_trials = max_grid_trials
         self.seed = seed
@@ -158,6 +160,9 @@ class GridSearch:
         return hidden_layers, trainer_params
 
     def _cross_validate(self, hidden_layers, trainer_params, X, y):
+        if self.cv_evaluator is not None:
+            return self.cv_evaluator(hidden_layers, trainer_params)
+
         kfold = KFoldCrossValidation(
             k=self.k_folds,
             shuffle=True,
@@ -182,7 +187,7 @@ class GridSearch:
             int(row["best_epoch"]) for row in fold_results
         ]
 
-    def fit(self, X, y):
+    def fit(self, X=None, y=None):
         self.results = []
         self.best_params = None
         self.best_score = float("inf")
@@ -323,14 +328,101 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Grid Search Hyperparameter Tuning")
     parser.add_argument("--capacity", type=str, default="900", choices=["900", "1300", "2200"],
                         help="Capacity VA (default: 900)")
+    parser.add_argument("--scenario", type=str, default=None,
+                        choices=["S1_watt_all", "S2_watt_fs", "S3_ordinal_all", "S4_ordinal_fs"],
+                        help="Skenario uji (S1..S4); bila diisi, memakai pipeline skenario")
+    parser.add_argument("--all-scenarios", action="store_true",
+                        help="Jalankan grid search untuk keempat skenario")
+    parser.add_argument("--refit", action="store_true",
+                        help="Refit model skenario dengan hyperparameter terbaik")
     parser.add_argument("--folds", type=int, default=5,
                         help="Number of cross-validation folds (default: 5)")
-    parser.add_argument("--output", type=str,        default="grid_search_results.csv",
-                        help="Output CSV file (default: grid_search_results.csv)")
+    parser.add_argument("--output", type=str, default=None,
+                        help="Output CSV file (default: grid_search_results.csv atau folder skenario)")
     parser.add_argument("--seed", type=int, default=42,
                         help="Random seed (default: 42)")
+    parser.add_argument("--epochs", type=int, default=1000,
+                        help="Maksimum epoch per training (default: 1000)")
 
     args = parser.parse_args()
+
+    if args.scenario or args.all_scenarios:
+        from run_scenarios import (
+            SCENARIO_ORDER, evaluate_hyperparams, run_experiment,
+        )
+        from core.config.config import FEATURE_SETS, SCENARIOS
+
+        scenarios = SCENARIO_ORDER if args.all_scenarios else [args.scenario]
+
+        for scenario in scenarios:
+            feature_set = SCENARIOS[scenario]["feature_set"]
+            input_size = len(FEATURE_SETS[feature_set])
+            out_dir = os.path.join("results", f"prabayar_{args.capacity}", scenario)
+            os.makedirs(out_dir, exist_ok=True)
+            output = args.output or os.path.join(
+                out_dir, "hyperparam_grid_search.csv"
+            )
+
+            def evaluator(hidden_layers, trainer_params,
+                          _capacity=args.capacity, _scenario=scenario):
+                return evaluate_hyperparams(
+                    _capacity, _scenario, hidden_layers, trainer_params,
+                    k_folds=args.folds, seed=args.seed, epochs=args.epochs,
+                )
+
+            print("=" * 70)
+            print(f"GRID SEARCH | {args.capacity} VA | {scenario}")
+            print("=" * 70)
+
+            grid_search = GridSearch(
+                search_space=SEARCH_SPACE,
+                model_factory=None,
+                trainer_factory=None,
+                input_size=input_size,
+                seed=args.seed,
+                enforce_funnel=True,
+                trainer_param_map={"l2": "l2_lambda"},
+                scoring="mae",
+                verbose=True,
+                k_folds=args.folds,
+                cv_evaluator=evaluator,
+            )
+            grid_search.fit()
+
+            print(f"Best CV MAE: {grid_search.best_score:.4f}")
+            print(f"Best params: {grid_search.best_params}")
+
+            grid_search.save_results(output)
+            best_result = grid_search.get_results(top_k=1)[0]
+            best_path = os.path.splitext(output)[0] + "_best_params.json"
+            with open(best_path, "w", encoding="utf-8") as f:
+                json.dump(
+                    {
+                        "golongan": args.capacity,
+                        "scenario": scenario,
+                        "params": grid_search.best_params,
+                        "hidden_layers": best_result["hidden_layers"],
+                        "cv_mae": grid_search.best_score,
+                    },
+                    f,
+                    indent=2,
+                )
+            print(f"Results saved to: {output}")
+            print(f"Best params saved to: {best_path}")
+
+            if args.refit:
+                print("Refit skenario dengan hyperparameter terbaik...")
+                run_experiment(
+                    args.capacity, scenario,
+                    k_folds=args.folds, seed=args.seed,
+                    epochs=args.epochs,
+                    hyperparams=grid_search.best_params,
+                )
+
+        sys.exit(0)
+
+    if args.output is None:
+        args.output = "grid_search_results.csv"
 
     print(f"{'='*60}")
     print(f"GRID SEARCH HYPERPARAMETER TUNING")

@@ -2,7 +2,8 @@ import os
 import sys
 import argparse
 
-from core.config.config import configs
+from core.config.config import configs, SCENARIOS
+from core.config.hyperparameters import get_hyperparameters
 from core.losses.mse import MSE
 from utils.helper import create_model
 
@@ -42,6 +43,39 @@ def train_model(capacity, verbose=True):
     )
 
     return result
+
+
+def train_model_scenario(capacity, scenario):
+    """Latih model memakai pipeline skenario (feature set + IG selection)."""
+    if capacity not in configs["models_config"]:
+        raise ValueError(f"Capacity {capacity} tidak tersedia")
+    if scenario not in SCENARIOS:
+        raise ValueError(f"Skenario {scenario} tidak dikenal")
+
+    from run_scenarios import run_experiment
+
+    hyperparams = get_hyperparameters(capacity, scenario)
+
+    result = run_experiment(
+        capacity=capacity,
+        scenario=scenario,
+        k_folds=5,
+        seed=42,
+        epochs=1000,
+        hyperparams=hyperparams,
+        save=True,
+        include_runtime=True,
+    )
+    runtime = result.pop("runtime")
+
+    return {
+        "model": runtime["model"],
+        "history": runtime["history"],
+        "scalers": runtime["scalers"],
+        "data": runtime["data"],
+        "metadata": runtime["metadata"],
+        "scenario_result": result,
+    }
 
 
 def log_preprocessed_samples(result, capacity, n_samples=3, dataset_key="x_train"):
@@ -84,8 +118,8 @@ def log_preprocessed_samples(result, capacity, n_samples=3, dataset_key="x_train
     print(f"{'=' * total_width}\n")
 
 
-def evaluate_model(result, capacity, verbose=True):
-    cfg = configs["models_config"][capacity]
+def evaluate_model(result, capacity, verbose=True, metrics_dir=None):
+    metrics_dir = metrics_dir or configs["models_config"][capacity]["metrics_dir"]
 
     # Create evaluator
     evaluator = Evaluator(
@@ -97,12 +131,12 @@ def evaluate_model(result, capacity, verbose=True):
     # Evaluate all sets
     eval_results = evaluator.evaluate_all(
         data=result['data'],
-        save_dir=cfg['metrics_dir'],
+        save_dir=metrics_dir,
         verbose=verbose
     )
 
     # Save training curves
-    loss_curve_path = os.path.join(cfg['metrics_dir'], f"loss_curve_{capacity}va.png")
+    loss_curve_path = os.path.join(metrics_dir, f"loss_curve_{capacity}va.png")
     evaluator.save_training_curves(
         history=result['history'],
         save_path=loss_curve_path
@@ -119,7 +153,7 @@ def evaluate_model(result, capacity, verbose=True):
         save_fold_metrics_boxplot(
             cv_folds=result['metadata']['cv_folds'],
             save_path=os.path.join(
-                cfg['metrics_dir'],
+                metrics_dir,
                 f"fold_{metric}_boxplot_{capacity}va.png",
             ),
             model_type=f"{capacity} VA",
@@ -132,13 +166,14 @@ def evaluate_model(result, capacity, verbose=True):
     return eval_results
 
 
-def analyze_features(result, capacity, n_samples=50, verbose=True):
+def analyze_features(result, capacity, n_samples=50, verbose=True,
+                     metrics_dir=None):
     if verbose:
         print(f"\n{'='*60}")
         print(f"Feature Importance Analysis - {capacity} VA")
         print(f"{'='*60}\n")
 
-    cfg = configs["models_config"][capacity]
+    metrics_dir = metrics_dir or configs["models_config"][capacity]["metrics_dir"]
 
     # Ambil sample dari test set
     x_test = result['data']['x_test']
@@ -167,12 +202,12 @@ def analyze_features(result, capacity, n_samples=50, verbose=True):
     )
 
     # Save feature importance
-    importance_path = os.path.join(cfg['metrics_dir'], f"feature_importance_{capacity}va.json")
+    importance_path = os.path.join(metrics_dir, f"feature_importance_{capacity}va.json")
     with open(importance_path, 'w') as f:
         json.dump(importance, f, indent=2, ensure_ascii=False)
 
     importance_plot_path = os.path.join(
-        cfg['metrics_dir'],
+        metrics_dir,
         f"feature_importance_{capacity}va.png",
     )
     save_feature_importance_bar(
@@ -209,6 +244,11 @@ def main():
         help="Train semua capacity"
     )
     parser.add_argument(
+        "--scenario",
+        choices=list(SCENARIOS.keys()),
+        help="Skenario fitur (S1..S4); default pipeline lama"
+    )
+    parser.add_argument(
         "--no-analysis",
         action="store_true",
         help="Skip feature importance analysis"
@@ -236,6 +276,7 @@ def main():
     print("TRAINING PIPELINE - PREDIKSI DURASI TOKEN LISTRIK")
     print("="*60)
     print(f"Capacities: {', '.join(capacities)} VA")
+    print(f"Scenario: {args.scenario or 'default (pipeline lama)'}")
     print("Loss Function: MSE")
     print(f"Feature Analysis: {'Enabled' if not args.no_analysis else 'Disabled'}")
     print("="*60 + "\n")
@@ -246,10 +287,20 @@ def main():
     for capacity in capacities:
         try:
             # Training
-            train_result = train_model(
-                capacity=capacity,
-                verbose=args.verbose
-            )
+            if args.scenario:
+                metrics_dir = os.path.join(
+                    "results", f"prabayar_{capacity}", args.scenario, "metrics"
+                )
+                train_result = train_model_scenario(
+                    capacity=capacity,
+                    scenario=args.scenario,
+                )
+            else:
+                metrics_dir = configs["models_config"][capacity]["metrics_dir"]
+                train_result = train_model(
+                    capacity=capacity,
+                    verbose=args.verbose
+                )
 
             # Log 3 sampel seluruh fitur setelah preprocessing
             log_preprocessed_samples(
@@ -263,7 +314,8 @@ def main():
             eval_result = evaluate_model(
                 result=train_result,
                 capacity=capacity,
-                verbose=args.verbose
+                verbose=args.verbose,
+                metrics_dir=metrics_dir,
             )
 
             # Feature importance analysis
@@ -272,7 +324,8 @@ def main():
                     result=train_result,
                     capacity=capacity,
                     n_samples=50,
-                    verbose=args.verbose
+                    verbose=args.verbose,
+                    metrics_dir=metrics_dir,
                 )
                 train_result['feature_importance'] = importance
 
