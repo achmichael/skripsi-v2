@@ -79,7 +79,7 @@ def predict(model, x_data, x_scaler, y_scaler, use_log=False):
         model: Trained model
         x_data: Input features (list of list)
         x_scaler: Feature scaler
-        y_scaler: Target scaler
+        y_scaler: Target scaler (None jika tidak pakai scaling target)
         use_log: Whether log transform was used
         
     Returns:
@@ -93,8 +93,12 @@ def predict(model, x_data, x_scaler, y_scaler, use_log=False):
     y_pred_scaled = model.forward(x_np)
     y_pred_scaled_list = y_pred_scaled.flatten().tolist()
     
-    # Inverse transform
-    y_pred_original = inverse_transform_target(y_pred_scaled_list, y_scaler, use_log)
+    # Inverse transform (jika pakai scaler)
+    if y_scaler is not None:
+        y_pred_original = inverse_transform_target(y_pred_scaled_list, y_scaler, use_log)
+    else:
+        # S1 tidak pakai y_scaler, prediksi sudah dalam skala asli (hari)
+        y_pred_original = y_pred_scaled_list
     
     return y_pred_original
 

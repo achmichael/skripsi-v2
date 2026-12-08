@@ -2,23 +2,22 @@
   "x_scaler": {
     "scaler": {
       "min": [
-        33.28402366863905,
-        2.548
+        33.620225927918234,
+        0.418
       ],
       "max": [
-        743.801652892562,
-        18.567999999999998
+        481.4250180534382,
+        30.876857
       ]
     },
     "scaling_indices": [
       0,
-      2
+      1
     ]
   },
   "use_log_transform": false,
   "selected_features": [
     "Estimasi_kWh_Didapat",
-    "Status_Subsidi_Listrik",
     "Total_Energi_Semua_kWhPerHari"
   ]
 }

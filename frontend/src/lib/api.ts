@@ -65,7 +65,7 @@ export const api = {
       method: "POST",
       body: JSON.stringify({
         capacity: input.capacity,
-        scenario: input.scenario || "default",
+        scenario: input.scenario || "S1_watt_all",
         kota: input.kota,
         status_subsidi: input.status_subsidi,
         nominal_token: input.nominal_token,

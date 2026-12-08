@@ -2,28 +2,22 @@
   "x_scaler": {
     "scaler": {
       "min": [
-        1.0,
-        0.0,
-        0.0
+        33.620225927918234
       ],
       "max": [
-        8.0,
-        5.0,
-        2.0
+        481.4250180534382
       ]
     },
     "scaling_indices": [
-      0,
-      1,
-      2
+      0
     ]
   },
   "use_log_transform": false,
   "selected_features": [
-    "Frekuensi_Isi_Token_Per_Bulan",
-    "AC_Jumlah",
+    "Estimasi_kWh_Didapat",
+    "AC_Kategori",
     "AC_PK_Kategori",
-    "Alat_Lain_3_Jenis",
-    "Alat_Lain_1_Jenis"
+    "Kipas_Kategori",
+    "Alat_Lain_2_Kategori"
   ]
 }

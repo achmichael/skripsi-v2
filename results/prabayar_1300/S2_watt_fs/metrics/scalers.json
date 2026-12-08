@@ -2,34 +2,22 @@
   "x_scaler": {
     "scaler": {
       "min": [
-        0.0,
-        0.096,
-        0.0,
-        0.0,
-        0.0
+        31.462964943964455,
+        2.5839999999999996
       ],
       "max": [
-        0.9,
-        2.88,
-        0.7,
-        9.84,
-        0.34
+        332.78135998423943,
+        24.359570999999995
       ]
     },
     "scaling_indices": [
       0,
-      1,
-      2,
-      3,
-      4
+      1
     ]
   },
   "use_log_transform": false,
   "selected_features": [
-    "Alat_Lain_1_Energi_kWhPerHari",
-    "Kipas_Energi_kWhPerHari",
-    "Alat_Lain_3_Energi_kWhPerHari",
-    "AC_Energi_kWhPerHari",
-    "MesinCuci_Energi_kWhPerHari"
+    "Estimasi_kWh_Didapat",
+    "Total_Energi_Semua_kWhPerHari"
   ]
 }

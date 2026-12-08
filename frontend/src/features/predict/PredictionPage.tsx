@@ -35,7 +35,7 @@ const STEP_LABELS = ["Profil Rumah", "Info Token", "Perangkat", "Konfirmasi"];
 
 export function PredictionPage() {
 	const [capacity, setCapacity] = useState<Capacity>("900");
-	const [scenario, setScenario] = useState<Scenario>("default");
+	const [scenario, setScenario] = useState<Scenario>("S1_watt_all");
 	const [step, setStep] = useState(0);
 	const [status, setStatus] = useState<Status>("idle");
 	const [result, setResult] = useState<PredictionOutput | null>(null);
