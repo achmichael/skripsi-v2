@@ -119,7 +119,7 @@ def predict_token_lifespan(input_data: PredictionInput):
     """Run prediction using S1_watt_all model (best scenario)."""
     try:
         from preprocessing.scenario_pipeline import ScenarioPreprocessor, build_xy
-        
+
         # Build DataFrame from input (minimal columns for S1)
         df_input = pd.DataFrame([{
             "Kota/Kabupaten": input_data.kota,
@@ -155,11 +155,11 @@ def predict_token_lifespan(input_data: PredictionInput):
         prep = ScenarioPreprocessor("watt", "watt")
         prep.fit(df_input)
         processed = prep.transform(df_input)
-        
+
         # Load S1 model
         scenario = input_data.scenario
         model, scalers = get_model(input_data.capacity, scenario)
-        
+
         # Get S1 features (from scenario results)
         import json
         from pathlib import Path
@@ -167,10 +167,10 @@ def predict_token_lifespan(input_data: PredictionInput):
         with open(summary_path) as f:
             summary = json.load(f)
         s1_features = summary['selected_features']
-        
+
         # Extract S1 features
         x_data = processed[s1_features].values.tolist()
-        
+
         # Predict
         prediction = predict(
             model=model,

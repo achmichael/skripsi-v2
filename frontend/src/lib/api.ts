@@ -37,7 +37,7 @@ function mockPredict(input: PredictionInput): PredictionOutput {
   return {
     predicted_days: Math.max(1, predicted),
     capacity: input.capacity,
-    scenario: input.scenario || "default",
+    scenario: input.scenario || "S1_watt_all",
     model_version: "mock-v1.0",
   };
 }
