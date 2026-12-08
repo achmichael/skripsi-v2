@@ -20,8 +20,6 @@ import {
 } from "@/lib/schema";
 import { api } from "@/lib/api";
 import { CapacitySelector } from "@/components/ui/CapacitySelector";
-import { ScenarioSelector } from "@/components/ui/ScenarioSelector";
-import { StepIndicator } from "@/components/ui/StepIndicator";
 import { NumberField, SelectField } from "@/components/ui/FormFields";
 import { ResultPanel } from "./ResultPanel";
 import { HistoryPanel } from "./HistoryPanel";
@@ -30,8 +28,6 @@ import { useHistory } from "@/hooks/useHistory";
 import { clsx } from "clsx";
 
 type Status = "idle" | "loading" | "success" | "error";
-
-const STEP_LABELS = ["Profil Rumah", "Info Token", "Perangkat", "Konfirmasi"];
 
 export function PredictionPage() {
 	const [capacity, setCapacity] = useState<Capacity>("900");
@@ -103,15 +99,6 @@ export function PredictionPage() {
 			}
 		},
 		[setValue],
-	);
-
-	const handleScenarioChange = useCallback(
-		(s: Scenario) => {
-			setScenario(s);
-			setResult(null);
-			setStatus("idle");
-		},
-		[],
 	);
 
 	const fillExample = useCallback(() => {
@@ -247,10 +234,7 @@ export function PredictionPage() {
 			{/* Capacity and Scenario selection */}
 			<div className="mb-6 space-y-4">
 				<CapacitySelector value={capacity} onChange={handleCapacityChange} />
-				<ScenarioSelector value={scenario} onChange={handleScenarioChange} />
 			</div>
-
-			<StepIndicator steps={STEP_LABELS} current={step} />
 
 			<form
 				onSubmit={handleSubmit(onSubmit)}
