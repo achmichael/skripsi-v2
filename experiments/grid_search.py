@@ -186,9 +186,13 @@ class GridSearch:
             seed=self.seed,
             verbose=False,
         )
-        return [float(row["mae"]) for row in fold_results], [
-            int(row["best_epoch"]) for row in fold_results
-        ]
+        return {
+            "mae": [float(row["mae"]) for row in fold_results],
+            "rmse": [float(row["rmse"]) for row in fold_results],
+            "mape": [float(row["mape"]) for row in fold_results],
+            "r2": [float(row["r2"]) for row in fold_results],
+            "best_epoch": [int(row["best_epoch"]) for row in fold_results],
+        }
 
     def _evaluate_single(self, trial, params, X, y):
         """Evaluasi satu kombinasi hyperparameter (untuk parallelisasi)."""
@@ -200,29 +204,42 @@ class GridSearch:
         hidden_layers, trainer_params = self._split_params(params)
 
         try:
-            fold_scores, fold_best_epochs = self._cross_validate(
+            cv_results = self._cross_validate(
                 hidden_layers=hidden_layers,
                 trainer_params=trainer_params,
                 X=X,
                 y=y,
             )
-            score = float(np.mean(fold_scores))
-            score_std = (
-                float(np.std(fold_scores, ddof=1))
-                if len(fold_scores) > 1
-                else 0.0
-            )
-            best_epoch = int(round(np.mean(fold_best_epochs)))
+            
+            mae = float(np.mean(cv_results["mae"]))
+            mae_std = float(np.std(cv_results["mae"], ddof=1)) if len(cv_results["mae"]) > 1 else 0.0
+            
+            rmse = float(np.mean(cv_results["rmse"]))
+            rmse_std = float(np.std(cv_results["rmse"], ddof=1)) if len(cv_results["rmse"]) > 1 else 0.0
+            
+            mape = float(np.mean(cv_results["mape"]))
+            mape_std = float(np.std(cv_results["mape"], ddof=1)) if len(cv_results["mape"]) > 1 else 0.0
+            
+            r2 = float(np.mean(cv_results["r2"]))
+            r2_std = float(np.std(cv_results["r2"], ddof=1)) if len(cv_results["r2"]) > 1 else 0.0
+            
+            best_epoch = int(round(np.mean(cv_results["best_epoch"])))
             status = "ok"
         except Exception as exc:
-            fold_scores = []
-            score = float("inf")
-            score_std = float("nan")
+            mae = float("inf")
+            mae_std = float("nan")
+            rmse = float("inf")
+            rmse_std = float("nan")
+            mape = float("inf")
+            mape_std = float("nan")
+            r2 = float("-inf")
+            r2_std = float("nan")
             best_epoch = None
+            cv_results = {"mae": [], "rmse": [], "mape": [], "r2": [], "best_epoch": []}
             status = f"gagal: {type(exc).__name__}: {exc}"
 
-        if not math.isfinite(score):
-            score = float("inf")
+        if not math.isfinite(mae):
+            mae = float("inf")
             if status == "ok":
                 status = "gagal: MAE NaN/inf (training diverge)"
 
@@ -233,9 +250,18 @@ class GridSearch:
             "trial": trial,
             "params": deepcopy(params),
             "hidden_layers": hidden_layers,
-            "mae": score,
-            "mae_std": score_std,
-            "fold_maes": fold_scores,
+            "mae": mae,
+            "mae_std": mae_std,
+            "rmse": rmse,
+            "rmse_std": rmse_std,
+            "mape": mape,
+            "mape_std": mape_std,
+            "r2": r2,
+            "r2_std": r2_std,
+            "fold_maes": cv_results["mae"],
+            "fold_rmses": cv_results["rmse"],
+            "fold_mapes": cv_results["mape"],
+            "fold_r2s": cv_results["r2"],
             "best_epoch": best_epoch,
             "status": status,
         }
@@ -272,7 +298,10 @@ class GridSearch:
                     if self.verbose:
                         completed += 1
                         print(
-                            f"[{completed}/{n_total}] CV MAE={result['mae']:.6f} ± {result['mae_std']:.6f} | "
+                            f"[{completed}/{n_total}] CV MAE={result['mae']:.6f}±{result['mae_std']:.6f} | "
+                            f"RMSE={result['rmse']:.6f}±{result['rmse_std']:.6f} | "
+                            f"MAPE={result['mape']:.4f}%±{result['mape_std']:.4f}% | "
+                            f"R²={result['r2']:.6f}±{result['r2_std']:.6f} | "
                             f"hidden_layers={result['hidden_layers']} | "
                             f"best_epoch={result['best_epoch']} | {result['params']} | {result['status']}"
                         )
@@ -288,7 +317,10 @@ class GridSearch:
 
                 if self.verbose:
                     print(
-                        f"[{trial}/{n_total}] CV MAE={result['mae']:.6f} ± {result['mae_std']:.6f} | "
+                        f"[{trial}/{n_total}] CV MAE={result['mae']:.6f}±{result['mae_std']:.6f} | "
+                        f"RMSE={result['rmse']:.6f}±{result['rmse_std']:.6f} | "
+                        f"MAPE={result['mape']:.4f}%±{result['mape_std']:.4f}% | "
+                        f"R²={result['r2']:.6f}±{result['r2_std']:.6f} | "
                         f"hidden_layers={result['hidden_layers']} | "
                         f"best_epoch={result['best_epoch']} | {result['params']} | {result['status']}"
                     )
@@ -332,7 +364,8 @@ class GridSearch:
         with open(path, "w", newline="", encoding="utf-8") as f:
             writer = csv.writer(f)
             writer.writerow(
-                ["rank", "trial", "mae", "mae_std", "best_epoch", "status"]
+                ["rank", "trial", "mae", "mae_std", "rmse", "rmse_std", 
+                 "mape", "mape_std", "r2", "r2_std", "best_epoch", "status"]
                 + param_keys
             )
             for rank, row in enumerate(ranked, start=1):
@@ -342,6 +375,12 @@ class GridSearch:
                         row["trial"],
                         row["mae"],
                         row["mae_std"],
+                        row["rmse"],
+                        row["rmse_std"],
+                        row["mape"],
+                        row["mape_std"],
+                        row["r2"],
+                        row["r2_std"],
                         row["best_epoch"],
                         row["status"],
                     ]
