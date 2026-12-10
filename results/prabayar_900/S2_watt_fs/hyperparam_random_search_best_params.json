@@ -1,0 +1,19 @@
+{
+  "golongan": "900",
+  "scenario": "S2_watt_fs",
+  "params": {
+    "n_hidden_layers": 2,
+    "hidden_1": 128,
+    "hidden_2": 4,
+    "learning_rate": 0.05,
+    "batch_size": 4,
+    "l2": 0.005,
+    "patience": 50,
+    "clip_value": 5.0
+  },
+  "hidden_layers": [
+    128,
+    4
+  ],
+  "cv_mae": 4.6625476630111695
+}

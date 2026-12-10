@@ -1,0 +1,19 @@
+{
+  "golongan": "1300",
+  "scenario": "S3_ordinal_all",
+  "params": {
+    "n_hidden_layers": 2,
+    "hidden_1": 64,
+    "hidden_2": 32,
+    "learning_rate": 0.01,
+    "batch_size": 8,
+    "l2": 0.005,
+    "patience": 100,
+    "clip_value": 1.0
+  },
+  "hidden_layers": [
+    64,
+    32
+  ],
+  "cv_mae": 3.1523427321353212
+}

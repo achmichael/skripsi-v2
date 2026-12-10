@@ -1,0 +1,137 @@
+{
+    "capacity": "1300",
+    "train": {
+        "rmse": 2.3835886392566312,
+        "mae": 1.8772879254422272,
+        "mape": 16.303577403820167,
+        "r2": 0.851813606079789,
+        "set_name": "train",
+        "n_samples": 81
+    },
+    "validation": {
+        "rmse": 4.251287037013387,
+        "mae": 3.402463081953769,
+        "mape": 26.237338431388523,
+        "r2": 0.3166294934841455,
+        "set_name": "validation",
+        "n_samples": 20
+    },
+    "test": {
+        "rmse": 4.251287037013387,
+        "mae": 3.402463081953769,
+        "mape": 26.237338431388523,
+        "r2": 0.3166294934841455,
+        "set_name": "test",
+        "n_samples": 20
+    },
+    "metadata": {
+        "capacity": "1300",
+        "scenario": "S3_ordinal_all",
+        "feature_columns": [
+            "Estimasi_kWh_Didapat",
+            "Kulkas_Jumlah",
+            "Kulkas_Kategori",
+            "TV_Jumlah",
+            "TV_Kategori",
+            "AC_Jumlah",
+            "AC_PK_Kategori",
+            "AC_Kategori",
+            "Kipas_Jumlah",
+            "Kipas_Kategori",
+            "RiceCooker_Jumlah",
+            "RiceCooker_Kategori",
+            "MesinCuci_Jumlah",
+            "MesinCuci_Kategori",
+            "Alat_Lain_1_Jenis",
+            "Alat_Lain_1_Jumlah",
+            "Alat_Lain_1_Kategori",
+            "Alat_Lain_2_Jenis",
+            "Alat_Lain_2_Jumlah",
+            "Alat_Lain_2_Kategori",
+            "Alat_Lain_3_Jenis",
+            "Alat_Lain_3_Jumlah",
+            "Alat_Lain_3_Kategori"
+        ],
+        "target_col": "Token_Habis_Dalam_Hari",
+        "use_log_transform": false,
+        "epochs_trained": 199,
+        "best_epoch": 149,
+        "best_val_loss": 18.073441471078063,
+        "k_folds": 5,
+        "cv_summary": {
+            "mae": {
+                "mean": 4.455109263119209,
+                "std": 1.0110937475014572
+            },
+            "rmse": {
+                "mean": 5.3193132968582955,
+                "std": 1.077995971325173
+            },
+            "mape": {
+                "mean": 39.28100419621867,
+                "std": 9.31458594821786
+            },
+            "r2": {
+                "mean": 0.19744707614550253,
+                "std": 0.2163732224606963
+            }
+        },
+        "cv_folds": [
+            {
+                "fold": 1,
+                "train_samples": 80,
+                "validation_samples": 21,
+                "best_epoch": 4,
+                "best_val_loss": 47.00132255958544,
+                "mae": 5.985336286173943,
+                "rmse": 6.855751057293828,
+                "mape": 50.72312841263717,
+                "r2": -0.13302627235089415
+            },
+            {
+                "fold": 2,
+                "train_samples": 81,
+                "validation_samples": 20,
+                "best_epoch": 10,
+                "best_val_loss": 36.043632762369576,
+                "mae": 4.819762052402695,
+                "rmse": 6.003634962451462,
+                "mape": 45.29372297933052,
+                "r2": 0.10445040770806924
+            },
+            {
+                "fold": 3,
+                "train_samples": 81,
+                "validation_samples": 20,
+                "best_epoch": 149,
+                "best_val_loss": 18.073441471078063,
+                "mae": 3.402463081953769,
+                "rmse": 4.251287037013387,
+                "mape": 26.237338431388523,
+                "r2": 0.3166294304012386
+            },
+            {
+                "fold": 4,
+                "train_samples": 81,
+                "validation_samples": 20,
+                "best_epoch": 145,
+                "best_val_loss": 23.304431855421676,
+                "mae": 3.7583721120479767,
+                "rmse": 4.827466401273206,
+                "mape": 37.30409976682546,
+                "r2": 0.4163312505696456
+            },
+            {
+                "fold": 5,
+                "train_samples": 81,
+                "validation_samples": 20,
+                "best_epoch": 86,
+                "best_val_loss": 21.70094235898582,
+                "mae": 4.309612783017661,
+                "rmse": 4.658427026259596,
+                "mape": 36.84673139091167,
+                "r2": 0.28285056439945333
+            }
+        ]
+    }
+}

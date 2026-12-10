@@ -1,32 +1,32 @@
 [
   {
-    "feature": "Status_Subsidi_Listrik",
-    "mean_absolute_ig": 5.012154026943476,
-    "mean_signed_ig": 0.9773724889140674,
-    "relative_importance_pct": 32.1228543868752
+    "feature": "Estimasi_kWh_Didapat",
+    "mean_absolute_ig": 3.0118781655842493,
+    "mean_signed_ig": -0.2115137511650329,
+    "relative_importance_pct": 42.60322087126745
   },
   {
-    "feature": "Estimasi_kWh_Didapat",
-    "mean_absolute_ig": 4.310103757858642,
-    "mean_signed_ig": -1.145121188344166,
-    "relative_importance_pct": 27.623419923199847
+    "feature": "Kipas_Kategori",
+    "mean_absolute_ig": 1.601900530610184,
+    "mean_signed_ig": 0.40802427799110774,
+    "relative_importance_pct": 22.658991621644063
   },
   {
     "feature": "AC_Kategori",
-    "mean_absolute_ig": 2.642605100932006,
-    "mean_signed_ig": -2.4070691852632202,
-    "relative_importance_pct": 16.93643459537078
+    "mean_absolute_ig": 1.108865701414135,
+    "mean_signed_ig": -0.9107586295437338,
+    "relative_importance_pct": 15.684980532655565
+  },
+  {
+    "feature": "Alat_Lain_1_Jenis",
+    "mean_absolute_ig": 0.8088828962639832,
+    "mean_signed_ig": -0.026445924664085314,
+    "relative_importance_pct": 11.441703413604113
   },
   {
     "feature": "TV_Kategori",
-    "mean_absolute_ig": 2.145930634221391,
-    "mean_signed_ig": 1.0207975904549618,
-    "relative_importance_pct": 13.753251978464363
-  },
-  {
-    "feature": "AC_Jumlah",
-    "mean_absolute_ig": 1.4922844835713125,
-    "mean_signed_ig": 0.03472939169905155,
-    "relative_importance_pct": 9.564039116089821
+    "mean_absolute_ig": 0.5380747314886941,
+    "mean_signed_ig": 0.21127177587878293,
+    "relative_importance_pct": 7.611103560828791
   }
 ]

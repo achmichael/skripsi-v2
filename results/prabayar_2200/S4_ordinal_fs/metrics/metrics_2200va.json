@@ -1,0 +1,119 @@
+{
+    "capacity": "2200",
+    "train": {
+        "rmse": 9.135699788538686,
+        "mae": 7.156613861074404,
+        "mape": 55.468201110296754,
+        "r2": -0.28517941183029105,
+        "set_name": "train",
+        "n_samples": 76
+    },
+    "validation": {
+        "rmse": 5.799739459056976,
+        "mae": 4.789845610488336,
+        "mape": 35.80350927957847,
+        "r2": -0.004181406515559871,
+        "set_name": "validation",
+        "n_samples": 18
+    },
+    "test": {
+        "rmse": 5.799739459056976,
+        "mae": 4.789845610488336,
+        "mape": 35.80350927957847,
+        "r2": -0.004181406515559871,
+        "set_name": "test",
+        "n_samples": 18
+    },
+    "metadata": {
+        "capacity": "2200",
+        "scenario": "S4_ordinal_fs",
+        "feature_columns": [
+            "RiceCooker_Kategori",
+            "MesinCuci_Kategori",
+            "Kipas_Kategori",
+            "AC_PK_Kategori",
+            "Kulkas_Kategori"
+        ],
+        "target_col": "Token_Habis_Dalam_Hari",
+        "use_log_transform": false,
+        "epochs_trained": 68,
+        "best_epoch": 18,
+        "best_val_loss": 33.6369777929425,
+        "k_folds": 5,
+        "cv_summary": {
+            "mae": {
+                "mean": 5.802003010785741,
+                "std": 0.7208422598535983
+            },
+            "rmse": {
+                "mean": 7.479691228480712,
+                "std": 1.3102166877606634
+            },
+            "mape": {
+                "mean": 44.19628656941103,
+                "std": 10.454314537199703
+            },
+            "r2": {
+                "mean": -0.17572362246091433,
+                "std": 0.36065803069348346
+            }
+        },
+        "cv_folds": [
+            {
+                "fold": 1,
+                "train_samples": 75,
+                "validation_samples": 19,
+                "best_epoch": 15,
+                "best_val_loss": 43.11318470563217,
+                "mae": 5.455978871001745,
+                "rmse": 6.566063105517047,
+                "mape": 53.722822778238196,
+                "r2": -0.47134228501546094
+            },
+            {
+                "fold": 2,
+                "train_samples": 75,
+                "validation_samples": 19,
+                "best_epoch": 126,
+                "best_val_loss": 76.20149506876355,
+                "mae": 6.500715409537611,
+                "rmse": 8.72934677216821,
+                "mape": 31.979760947559676,
+                "r2": -0.16750448072869295
+            },
+            {
+                "fold": 3,
+                "train_samples": 75,
+                "validation_samples": 19,
+                "best_epoch": 15,
+                "best_val_loss": 76.77239663401573,
+                "mae": 6.469827921242083,
+                "rmse": 8.761985884148395,
+                "mape": 55.45255442674459,
+                "r2": -0.5631603652975148
+            },
+            {
+                "fold": 4,
+                "train_samples": 75,
+                "validation_samples": 19,
+                "best_epoch": 150,
+                "best_val_loss": 56.87152124124871,
+                "mae": 5.793647241658932,
+                "rmse": 7.541320921512935,
+                "mape": 44.022785414934226,
+                "r2": 0.32757050431514967
+            },
+            {
+                "fold": 5,
+                "train_samples": 76,
+                "validation_samples": 18,
+                "best_epoch": 18,
+                "best_val_loss": 33.6369777929425,
+                "mae": 4.789845610488336,
+                "rmse": 5.799739459056976,
+                "mape": 35.80350927957847,
+                "r2": -0.004181485578052646
+            }
+        ]
+    }
+}

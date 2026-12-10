@@ -1,26 +1,17 @@
 {
   "x_scaler": {
     "scaler": {
-      "min": [
-        31.462964943964455,
-        0.0
-      ],
-      "max": [
-        336.0122469743777,
-        2.0
-      ]
+      "min": [],
+      "max": []
     },
-    "scaling_indices": [
-      0,
-      4
-    ]
+    "scaling_indices": []
   },
   "use_log_transform": false,
   "selected_features": [
-    "Estimasi_kWh_Didapat",
+    "RiceCooker_Kategori",
+    "MesinCuci_Kategori",
+    "Kipas_Kategori",
     "AC_PK_Kategori",
-    "AC_Kategori",
-    "Kulkas_Kategori",
-    "Alat_Lain_1_Jumlah"
+    "Kulkas_Kategori"
   ]
 }

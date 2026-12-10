@@ -1,0 +1,32 @@
+[
+  {
+    "feature": "AC_PK_Kategori",
+    "mean_absolute_ig": 1.5655148001498622,
+    "mean_signed_ig": 0.8861502964373705,
+    "relative_importance_pct": 31.57503773397618
+  },
+  {
+    "feature": "Kipas_Kategori",
+    "mean_absolute_ig": 1.2574021808893892,
+    "mean_signed_ig": 0.3166056885533869,
+    "relative_importance_pct": 25.36068091120301
+  },
+  {
+    "feature": "RiceCooker_Kategori",
+    "mean_absolute_ig": 0.8355252847007892,
+    "mean_signed_ig": 0.1880094296986709,
+    "relative_importance_pct": 16.851800052987787
+  },
+  {
+    "feature": "Kulkas_Kategori",
+    "mean_absolute_ig": 0.7016107351699424,
+    "mean_signed_ig": -0.00947624106030768,
+    "relative_importance_pct": 14.15086298477218
+  },
+  {
+    "feature": "MesinCuci_Kategori",
+    "mean_absolute_ig": 0.5980243681165535,
+    "mean_signed_ig": 0.26503825312598767,
+    "relative_importance_pct": 12.061618317060853
+  }
+]

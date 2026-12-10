@@ -1,0 +1,32 @@
+[
+  {
+    "feature": "Estimasi_kWh_Didapat",
+    "mean_absolute_ig": 3.04227583962451,
+    "mean_signed_ig": 0.2941069964250502,
+    "relative_importance_pct": 53.59227077896502
+  },
+  {
+    "feature": "AC_Kategori",
+    "mean_absolute_ig": 1.0753413224582546,
+    "mean_signed_ig": 0.2403492133176263,
+    "relative_importance_pct": 18.943049996448067
+  },
+  {
+    "feature": "RiceCooker_Kategori",
+    "mean_absolute_ig": 0.8374894771361611,
+    "mean_signed_ig": 0.449730156670087,
+    "relative_importance_pct": 14.75308788527033
+  },
+  {
+    "feature": "TV_Jumlah",
+    "mean_absolute_ig": 0.47035607856683903,
+    "mean_signed_ig": 0.004242932383681719,
+    "relative_importance_pct": 8.28572149729769
+  },
+  {
+    "feature": "AC_PK_Kategori",
+    "mean_absolute_ig": 0.25124363446420156,
+    "mean_signed_ig": -0.036224454271662765,
+    "relative_importance_pct": 4.4258698420188844
+  }
+]

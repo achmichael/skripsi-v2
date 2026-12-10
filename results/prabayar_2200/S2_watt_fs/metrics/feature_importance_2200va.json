@@ -1,0 +1,14 @@
+[
+  {
+    "feature": "Estimasi_kWh_Didapat",
+    "mean_absolute_ig": 3.238165664725498,
+    "mean_signed_ig": -0.17476833081615617,
+    "relative_importance_pct": 90.3121222838955
+  },
+  {
+    "feature": "Total_Energi_Semua_kWhPerHari",
+    "mean_absolute_ig": 0.34736148582285037,
+    "mean_signed_ig": -0.0013690639556923007,
+    "relative_importance_pct": 9.687877716104508
+  }
+]
