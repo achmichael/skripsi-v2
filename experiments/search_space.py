@@ -4,16 +4,16 @@
 
 SEARCH_SPACE = {
     # Arsitektur
-    "n_hidden_layers": [1, 2],
+    "n_hidden_layers": [2],
     "hidden_1": [8, 16, 32, 64, 128],
     "hidden_2": [4, 8, 16, 32, 64],      # hanya dipakai jika n_hidden_layers == 2
     # Optimasi
     "learning_rate": [5e-4, 1e-3, 5e-3, 1e-2, 2e-2, 5e-2],
-    "batch_size": [4, 8, 16, 32],
+    "batch_size": [4, 8, 16],
     # Regularisasi
-    "l2": [0.0, 1e-4, 1e-3, 5e-3, 1e-2],
+    "l2": [1e-4, 1e-3, 5e-3, 1e-2],
     # Early stopping
-    "patience": [20, 50, 100],
+    "patience": [20, 50],
     # Gradient clipping
-    "clip_value": [0.5, 1.0, 5.0, 10.0],
+    "clip_value": [5.0, 10.0],
 }

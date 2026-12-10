@@ -1,0 +1,18 @@
+{
+  "golongan": "900",
+  "scenario": "S4_ordinal_fs",
+  "params": {
+    "n_hidden_layers": 1,
+    "hidden_1": 64,
+    "hidden_2": null,
+    "learning_rate": 0.05,
+    "batch_size": 16,
+    "l2": 0.0001,
+    "patience": 100,
+    "clip_value": 0.5
+  },
+  "hidden_layers": [
+    64
+  ],
+  "cv_mae": 4.813813736074587
+}

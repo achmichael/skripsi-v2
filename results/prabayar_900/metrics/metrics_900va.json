@@ -1,64 +1,57 @@
 {
     "capacity": "900",
     "train": {
-        "rmse": 5.94228186815365,
-        "mae": 4.5025567711185825,
-        "mape": 38.12625329032417,
-        "r2": 0.35461164332113304,
+        "rmse": 6.156216899325958,
+        "mae": 4.377579215525926,
+        "mape": 33.813635119094556,
+        "r2": 0.28133830207915667,
         "set_name": "train",
         "n_samples": 113
     },
     "validation": {
-        "rmse": 5.880646842398013,
-        "mae": 4.575080734570831,
-        "mape": 41.04989751252185,
-        "r2": 0.06544780561013108,
+        "rmse": 4.717645594376379,
+        "mae": 3.6998393073926157,
+        "mape": 36.99918354404968,
+        "r2": 0.4814915878983459,
         "set_name": "validation",
         "n_samples": 28
     },
     "test": {
-        "rmse": 5.880646842398013,
-        "mae": 4.575080734570831,
-        "mape": 41.04989751252185,
-        "r2": 0.06544780561013108,
+        "rmse": 4.717645594376379,
+        "mae": 3.6998393073926157,
+        "mape": 36.99918354404968,
+        "r2": 0.4814915878983459,
         "set_name": "test",
         "n_samples": 28
     },
     "metadata": {
         "capacity": "900",
         "feature_columns": [
-            "Kulkas_Energi_kWhPerHari",
-            "TV_Energi_kWhPerHari",
-            "AC_Energi_kWhPerHari",
-            "Kipas_Energi_kWhPerHari",
-            "RiceCooker_Energi_kWhPerHari",
-            "MesinCuci_Energi_kWhPerHari",
-            "Alat_Lain_1_Energi_kWhPerHari",
-            "Alat_Lain_2_Energi_kWhPerHari",
-            "Alat_Lain_3_Energi_kWhPerHari"
+            "Estimasi_kWh_Didapat",
+            "Total_Energi_Semua_kWhPerHari"
         ],
         "target_col": "Token_Habis_Dalam_Hari",
         "use_log_transform": false,
-        "epochs_trained": 108,
-        "best_epoch": 58,
-        "best_val_loss": 34.58200728500572,
+        "epochs_trained": 60,
+        "best_epoch": 10,
+        "best_val_loss": 22.256179954138865,
         "k_folds": 5,
         "cv_summary": {
             "mae": {
-                "mean": 5.417981619815315,
-                "std": 0.8987352098326667
+                "mean": 4.179786969197427,
+                "std": 0.6847289976130901
             },
             "rmse": {
-                "mean": 6.808828336076473,
-                "std": 0.7951861518727322
+                "mean": 5.577224009886235,
+                "std": 0.6069636313091377
             },
             "mape": {
-                "mean": 50.69408611438124,
-                "std": 11.311763485974339
+                "mean": 37.28939255755398,
+                "std": 8.899348648193998
             },
             "r2": {
-                "mean": 0.044091303363574454,
-                "std": 0.11687392580033422
+                "mean": 0.3317074727662327,
+                "std": 0.23494936970217534
             }
         },
         "cv_folds": [
@@ -66,56 +59,56 @@
                 "fold": 1,
                 "train_samples": 112,
                 "validation_samples": 29,
-                "best_epoch": 12,
-                "best_val_loss": 37.71671623261772,
-                "mae": 4.588398613915469,
-                "rmse": 6.141393671848249,
-                "mape": 36.28899757496381,
-                "r2": 0.03604940279488533
+                "best_epoch": 40,
+                "best_val_loss": 31.944065746587004,
+                "mae": 3.429515370812405,
+                "rmse": 5.651908150933364,
+                "mape": 23.248230574676203,
+                "r2": 0.18358477806844742
             },
             {
                 "fold": 2,
                 "train_samples": 113,
                 "validation_samples": 28,
-                "best_epoch": 9,
-                "best_val_loss": 52.77941701807312,
-                "mae": 5.776179198712294,
-                "rmse": 7.264944391946377,
-                "mape": 55.324487500417796,
-                "r2": 0.04168547344381934
+                "best_epoch": 82,
+                "best_val_loss": 27.54342196163662,
+                "mae": 4.110878117008617,
+                "rmse": 5.248182729444224,
+                "mape": 45.70515022956175,
+                "r2": 0.49989479103445866
             },
             {
                 "fold": 3,
                 "train_samples": 113,
                 "validation_samples": 28,
-                "best_epoch": 58,
-                "best_val_loss": 34.58200728500572,
-                "mae": 4.575080734570831,
-                "rmse": 5.880646842398013,
-                "mape": 41.04989751252185,
-                "r2": 0.06544780561013108
+                "best_epoch": 4,
+                "best_val_loss": 37.44002439545128,
+                "mae": 4.487632855561409,
+                "rmse": 6.118825409786692,
+                "mape": 36.29543020752629,
+                "r2": -0.011787912379228604
             },
             {
                 "fold": 4,
                 "train_samples": 113,
                 "validation_samples": 28,
-                "best_epoch": 31,
-                "best_val_loss": 60.930380602816975,
-                "mae": 6.723287673187855,
-                "rmse": 7.805791478307436,
-                "mape": 59.59110838430386,
-                "r2": 0.2030327767795841
+                "best_epoch": 32,
+                "best_val_loss": 37.81706562337162,
+                "mae": 5.171069195212088,
+                "rmse": 6.149558164890516,
+                "mape": 44.19896823195597,
+                "r2": 0.5053541192091402
             },
             {
                 "fold": 5,
                 "train_samples": 113,
                 "validation_samples": 28,
-                "best_epoch": 29,
-                "best_val_loss": 48.321479476796625,
-                "mae": 5.426961878690127,
-                "rmse": 6.951365295882287,
-                "mape": 61.215939599698885,
-                "r2": -0.1257589418105476
+                "best_epoch": 10,
+                "best_val_loss": 22.256179954138865,
+                "mae": 3.6998393073926157,
+                "rmse": 4.717645594376379,
+                "mape": 36.99918354404968,
+                "r2": 0.4814915878983459
             }
         ]
     }

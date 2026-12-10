@@ -165,7 +165,6 @@ def evaluate_model(result, capacity, verbose=True, metrics_dir=None):
 
     return eval_results
 
-
 def analyze_features(result, capacity, n_samples=50, verbose=True,
                      metrics_dir=None):
     if verbose:

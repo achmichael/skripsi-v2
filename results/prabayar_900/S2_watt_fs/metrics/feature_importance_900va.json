@@ -1,32 +1,14 @@
 [
   {
-    "feature": "TV_Energi_kWhPerHari",
-    "mean_absolute_ig": 0.7622352742795847,
-    "mean_signed_ig": 0.5414488022523591,
-    "relative_importance_pct": 30.96814363064481
+    "feature": "Estimasi_kWh_Didapat",
+    "mean_absolute_ig": 2.38469100216156,
+    "mean_signed_ig": 0.11150599026092545,
+    "relative_importance_pct": 71.39226247324574
   },
   {
-    "feature": "Kipas_Energi_kWhPerHari",
-    "mean_absolute_ig": 0.6862490248708695,
-    "mean_signed_ig": 0.5826080974745597,
-    "relative_importance_pct": 27.880969414170586
-  },
-  {
-    "feature": "Alat_Lain_3_Energi_kWhPerHari",
-    "mean_absolute_ig": 0.4555608711800752,
-    "mean_signed_ig": 0.43934670372147244,
-    "relative_importance_pct": 18.50855630440364
-  },
-  {
-    "feature": "AC_Energi_kWhPerHari",
-    "mean_absolute_ig": 0.30601869732239384,
-    "mean_signed_ig": 0.14810319576360478,
-    "relative_importance_pct": 12.43294726985654
-  },
-  {
-    "feature": "MesinCuci_Energi_kWhPerHari",
-    "mean_absolute_ig": 0.2512889450010056,
-    "mean_signed_ig": 0.08209530696163198,
-    "relative_importance_pct": 10.209383380924404
+    "feature": "Total_Energi_Semua_kWhPerHari",
+    "mean_absolute_ig": 0.9555743424970766,
+    "mean_signed_ig": 0.06377052343994778,
+    "relative_importance_pct": 28.607737526754274
   }
 ]

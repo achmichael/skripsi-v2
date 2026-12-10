@@ -1,0 +1,140 @@
+[
+  {
+    "feature": "Estimasi_kWh_Didapat",
+    "mean_absolute_ig": 3.2802786595655085,
+    "mean_signed_ig": 0.8759890435961857,
+    "relative_importance_pct": 21.00510058784344
+  },
+  {
+    "feature": "AC_PK_Kategori",
+    "mean_absolute_ig": 1.4675032704417679,
+    "mean_signed_ig": 1.3332182519274727,
+    "relative_importance_pct": 9.397083908932755
+  },
+  {
+    "feature": "Kipas_Jumlah",
+    "mean_absolute_ig": 1.3664238577786207,
+    "mean_signed_ig": -0.09846729773682483,
+    "relative_importance_pct": 8.749826937590337
+  },
+  {
+    "feature": "AC_Kategori",
+    "mean_absolute_ig": 1.3266313940625671,
+    "mean_signed_ig": -0.255154614571709,
+    "relative_importance_pct": 8.495017883317939
+  },
+  {
+    "feature": "RiceCooker_Kategori",
+    "mean_absolute_ig": 1.1771836961233586,
+    "mean_signed_ig": 0.9598696528108686,
+    "relative_importance_pct": 7.538037012598096
+  },
+  {
+    "feature": "Alat_Lain_1_Jenis",
+    "mean_absolute_ig": 0.9161367401349967,
+    "mean_signed_ig": 0.5983873543226276,
+    "relative_importance_pct": 5.8664358659405815
+  },
+  {
+    "feature": "Alat_Lain_3_Jumlah",
+    "mean_absolute_ig": 0.8217635626389743,
+    "mean_signed_ig": 0.2982637540099944,
+    "relative_importance_pct": 5.2621219365986995
+  },
+  {
+    "feature": "MesinCuci_Kategori",
+    "mean_absolute_ig": 0.7510548344286672,
+    "mean_signed_ig": 0.5084283152904685,
+    "relative_importance_pct": 4.809342126516127
+  },
+  {
+    "feature": "Kipas_Kategori",
+    "mean_absolute_ig": 0.6842061536356073,
+    "mean_signed_ig": -0.13687637290270196,
+    "relative_importance_pct": 4.381279937309053
+  },
+  {
+    "feature": "Alat_Lain_1_Jumlah",
+    "mean_absolute_ig": 0.6423496517785504,
+    "mean_signed_ig": -0.010259748514253797,
+    "relative_importance_pct": 4.113253917873499
+  },
+  {
+    "feature": "Alat_Lain_2_Jenis",
+    "mean_absolute_ig": 0.4268382485329571,
+    "mean_signed_ig": 0.2710833624968601,
+    "relative_importance_pct": 2.7332374092758482
+  },
+  {
+    "feature": "Alat_Lain_3_Kategori",
+    "mean_absolute_ig": 0.3691081569682055,
+    "mean_signed_ig": -0.20282618064281194,
+    "relative_importance_pct": 2.3635656508333382
+  },
+  {
+    "feature": "Alat_Lain_2_Kategori",
+    "mean_absolute_ig": 0.35997836536559574,
+    "mean_signed_ig": 0.2249623979643732,
+    "relative_importance_pct": 2.3051034862243514
+  },
+  {
+    "feature": "Alat_Lain_3_Jenis",
+    "mean_absolute_ig": 0.3021378055839091,
+    "mean_signed_ig": 0.10598561089363681,
+    "relative_importance_pct": 1.9347243500711973
+  },
+  {
+    "feature": "MesinCuci_Jumlah",
+    "mean_absolute_ig": 0.3002974371214119,
+    "mean_signed_ig": -0.11529069472959641,
+    "relative_importance_pct": 1.9229396425248666
+  },
+  {
+    "feature": "Kulkas_Kategori",
+    "mean_absolute_ig": 0.2816475241727024,
+    "mean_signed_ig": 0.11073242160655453,
+    "relative_importance_pct": 1.8035158562865183
+  },
+  {
+    "feature": "TV_Kategori",
+    "mean_absolute_ig": 0.22070684978382404,
+    "mean_signed_ig": 0.005983977533261409,
+    "relative_importance_pct": 1.4132852910579667
+  },
+  {
+    "feature": "TV_Jumlah",
+    "mean_absolute_ig": 0.2162384569013191,
+    "mean_signed_ig": -0.04149697735864666,
+    "relative_importance_pct": 1.3846721603749008
+  },
+  {
+    "feature": "RiceCooker_Jumlah",
+    "mean_absolute_ig": 0.21252230839588576,
+    "mean_signed_ig": 0.11371575364160869,
+    "relative_importance_pct": 1.3608759889952624
+  },
+  {
+    "feature": "Alat_Lain_2_Jumlah",
+    "mean_absolute_ig": 0.20248061822714333,
+    "mean_signed_ig": 0.17871191932240968,
+    "relative_importance_pct": 1.296574527455915
+  },
+  {
+    "feature": "AC_Jumlah",
+    "mean_absolute_ig": 0.11429636159169987,
+    "mean_signed_ig": -0.06255184391027019,
+    "relative_importance_pct": 0.7318910437859514
+  },
+  {
+    "feature": "Alat_Lain_1_Kategori",
+    "mean_absolute_ig": 0.09878887031741605,
+    "mean_signed_ig": -0.03970109305133853,
+    "relative_importance_pct": 0.6325895978153271
+  },
+  {
+    "feature": "Kulkas_Jumlah",
+    "mean_absolute_ig": 0.07800871028851228,
+    "mean_signed_ig": 0.008125379569759362,
+    "relative_importance_pct": 0.4995248807780182
+  }
+]
