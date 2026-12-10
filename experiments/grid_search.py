@@ -4,6 +4,7 @@ import csv
 import math
 from copy import deepcopy
 from itertools import product
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from experiments.k_fold_cv import KFoldCrossValidation
 from experiments.search_space import SEARCH_SPACE
 
@@ -49,6 +50,7 @@ class GridSearch:
         feature_columns=None,
         encoding_cols=None,
         cv_evaluator=None,
+        n_jobs=1,
     ):
         if scoring != "mae":
             raise ValueError("Implementasi ini hanya mendukung scoring='mae'")
@@ -71,6 +73,7 @@ class GridSearch:
         self.encoding_cols = (
             set() if encoding_cols is None else set(encoding_cols)
         )
+        self.n_jobs = n_jobs
 
         self.results = []
         self.best_params = None
@@ -187,6 +190,56 @@ class GridSearch:
             int(row["best_epoch"]) for row in fold_results
         ]
 
+    def _evaluate_single(self, trial, params, X, y):
+        """Evaluasi satu kombinasi hyperparameter (untuk parallelisasi)."""
+        import threading
+        thread_id = threading.get_ident()
+        if self.verbose:
+            print(f"[Trial {trial}] Starting on thread {thread_id}")
+        
+        hidden_layers, trainer_params = self._split_params(params)
+
+        try:
+            fold_scores, fold_best_epochs = self._cross_validate(
+                hidden_layers=hidden_layers,
+                trainer_params=trainer_params,
+                X=X,
+                y=y,
+            )
+            score = float(np.mean(fold_scores))
+            score_std = (
+                float(np.std(fold_scores, ddof=1))
+                if len(fold_scores) > 1
+                else 0.0
+            )
+            best_epoch = int(round(np.mean(fold_best_epochs)))
+            status = "ok"
+        except Exception as exc:
+            fold_scores = []
+            score = float("inf")
+            score_std = float("nan")
+            best_epoch = None
+            status = f"gagal: {type(exc).__name__}: {exc}"
+
+        if not math.isfinite(score):
+            score = float("inf")
+            if status == "ok":
+                status = "gagal: MAE NaN/inf (training diverge)"
+
+        if self.verbose:
+            print(f"[Trial {trial}] Finished on thread {thread_id}")
+
+        return {
+            "trial": trial,
+            "params": deepcopy(params),
+            "hidden_layers": hidden_layers,
+            "mae": score,
+            "mae_std": score_std,
+            "fold_maes": fold_scores,
+            "best_epoch": best_epoch,
+            "status": status,
+        }
+
     def fit(self, X=None, y=None):
         self.results = []
         self.best_params = None
@@ -200,62 +253,49 @@ class GridSearch:
             print(
                 f"Mode=Grid Search | total kombinasi={n_total} | "
                 f"ukuran search space efektif={self._effective_size()} | "
-                f"{self.k_folds}-fold CV"
+                f"{self.k_folds}-fold CV | n_jobs={self.n_jobs}"
             )
 
-        for trial, params in enumerate(combos, start=1):
-            hidden_layers, trainer_params = self._split_params(params)
-
-            try:
-                fold_scores, fold_best_epochs = self._cross_validate(
-                    hidden_layers=hidden_layers,
-                    trainer_params=trainer_params,
-                    X=X,
-                    y=y,
-                )
-                score = float(np.mean(fold_scores))
-                score_std = (
-                    float(np.std(fold_scores, ddof=1))
-                    if len(fold_scores) > 1
-                    else 0.0
-                )
-                best_epoch = int(round(np.mean(fold_best_epochs)))
-                status = "ok"
-            except Exception as exc:  # training diverge / error numerik
-                fold_scores = []
-                score = float("inf")
-                score_std = float("nan")
-                best_epoch = None
-                status = f"gagal: {type(exc).__name__}: {exc}"
-
-            if not math.isfinite(score):
-                score = float("inf")
-                if status == "ok":
-                    status = "gagal: MAE NaN/inf (training diverge)"
-
-            self.results.append(
-                {
-                    "trial": trial,
-                    "params": deepcopy(params),
-                    "hidden_layers": hidden_layers,
-                    "mae": score,
-                    "mae_std": score_std,
-                    "fold_maes": fold_scores,
-                    "best_epoch": best_epoch,
-                    "status": status,
+        if self.n_jobs > 1:
+            # Paralel execution (threads untuk hindari pickle issue dengan nested functions)
+            completed = 0
+            with ThreadPoolExecutor(max_workers=self.n_jobs) as executor:
+                futures = {
+                    executor.submit(self._evaluate_single, trial, params, X, y): trial
+                    for trial, params in enumerate(combos, start=1)
                 }
-            )
+                
+                for future in as_completed(futures):
+                    result = future.result()
+                    self.results.append(result)
+                    
+                    if self.verbose:
+                        completed += 1
+                        print(
+                            f"[{completed}/{n_total}] CV MAE={result['mae']:.6f} ± {result['mae_std']:.6f} | "
+                            f"hidden_layers={result['hidden_layers']} | "
+                            f"best_epoch={result['best_epoch']} | {result['params']} | {result['status']}"
+                        )
+                    
+                    if result["mae"] < self.best_score:
+                        self.best_score = result["mae"]
+                        self.best_params = deepcopy(result["params"])
+        else:
+            # Sequential execution (original)
+            for trial, params in enumerate(combos, start=1):
+                result = self._evaluate_single(trial, params, X, y)
+                self.results.append(result)
 
-            if self.verbose:
-                print(
-                    f"[{trial}/{n_total}] CV MAE={score:.6f} ± {score_std:.6f} | "
-                    f"hidden_layers={hidden_layers} | "
-                    f"best_epoch={best_epoch} | {params} | {status}"
-                )
+                if self.verbose:
+                    print(
+                        f"[{trial}/{n_total}] CV MAE={result['mae']:.6f} ± {result['mae_std']:.6f} | "
+                        f"hidden_layers={result['hidden_layers']} | "
+                        f"best_epoch={result['best_epoch']} | {result['params']} | {result['status']}"
+                    )
 
-            if score < self.best_score:
-                self.best_score = score
-                self.best_params = deepcopy(params)
+                if result["mae"] < self.best_score:
+                    self.best_score = result["mae"]
+                    self.best_params = deepcopy(result["params"])
 
         return self
 
@@ -343,6 +383,8 @@ if __name__ == "__main__":
                         help="Random seed (default: 42)")
     parser.add_argument("--epochs", type=int, default=1000,
                         help="Maksimum epoch per training (default: 1000)")
+    parser.add_argument("--n-jobs", type=int, default=1,
+                        help="Number of parallel jobs (default: 1, sequential)")
 
     args = parser.parse_args()
 
@@ -386,6 +428,7 @@ if __name__ == "__main__":
                 verbose=True,
                 k_folds=args.folds,
                 cv_evaluator=evaluator,
+                n_jobs=args.n_jobs,
             )
             grid_search.fit()
 
@@ -509,6 +552,7 @@ if __name__ == "__main__":
         k_folds=args.folds,
         feature_columns=feature_columns,
         encoding_cols=encoding_cols,
+        n_jobs=args.n_jobs,
     )
 
     grid_search.fit(X, y)
