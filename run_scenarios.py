@@ -273,7 +273,7 @@ def _run_cv(capacity, scenario, cfg, k_folds=5, seed=42, epochs=1000,
 
 def evaluate_hyperparams(capacity, scenario, hidden_layers, trainer_params,
                          k_folds=5, seed=42, epochs=1000):
-    """Evaluator untuk grid/random search: kembalikan fold MAE & best epoch."""
+    """Evaluator untuk grid/random search: kembalikan metrik per fold & best epoch."""
     base_cfg = configs["models_config"][capacity]
     hyperparams = {"hidden_layers": list(hidden_layers)}
     hyperparams.update(trainer_params or {})
@@ -283,10 +283,13 @@ def evaluate_hyperparams(capacity, scenario, hidden_layers, trainer_params,
         capacity, scenario, cfg,
         k_folds=k_folds, seed=seed, epochs=epochs, verbose=False,
     )
-    return (
-        [float(fold["mae"]) for fold in folds],
-        [int(fold["best_epoch"]) for fold in folds],
-    )
+    return {
+        "mae": [float(fold["mae"]) for fold in folds],
+        "rmse": [float(fold["rmse"]) for fold in folds],
+        "mape": [float(fold["mape"]) for fold in folds],
+        "r2": [float(fold["r2"]) for fold in folds],
+        "best_epoch": [int(fold["best_epoch"]) for fold in folds],
+    }
 
 
 def run_experiment(capacity, scenario, k_folds=5, seed=42, epochs=1000,
@@ -424,7 +427,7 @@ def run_experiment(capacity, scenario, k_folds=5, seed=42, epochs=1000,
                 save_path=str(metrics_dir / f"loss_curve_fold{fold_num}_{capacity}_{scenario}.png"),
                 model_type=f"{capacity}VA {scenario} fold {fold_num}",
             )
-    
+
     # 2. Boxplot MAE per fold
     fold_metrics = [
         {
@@ -440,7 +443,7 @@ def run_experiment(capacity, scenario, k_folds=5, seed=42, epochs=1000,
         }
         for f in folds
     ]
-    
+
     for metric_name, metric_label in [
         ("mae", "MAE (hari)"),
         ("rmse", "RMSE (hari)"),
@@ -457,7 +460,7 @@ def run_experiment(capacity, scenario, k_folds=5, seed=42, epochs=1000,
             title=f"Distribusi {metric_label} per Fold — {capacity} VA {scenario}",
             xlabel=f"{capacity} VA",
         )
-        
+
         # Bar chart
         save_fold_metrics_barchart(
             cv_folds=fold_metrics,
