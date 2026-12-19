@@ -149,14 +149,15 @@ def _model_to_dict(model, capacity, selected, scenario, feature_set):
 
 
 def _run_cv(capacity, scenario, cfg, k_folds=5, seed=42, epochs=1000,
-            verbose=False):
+            verbose=False, raw=None):
     """Jalankan k-fold CV skenario dan kembalikan (folds, best, kept, dropped)."""
     spec = SCENARIOS[scenario]
     feature_set = spec["feature_set"]
     do_fs = spec["feature_selection"]
     encoding = ORDINAL_ENCODING if feature_set == "ordinal" else "watt"
 
-    raw = pd.read_csv(cfg["dataset_path"], encoding="utf-8-sig")
+    if raw is None:
+        raw = pd.read_csv(cfg["dataset_path"], encoding="utf-8-sig")
     kept, dropped = candidate_features(raw, feature_set)
 
     encoding_cols = set(configs["preprocessing"]["no_scaling_cols"])
