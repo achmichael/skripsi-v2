@@ -37,6 +37,11 @@ def r2(y_true, y_pred):
     ss_res = np.sum(errors ** 2)
     ss_tot = np.sum((y_true - np.mean(y_true)) ** 2)
 
+    # print('y_true', y_true)
+    # print('mean y true', np.mean(y_true))
+    # print('ss res', ss_res)
+    # print('ss tot', ss_tot)
+
     if ss_tot == 0:
         r2 = float("nan")
     else:
